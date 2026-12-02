@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Starcount · Cesar Garcia</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Starcount’s Audiences lied on purpose, and hit its £1M first-year target in 91 days.">
+<meta name="description" content="I sold a lie.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@600&display=swap">
 <style>
 *,::before,::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
@@ -70,33 +70,27 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 
 .sc-hero{padding-bottom:clamp(24px,4vw,56px)}
 .cs-shot{border-radius:6px}
+.cs-shot.sq{border-radius:0}
 .sc-dia{display:block;width:100%;height:auto;margin-inline:auto}
-.cs-row+.cs-row{margin-top:clamp(40px,6vw,72px)}
+.nw{white-space:nowrap}
 /* the data panel: the wide inference diagram beside the Venn */
 .sc-data{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);align-items:end;gap:clamp(32px,5vw,72px)}
-.nw{white-space:nowrap}
+.cs-row figcaption{max-width:44ch}
+.sc-disc figcaption{min-height:2.9em}
+/* features: the switch study beside the 1280 screen, bottom-aligned */
+.sc-feat{grid-template-columns:minmax(0,.36fr) minmax(0,1fr);align-items:end}
 /* the lie: two rows of the same 4 filter steps */
 .sc-lie figure+figure{margin-top:clamp(40px,6vw,72px)}
 .sc-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
 .sc-strip span{display:block;margin-top:10px;text-align:center;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .sc-lie figcaption{margin-top:16px;font-size:14px;line-height:1.45;color:var(--body);max-width:60ch}
 .sc-lie figcaption b{font-weight:600;color:var(--ink)}
-.cs-row figcaption{max-width:44ch}
-/* features: the bar on top, then 3 details, top-aligned */
-.sc-bar-m{display:none}
-.sc-bar-m img{margin:0}
-.sc-bar-m img+img{margin-top:8px}
-.sc-feat{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.72fr);align-items:start;max-width:1000px;margin-inline:auto}
-.sc-bar{max-width:1000px;margin-inline:auto}
 @media (max-width:860px){.sc-data{grid-template-columns:1fr}.sc-data .sc-dia{max-width:560px}}
 @media (max-width:600px){
   .sc-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sc-feat{grid-template-columns:1fr}
-  .sc-bar-d{display:none}
-  .sc-bar-m{display:block}
+  .cs-2,.sc-feat{grid-template-columns:1fr}
+  .sc-feat .cs-shot[src*="toggles"]{max-width:200px!important}
   .cs-top .cs-facts{grid-template-columns:1fr}
-  .sc-feat figure:nth-child(2) .cs-shot{max-width:300px}
-  .sc-feat figure:nth-child(3) .cs-shot{max-width:220px}
 }
 
 .cs{padding-top:28px}
@@ -132,29 +126,33 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 <header class="cx-top"><a class="cx-mark" href="../">CXG</a><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
 <main>
 <header class="cs-top">
-  <h1>Starcount’s Audiences lied on purpose, and hit its £1M <span class="nw">first-year</span> target in 91 days.</h1>
-  <p class="cs-lede">Starcount built a clever dataset of its own, and had rights to data nobody had monetized before. I designed Audiences, the product that put it in clients’ hands: a live map of UK demand. The accurate map was useless, so I made it lie.</p>
+  <h1>I sold a lie.</h1>
+  <p class="cs-lede">Starcount, a London data intelligence company, sold its data only as consultancy reports. I designed Audiences, the product that put it in clients’ hands: a live map of UK demand. An accurate map showed little beyond London, so I made it lie, and Audiences hit its £1M first-year target in 91 days.</p>
   <dl class="cs-facts" style="--nf:5"><div><dt>Role</dt><dd>Head of Product Design</dd></div><div><dt>Years</dt><dd>2016–19</dd></div><div><dt>Product</dt><dd>Audience data platform</dd></div><div><dt>Market</dt><dd>B2B, data intelligence</dd></div><div><dt>Platform</dt><dd>Web</dd></div></dl>
 </header>
-<div class="cs-panel cs-hero sc-hero"><img class="cs-shot" src="img/product.webp" alt="Starcount Audiences: a map of the South East coloured by audience score, with London and Manchester compared, a motivations filter, a customer file uploading, a postcode search and the Audience Insight pane" loading="lazy" width="2400" height="1350"></div>
+<div class="cs-panel cs-hero sc-hero"><img class="cs-shot" src="img/product.webp" alt="Starcount Audiences full screen: a map of the South East coloured by audience score, with London and Manchester compared, a motivations filter, a customer file uploading, a postcode search and the Audience Insight pane" loading="lazy" width="2400" height="1350"></div>
 <section class="">
-<div class="cs-text"><h2>Starcount’s data reached clients only as consultancy reports.</h2><div><p>Its inference layer tied what people follow to what they care about: relations advertisers pay for. All of it flowed through one tool, The Observatory, used only by Starcount’s own consultancy to write reports for big brands. The company wanted a product clients could drive themselves.</p><p>The overhauled Observatory caught on and led to 2 data deals: Twitter’s first ever, and Royal Mail. ~20M UK tweets a day refreshed the inferred interests daily. Royal Mail deliveries, crossed with location metadata, placed demand on every UK postcode. Three datasets became one product: the map.</p></div></div>
+<div class="cs-text"><h2>The plan was a product per dataset. I argued for one.</h2><div><p>Starcount’s inference layer tied what people follow to what they care about: relations advertisers pay for. All of it flowed through one tool, The Observatory, used only by Starcount’s own consultancy to write reports for big brands. The company wanted a product clients could drive themselves.</p><p>I redesigned The Observatory first. Then 2 data deals landed: Twitter’s first ever, with 20M UK tweets a day, and Royal Mail, with what was delivered where. That one product: a map of UK demand built on all three, across 1.7M postcodes and 27M households.</p></div></div>
 <div class="cs-panel "><div class="cs-row sc-data"><figure><picture><source srcset="img/infer-dark.webp" media="(prefers-color-scheme: dark)"><img class="sc-dia" src="img/infer-light.webp" alt="If A follows B, and B follows C, A might have an interest in C too" loading="lazy" width="1600" height="535"></picture><figcaption><b>Core data.</b> Interests inferred from who follows whom.</figcaption></figure><figure><picture><source srcset="img/venn-dark.webp" media="(prefers-color-scheme: dark)"><img class="sc-dia" src="img/venn-light.webp" alt="Three overlapping circles: Starcount, Twitter and Royal Mail" loading="lazy" width="900" height="884" style="max-width:300px"></picture><figcaption><b>Three datasets.</b> Starcount’s interests, Twitter’s daily refresh, Royal Mail’s postcodes.</figcaption></figure></div></div>
 </section>
 <section class="">
-<div class="cs-text"><h2>The map was accurate but useless, so I made it lie, correctly.</h2><div><p>Nudging a filter by 8% blanked 90% of the country: London always won. Clients needed to see where else demand existed, not where people live.</p><p>With the Data team I rebalanced the projection: technically wrong, like a subway map, and chosen for the decision it serves.</p></div></div>
+<div class="cs-text"><h2>Everyone liked the rough v0 but me.</h2><div><p>I patched it together fast from our other products: one passion as a heatmap, a persona card, a CSV export. It proved the concept, and the company set a £1M first-year target on the strength of it.</p><p>I wanted to see what we could do if we really tried, so I ran 3 rounds: data and engineering on how far the data could go, sales on what clients always asked for and never got, and our closest clients on their wishlist, constraints aside. The high hitters: upload their own customers and catchments, drop a pin for a geofence, see it all as density, and find lookalike markets.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-2 cs-end sc-disc"><figure><img class="cs-shot sq" src="img/v0.webp" alt="Audiences v0: a purple heatmap of the Midlands for one passion, a passions picker, a postcode with a radius, top passions, a persona card and an export button" loading="lazy" width="2400" height="1995"><figcaption><b>v0.</b> One passion as a heatmap, a persona card, an export.</figcaption></figure><figure><img class="cs-shot sq" src="img/v2.webp" alt="Audiences v2: CRM on and catchment off, a postcode pinned with a 24 km radius over Oxfordshire, its top passions, and the audience summary" loading="lazy" width="2400" height="1662"><figcaption><b>v2.</b> The wishlist built in: client files on and off, a pin with a radius, a summary.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>Every feature ran through the map, in both directions.</h2><div><p>Clients overlaid their own customer and catchment files, and dropped pins to define bespoke geofences. Testers loved watching the map shift as they switched a file on and off, so I made that switch the one control for every upload, with 6 states: file upload, processing, cancel, ON, OFF, delete.</p><p>Filters fine-tuned an audience, and the summary pane updated live. Lookalikes ran the logic in reverse: given a market that works, it suggested areas with matching interests and behaviors. All of it had to fit the small laptops sales reps carried, and a 27-inch screen.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-end sc-feat"><figure><img class="cs-shot" src="img/toggles.webp" alt="Four states of the catchment switch: empty with an add button, uploading, on, and off, the last three with a discard button" loading="lazy" width="856" height="1135" style="max-width:300px"><figcaption><b>One switch.</b> 4 of its states: empty, uploading, on, off, each with its add or discard.</figcaption></figure><figure><img class="cs-shot sq" src="img/tiny.webp" alt="Audiences at 1280 wide: the layer bar with customers, catchment, geofence and filter, London’s passions, a customer file uploading, and the Audience Insight pane" loading="lazy" width="2400" height="1440"><figcaption><b>1280 wide.</b> On a rep’s laptop, the filter folds into the layer bar, and stats and export move to the bottom bar.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>The map was accurate but useless, so I made it lie, correctly.</h2><div><p>In round after round of testing in our office, Audiences wowed on sight, then let people down in use. Nudging the filter by 8% blanked 90% of the country: London always won. Clients already knew London was dense. They came to find demand everywhere else.</p><p>With the Data team I rebalanced the projection: technically wrong, like a subway map, and chosen for the decision it serves. At 100% both maps show exactly the same data; as the filter tightens, the rebalanced one thins out the way users expect. It was questioned internally as a risk, and became one of the product’s best-received features.</p></div></div>
 <div class="cs-panel "><div class="sc-lie"><figure><div class="sc-strip"><div><img class="cs-shot" src="img/acc-100.webp" alt="Accurate map of England, heat filter at 100%" loading="lazy" width="600" height="660"><span>100%</span></div><div><img class="cs-shot" src="img/acc-75.webp" alt="Accurate map of England, heat filter at top 75%" loading="lazy" width="600" height="660"><span>Top 75%</span></div><div><img class="cs-shot" src="img/acc-50.webp" alt="Accurate map of England, heat filter at top 50%" loading="lazy" width="600" height="660"><span>Top 50%</span></div><div><img class="cs-shot" src="img/acc-10.webp" alt="Accurate map of England, heat filter at top 10%" loading="lazy" width="600" height="660"><span>Top 10%</span></div></div><figcaption><b>Accurate.</b> One step in, London and one speck are left. At the top 10%, nothing.</figcaption></figure><figure><div class="sc-strip"><div><img class="cs-shot" src="img/reb-100.webp" alt="Rebalanced map of England, heat filter at 100%" loading="lazy" width="600" height="660"><span>100%</span></div><div><img class="cs-shot" src="img/reb-75.webp" alt="Rebalanced map of England, heat filter at top 75%" loading="lazy" width="600" height="660"><span>Top 75%</span></div><div><img class="cs-shot" src="img/reb-50.webp" alt="Rebalanced map of England, heat filter at top 50%" loading="lazy" width="600" height="660"><span>Top 50%</span></div><div><img class="cs-shot" src="img/reb-10.webp" alt="Rebalanced map of England, heat filter at top 10%" loading="lazy" width="600" height="660"><span>Top 10%</span></div></div><figcaption><b>Rebalanced.</b> The same 4 steps. Demand thins out across the country, and at the top 10% London and one spot in the north remain.</figcaption></figure></div></div>
 </section>
 <section class="">
-<div class="cs-text"><h2>Clients committed on the strength of the prototype alone.</h2><div><p>Most of our clients still ran software from the 90s. When sales walked in with a rough proof of concept, prospects wanted it on sight, price unset, features half-built. So every pass ran function and polish in equal parts: the prototype was the sales deck.</p><p>3D extrusion tied height to value, which freed color for secondary cues. Animation showed interest moving as waves: in and out of London, or spreading across neighboring areas.</p></div></div>
+<div class="cs-text"><h2>The prototype was the sales deck.</h2><div><p>Most of our clients still ran software from the 90s. When sales walked in with a rough proof of concept, prospects wanted it on sight, price unset, features half-built. So every pass ran function and polish in equal parts, and the polish alone had 3 months of exploration behind it.</p><p>Where demand was densest, color maxed out and the heatmap lost its punch. 3D extrusion tied height to value, which freed color for secondary cues. Animation showed interest moving as waves: in and out of London, or spreading across neighboring areas.</p></div></div>
 <div class="cs-panel "><div class="cs-row cs-1"><figure><img class="cs-shot" src="img/extruded.webp" alt="Audiences in 3D: London’s areas extruded by audience score, with the Audience Insight pane" loading="lazy" width="2400" height="1350"><figcaption><b>Extruded.</b> Audience score as height, around London. Color is left for other cues.</figcaption></figure></div></div>
 </section>
-<section class="">
-<div class="cs-text"><h2>Every feature ran through the map, in both directions.</h2><div><p>Clients overlaid their own CRM and catchment files, and dropped pins to define bespoke geofences. Every upload ran through one <span class="nw">6-state</span> toggle: file upload, processing, cancel, ON, OFF, delete. I sized it for the small laptops sales reps carried.</p><p>Filters fine-tuned an audience, and the summary pane updated live. Lookalikes ran the logic in reverse: given a market that works, it suggested areas with matching interests and behaviors.</p></div></div>
-<div class="cs-panel "><div class="cs-row cs-1 sc-bar"><figure><div class="sc-bar-d"><img class="cs-shot" src="img/f-bar.webp" alt="The layer bar: Customers off, Lookalikes, Catchment, Geofence with 12 pins and Motivations with 14 picks on, each with a delete, then the heat filter" width="1382" height="49"></div><div class="sc-bar-m" role="img" aria-label="The layer bar: Customers off, Lookalikes, Catchment, Geofence with 12 pins and Motivations with 14 picks on, each with a delete, then the heat filter"><img class="cs-shot" src="img/f-bar1.webp" alt="" width="344" height="49" style="width:58.40%"><img class="cs-shot" src="img/f-bar2.webp" alt="" width="431" height="49" style="width:73.17%"><img class="cs-shot" src="img/f-bar3.webp" alt="" width="589" height="49" style="width:100.00%"></div><figcaption><b>Layers.</b> Customers, lookalikes, catchment, geofence, motivations: one toggle each, with its count and a delete.</figcaption></figure></div><div class="cs-row sc-feat"><figure><img class="cs-shot" src="img/f-upload.webp" alt="Upload customer file: a .csv with customer_id, postcode, segment, uploading, with a cancel" loading="lazy" width="492" height="239"><figcaption><b>Upload.</b> A customer file on its way in, with its cancel.</figcaption></figure><figure><img class="cs-shot" src="img/f-filter.webp" alt="The motivations filter: lifestyle, financial, time and social media groups, with counts of picks" loading="lazy" width="540" height="979"><figcaption><b>Filters.</b> Motivations picked by group, with a count on each.</figcaption></figure><figure><img class="cs-shot" src="img/f-insight.webp" alt="The Audience Insight pane: passions, lifestyle, financial and time motivations" loading="lazy" width="395" height="1118"><figcaption><b>Summary.</b> The insight pane follows every filter.</figcaption></figure></div></div>
-</section>
 <section class="cs-last">
-<div class="cs-text"><h2>The map that lied was among the product’s best received features.</h2><div><p>The rebalanced heatmap had been questioned internally as a risk. Audiences passed its £1M first-year target on day 91. Accurate is a property of the data; helpful is a design decision. Clients paid for the decision.</p><p>Design grew from one designer reporting into engineering to a <span class="nw">5-person</span> department driving product.</p></div></div>
+<div class="cs-text"><h2>Audiences passed the £1M target set on its rough v0 in 91 days.</h2><div><p>With the lie, the 3D and the waves in place, it flew off the virtual shelves. Accurate is a property of the data; helpful is a design decision.</p><p>I joined as Starcount’s first product designer, reporting into engineering. Design grew into a <span class="nw">5-person</span> department driving product, and I hired and led the team.</p></div></div>
 </section>
 </main>
 <footer class="cs-foot"><a href="../">← All work</a><span>&copy; 2026 Cesar Garcia</span><a href="../confirmo/">Confirmo →</a></footer>

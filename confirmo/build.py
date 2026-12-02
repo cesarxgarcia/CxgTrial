@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Confirmo, cxg trial (Clarus case design, his "I" voice). Screens are 3x captures of the live cxg page
-(~/Claude/Portfolio/confirmo/, read only) saved as webp in img/. The Subscriptions prototype is lifted live from the same
+"""Confirmo, cxg v2 (Clarus case design, his "I" voice), built from every source: TheRecord, the live cxd page, all 7 catalog
+versions and cxg v1 (see _work/intake.md, _work/screens.md). Screens are 3x captures saved as webp in img/ (new v2 ones by
+_work/v2/tools/make_img.py). The Subscriptions prototype is lifted live from the live cxd
 page by _work/lift/lift.py into proto/ (markup, scripts, the CSS rules it uses) and stays interactive.
 Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
@@ -33,29 +34,47 @@ hero = ('<div class="cs-row cs-4 cf-hero">' + ''.join(f'<figure>{s(n, a)}</figur
     '<a href="https://confirmo.com/resources/demo">Live demo at confirmo.com</a></p>')
 body += kit.panel(hero) + '\n'
 
-# ---------------------------------------------------------------- the fault
+# ---------------------------------------------------------------- the fault: where 9 in 10 were lost, and the trigger behind it
 body += kit.section(
-    kit.block('The checkout lost 9 of every 10 payments.',
-              'It had been built to an engineering spec and named after its technical outcome: Invoices. In week 1 I audited '
-              'its 20+ screens and its analytics. In week 2 I went through tickets and user feedback with Sales, Engineering, '
-              'Product and Support. That turned up almost 80 problems.',
-              'The most requested fix was a back button on the payment screen. It could not be built. One tap on a network '
-              'locked the exchange rate, created the invoice, linked an address to it and pushed the user onto the payment '
-              'screen. Changing the selection after that could break the payment, and rebuilding the backend mid-flight was '
-              'a risk nobody would take.'),
-    kit.panel(kit.fig(zip([s('v0-token', 'Original checkout: list of tokens'),
-                           s('v0-network', 'Original checkout: list of networks, with a back arrow'),
-                           s('v0-payment', 'Original checkout: payment screen with QR code and address, no back arrow')], [
-        '<b>Token.</b> One tap, and the flow moves on.',
-        '<b>Network.</b> A back arrow, top left. One tap creates the invoice.',
-        '<b>Payment.</b> No way back. A wrong pick stays wrong.']), 'cs-3')))
+    kit.block('9 in 10 payments were unsuccessful, 8 of which on one screen.',
+              'I was Confirmo’s first designer, reporting to the CPO. The checkout had been built to an engineering spec and '
+              'named after its technical outcome: Invoices. In week 1 I audited its 20+ screens and its analytics. In week 2 '
+              'I went through support tickets and user feedback with Sales, Engineering, Product and Support. That turned up '
+              'almost 80 problems.',
+              'Most of the loss sat on the payment screen. One tap on a network locked the exchange rate, created the invoice '
+              'and pushed the buyer there, before they had seen a total. Wallet and address shared that screen, so some paid '
+              'twice, and some didn’t pay at all, afraid of losing their funds.'),
+    kit.panel('<div class="cf-diag">' + kit.fig([(s('trigger', 'The original checkout as a diagram: token list, one tap, network list, '
+                                                   'one tap that saves the pair, locks the rate, creates the invoice and pushes to the '
+                                                   'payment screen. Back from networks to tokens works; back from payment does not.'),
+        '<b>The old flow.</b> One tap on a network saved the pair, locked the rate, created the invoice and pushed the buyer to '
+        'pay. Back to tokens worked. Back from payment didn’t.')], 'cs-1') + '</div>'))
+
+# ---------------------------------------------------------------- the yellow wireframe: what the backend refused
+body += kit.section(
+    kit.block('The most requested fix couldn’t be built.',
+              'Users asked most for a back button on the payment screen. I pitched 59 changes on a painted wireframe, yellow on '
+              'purpose so it could never ship, each tied to an issue from the audit. Most were approved. The ones that touched '
+              'the backend were not, and the back button was one of them.',
+              'Once the payment details were on screen, an invoice had to exist to match them, and changing the pick could '
+              'break the payment. $750M a year reached that checkout. Rebuilding its backend mid-flight was a risk nobody would '
+              'take, so whatever I fixed had to live in the front end.'),
+    kit.panel(kit.fig(zip([s('y-back', 'Yellow wireframe: payment details with a back arrow, top left'),
+                           s('y-cancel', 'Yellow wireframe: processing, with Cancel the payment'),
+                           s('y-retry', 'Yellow wireframe: expired, with Renew rate and retry payment'),
+                           s('y-paid', 'Yellow wireframe: payment received, with Continue to merchant’s store')], [
+        '<b>Back.</b> Refused: by now the invoice existed.',
+        '<b>Cancel.</b> Refused: processing could idle with no way out.',
+        '<b>Retry.</b> Refused: it hit a backend limit.',
+        '<b>Paid.</b> Approved: the old flow never showed that a payment had worked.']), 'cs-4')))
 
 # ---------------------------------------------------------------- breadcrumbs
 body += kit.section(
     kit.block('The breadcrumbs failed, and showed me the real problem.',
-              'I pitched 59 changes on a painted wireframe, each tied to an issue from the audit. Most were approved; the ones '
-              'that touched the backend were not. At 9%, moving the needle mattered more than knowing what moved it, so I '
-              'shipped them together as a live test in our 2 key markets. Success there rose from 11% to 16%.',
+              'At 9%, moving the needle mattered more than knowing what moved it. So I loaded the next version with every fix it '
+              'could carry, and shipped it as a live test in our 2 key markets, our best, where every release went first. '
+              'Success there rose from 11% to 16%. Wallet and address now had a tab each, and what a buyer didn’t need moved '
+              'to a support screen.',
               'In place of a warning that users could not go back, I tried breadcrumbs. They failed: users got a new target to '
               'rage click, and crumb 2 was the favourite. My mistake, and the clue: going back wasn’t the problem. Being pushed '
               'onto the payment screen was.'),
@@ -65,33 +84,30 @@ body += kit.section(
                            s('bc-manual', 'Breadcrumbs version: manual payment with address and total')], [
         '<b>Token.</b> The steps to go, as crumbs.',
         '<b>Network.</b> Crumb 1 done.',
-        '<b>Wallet.</b> Crumb 2 done, and the one users tapped.',
-        '<b>Manual.</b> The same step, paying by address.']), 'cs-4')))
+        '<b>Wallet.</b> A tab of its own, apart from the address. Crumb 2, the one users tapped.',
+        '<b>Manual.</b> The address in its own tab, with the exact values to copy.']), 'cs-4')))
 
-# ---------------------------------------------------------------- Next
-old = [s('push-token', 'Original flow: token list'), s('push-network', 'Original flow: network list'),
-       s('push-payment', 'Original flow: payment screen')]
-new = [s('hold-token', 'New flow: token list, Next switched off'), s('hold-network', 'New flow: network list, token held in the button'),
-       s('hold-next', 'New flow: network picked, Next lit')]
+# ---------------------------------------------------------------- Next, and the layer behind it
 body += kit.section(
     kit.block('I couldn’t give users a back button, so I gave them a forward button.',
-              'The old flow moved on the moment a network was tapped, and trapped people there. Now a tap only selects. The '
-              'choice waits on screen until the user taps Next. It costs one more tap, and traps fewer.',
+              'The old flow moved on the moment a network was tapped. Now a tap only selects. The front end holds it, the price '
+              'shows, nothing is locked, and the buyer moves on with Next. Only then does the held tap reach the backend, which '
+              'sees the flow it always had. The 3 front-end engineers built it. It costs one more tap, and traps fewer.',
               'The test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
               'came back, the new mechanics stayed. That separated the mechanics from the look. Rolled out to all markets, '
               'success rose from 9% to 15%, and to 24% in key markets.'),
-    kit.panel(kit.fig(zip(old, ['<b>Old: token.</b> A tap pushes on.', '<b>Old: network.</b> A tap pushes on.',
-                                '<b>Old: payment.</b> Stuck.']), 'cs-3')
-              + '<div class="cf-gap"></div>'
-              + kit.fig(zip(new, ['<b>New: token.</b> A tap pushes on.', '<b>New: network.</b> A tap holds.',
-                                  '<b>New: Next.</b> Not stuck. Go when ready.']), 'cs-3')))
+    kit.panel(kit.fig(zip([s('hold-token', 'New flow: token list, Next switched off'),
+                           s('hold-network', 'New flow: network list, token held in the button'),
+                           s('hold-next', 'New flow: network picked, Next lit')], [
+        '<b>Token.</b> A tap moves on to networks.', '<b>Network.</b> The token waits in the button.',
+        '<b>Next.</b> A network tap only selects. The buyer goes when ready.']), 'cs-3')))
 
 # ---------------------------------------------------------------- the button and the system
 body += kit.section(
     kit.block('One button took on three jobs.',
-              'The last release kept the flow and finished the look. One button guided the first steps, absorbed the push '
-              'forward, and kept the price in sight to the end, with more detail as it became available: users had been '
-              'sending wrong amounts and wrong tokens.',
+              'In the final release, one button guided the first steps, absorbed the push forward, and kept the price in sight '
+              'to the end, with more detail as it became available: users had been sending wrong amounts and wrong tokens. '
+              'Amounts sit in a true monospace, so 1111 never looks smaller than 888.',
               'It also let me mature Confirmo’s first design system. It covers the full checkout, 20+ screens, and stayed small '
               'by reusing first and creating new only when needed.'),
     kit.panel(kit.fig(zip([s('dock-asleep', 'The button asleep: select token'),
@@ -103,20 +119,39 @@ body += kit.section(
                         '<b>Design system.</b> The Confirmo button in 8 states, then buttons, line items, price breakdown and '
                         'history, payment details, dialogs and controls.')], 'cs-1') + '</div>'))
 
+# ---------------------------------------------------------------- the log: every outcome on one screen
+body += kit.section(
+    kit.block('Every outcome became an entry in one log.',
+              'Past the payment screen, each way a payment could end had a screen of its own, and no two were designed alike. '
+              'Processing was a popup that could idle without failing. Expired got a warning colour, though the buyer only had '
+              'to start again.',
+              'I made the processing screen a log. Processing, paid, expired, overpaid and underpaid all arrive as entries in '
+              'the same list, each with what to do next inside it, such as requesting a refund or paying the rest. The buyer '
+              'stays on a screen they already know.'),
+    kit.panel(kit.fig(zip([s('v0-processing', 'Original checkout: a Processing popup over the payment screen'),
+                           s('v0-expired', 'Original checkout: an Expired screen with an orange clock'),
+                           s('v4-processing', 'Final checkout: processing, with the payment history log'),
+                           s('v4-expired', 'Final checkout: expired without payment, as an entry in the log')], [
+        '<b>Before: processing.</b> A popup that says to wait.',
+        '<b>Before: expired.</b> A screen of its own.',
+        '<b>After: processing.</b> Each step lands in the log as it happens.',
+        '<b>After: expired.</b> The same log, with what to do next.']), 'cs-4 cs-end')))
+
 # ---------------------------------------------------------------- colour
 body += kit.section(
     kit.block('I held colour back, except for the timers.',
               'Colour is what guides the eye. The exception is the timers: two of them, shouting from both ends of the screen. '
               'It still feels like overkill. But in crypto a lost payment costs adoption, and nothing else stopped a user from '
               'paying an expired invoice. I traded restraint for assurance.',
-              'I also made branding self-serve: a client gives one primary colour and an optional accent, and colour maths '
-              'derives the rest.'),
+              'Toning the brand down also answered a long-standing client need: a white-label option. A client gives one '
+              'primary colour and an optional accent, and colour maths derives the rest.'),
     kit.panel(kit.fig(zip([s('timers', 'Payment screen with a timer warning on top and a red timer under the button'),
                            s('desktop', 'Desktop payment screen with the details on a tinted panel'),
                            s('brand-token', 'Green branded checkout: select token'),
                            s('brand-payment', 'Green branded checkout: payment')], [
         '<b>1-2 punch.</b> The bottom timer turns red at 2:59. The top warning comes in at 1:29.',
-        '<b>Desktop.</b> A tinted panel makes the details easier to track when copying them to a phone.',
+        '<b>Desktop.</b> A tinted panel keeps the details easy to track when copying them to a phone. The single-use '
+        'warning is always on, so it is set in accent, not red.',
         '<b>Branded.</b> One colour in from the client.',
         '<b>Branded.</b> The rest derived by colour maths.']), 'cs-4 cs-end')))
 
@@ -129,9 +164,10 @@ growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate. W
           + '</div><p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
     kit.block('The payment success rate tripled, on the same $750M a year.',
-              'The last release took success to 27% across all markets, and to 43% in the 2 key markets, where every release '
-              'went first. With the same volume reaching the checkout, the 18 points gained since I arrived added $135M a year '
-              'in successful payments.',
+              'The final release kept the flow of the one before and finished its look, and within days the success rate rose '
+              'again: from 15% to 27% across all markets, past the 24% crypto industry average, and to 43% in the 2 key '
+              'markets. With volume unchanged, the 18 points gained since I arrived meant $135M a year more in successful '
+              'payments.',
               'Users still got stuck once they moved forward, and that step stayed our biggest drop-off. But choosing when to '
               'move took away the helplessness, and the fear of engaging with the product. Support tickets about it fell sharply.'),
     kit.panel(growth))
@@ -161,12 +197,15 @@ body += kit.section(
     kit.block('Subscriptions launched on that idea, designed in under a month.',
               'Subscriptions was Confirmo’s first new product in almost a decade, launched in partnership with Circle and Solana. '
               'It starts with the wallet, and it was built on the insights that made the checkout work.',
-              'I used Claude Code to go from the PRD to the first wireframes, then from wireframe to high fidelity in days. '
-              'The time it saved went into the prototype: the full flow, below, live.'),
+              'I used Claude Code to go from the PRD to the first wireframes, then from wireframe to high fidelity in days. The '
+              'time it saved went into a prototype real enough that testers went off script: internal users and a merchant '
+              'picked a token they had no balance in, and got stuck. Refresh balances came from that, before launch.'),
     kit.panel(kit.fig(zip([s('wf-1', 'Subscriptions wireframe: select payment'),
                            s('wf-2', 'Subscriptions wireframe: confirm spending limit'),
-                           s('wf-3', 'Subscriptions wireframe: subscription activated')], [
-        '<b>Wireframe.</b> Select payment.', '<b>Wireframe.</b> Confirm spending limit.', '<b>Wireframe.</b> Activated.']), 'cs-3')),
+                           s('wf-3', 'Subscriptions wireframe: subscription activated'),
+                           s('subs-hifi', 'Subscriptions, high fidelity: choose a token, with Refresh balances')], [
+        '<b>Wireframe.</b> Select payment.', '<b>Wireframe.</b> Confirm spending limit.', '<b>Wireframe.</b> Activated.',
+        '<b>High fidelity.</b> Refresh balances shows when a pick falls short.']), 'cs-4 cs-end')),
     kit.panel('<div class="protoband cf-proto">' + P + '</div>', cls='cf-protopanel'))
 
 body += kit.section('<h2 class="cf-end">It couldn’t be done.<br>That’s no reason<br>not to fix it.</h2>', cls='cs-last cf-close')
@@ -180,6 +219,10 @@ CSS = """
 .cf-cap a,.cs-text a{color:var(--ink);text-underline-offset:3px}
 .cf-gap{height:clamp(32px,5vw,64px)}
 .cf-wf{max-width:760px;margin-inline:auto}
+/* the trigger diagram (2026-07-29 page): its labels are dark ink, so in dark mode it sits on a light card */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-diag .cs-shot{background:#ecebf1;border-radius:8px;padding:clamp(8px,2vw,24px)}}
+:root[data-theme="dark"] .cf-diag .cs-shot{background:#ecebf1;border-radius:8px;padding:clamp(8px,2vw,24px)}
+.cf-diag figcaption{max-width:60ch}
 /* the growth chart, as on the live page: pairs of bars on a baseline, numbers in a mono */
 .cf-growth{--acc:#6030d8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,6vw,88px);max-width:820px;margin:0 auto}
 .cf-growth .bars{display:flex;align-items:flex-end;gap:clamp(4px,1vw,10px);height:clamp(170px,24vw,300px);border-bottom:1px solid var(--ink);padding-top:28px}

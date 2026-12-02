@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Starcount case, cxg trial in the Clarus case design. python3 starcount/build.py -> starcount/index.html
+"""Starcount case, cxg v2 in the Clarus case design. python3 starcount/build.py -> starcount/index.html
 
-Screens (img/), all captured from the live page ~/Claude/Portfolio/starcount/ with headless Chrome:
-  product.webp   the full Audiences screen (live HTML over the 2018-09-28 screenshot), native 1920x1080 at 2x
-  extruded.webp  the 3D screen (live HTML over the 2019-04-04 screenshot), native 1824x1026 at 2x
-  acc-*/reb-*    the 4 paired heatmap screens, sc-p01a..p04a (UNbalanced) and sc-p01b..p04b (REbalanced),
-                 the same filter step in each pair: 100%, top 75%, top 50%, top 10%
-  f-*            details cropped from product.webp: the layer toggles, the upload, the motivations filter, the insight pane
-  infer-*, venn-*  the two diagrams, light and dark captures
+v2 is built from every source (TheRecord, the CV, live cxd, every FolioCatalog version, cxg v1); see _work/intake.md
+and _work/screens.md for what each source gave and why each screen is on the page.
+
+Screens (img/):
+  product.webp   the full Audiences screen at 27" (live cxd HTML over the 2018-09-28 screenshot), 1920x1080 at 2x   [v1]
+  infer-*, venn-*  the two live cxd diagrams, light and dark captures                                              [v1]
+  v0.webp        Audiences v0, the proof of concept (FolioCatalog 2024-07-09 Figma render, cropped to the screen)
+  v2.webp        Audiences v2, the wishlist built in (2024-07-09 render, cropped to the screen, callouts left out)
+  toggles.webp   the switch study, 4 states with add/discard (2024-07-09 render, guide bands flattened to white)
+  tiny.webp      Audiences at 1280 wide (2024-07-09 render, cropped to the screen, callouts left out)
+  acc-*/reb-*    the 4 paired heatmap screens of live cxd, sc-p01a..p04a (accurate) and sc-p01b..p04b (rebalanced)  [v1]
+  extruded.webp  the 3D screen (live cxd HTML over the 2019-04-04 screenshot), 1824x1026 at 2x                     [v1]
 """
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
@@ -16,36 +21,37 @@ kit = K.kit
 OUT = '/Users/cgair/Claude/CxgCases/starcount'
 
 def wh(n): return Image.open(f'{OUT}/img/{n}.webp').size
-def s(n, alt, maxw=None):
-    w, h = wh(n); return kit.shot(f'img/{n}.webp', alt, maxw=maxw, w=w, h=h)
+def s(n, alt, maxw=None, sq=False):
+    w, h = wh(n); t = kit.shot(f'img/{n}.webp', alt, maxw=maxw, w=w, h=h)
+    return t.replace('class="cs-shot"', 'class="cs-shot sq"') if sq else t   # sq: the corners are in the picture
 def themed(n, alt, maxw=None):
     """a diagram with a light and a dark capture"""
     w, h = wh(n + '-light'); mw = f' style="max-width:{maxw}px"' if maxw else ''
     return (f'<picture><source srcset="img/{n}-dark.webp" media="(prefers-color-scheme: dark)">'
             f'<img class="sc-dia" src="img/{n}-light.webp" alt="{kit.esc(alt)}" loading="lazy" width="{w}" height="{h}"{mw}></picture>')
 
-# ---- top
+# ---- top (title, desc and the 5 tags: his calls of 2026-12-02)
 top = K.top(
-    'Starcount’s Audiences lied on purpose, and hit its £1M <span class="nw">first-year</span> target in 91 days.',
-    'Starcount built a clever dataset of its own, and had rights to data nobody had monetized before. I designed '
-    'Audiences, the product that put it in clients’ hands: a live map of UK demand. The accurate map was useless, '
-    'so I made it lie.',
+    'I sold a lie.',
+    'Starcount, a London data intelligence company, sold its data only as consultancy reports. I designed Audiences, '
+    'the product that put it in clients’ hands: a live map of UK demand. An accurate map showed little beyond London, '
+    'so I made it lie, and Audiences hit its £1M first-year target in 91 days.',
     [('Role', 'Head of Product Design'), ('Years', '2016–19'),
      ('Product', 'Audience data platform'), ('Market', 'B2B, data intelligence'), ('Platform', 'Web')])
 
-hero = kit.panel(s('product', 'Starcount Audiences: a map of the South East coloured by audience score, with London and '
-                   'Manchester compared, a motivations filter, a customer file uploading, a postcode search and the '
-                   'Audience Insight pane'), 'cs-hero sc-hero')
+hero = kit.panel(s('product', 'Starcount Audiences full screen: a map of the South East coloured by audience score, with '
+                   'London and Manchester compared, a motivations filter, a customer file uploading, a postcode search '
+                   'and the Audience Insight pane'), 'cs-hero sc-hero')
 
-# ---- 1. the data, and what it became
+# ---- 1. one product, not three
 data = kit.section(
-    kit.block('Starcount’s data reached clients only as consultancy reports.',
-              'Its inference layer tied what people follow to what they care about: relations advertisers pay for. '
-              'All of it flowed through one tool, The Observatory, used only by Starcount’s own consultancy to write '
-              'reports for big brands. The company wanted a product clients could drive themselves.',
-              'The overhauled Observatory caught on and led to 2 data deals: Twitter’s first ever, and Royal Mail. '
-              '~20M UK tweets a day refreshed the inferred interests daily. Royal Mail deliveries, crossed with '
-              'location metadata, placed demand on every UK postcode. Three datasets became one product: the map.'),
+    kit.block('The plan was a product per dataset. I argued for one.',
+              'Starcount’s inference layer tied what people follow to what they care about: relations advertisers pay '
+              'for. All of it flowed through one tool, The Observatory, used only by Starcount’s own consultancy to '
+              'write reports for big brands. The company wanted a product clients could drive themselves.',
+              'I redesigned The Observatory first. Then 2 data deals landed: Twitter’s first ever, with 20M UK tweets a '
+              'day, and Royal Mail, with what was delivered where. That one product: a map of UK demand built on all '
+              'three, across 1.7M postcodes and 27M households.'),
     kit.panel(kit.fig([
         (themed('infer', 'If A follows B, and B follows C, A might have an interest in C too'),
          '<b>Core data.</b> Interests inferred from who follows whom.'),
@@ -53,17 +59,57 @@ data = kit.section(
          '<b>Three datasets.</b> Starcount’s interests, Twitter’s daily refresh, Royal Mail’s postcodes.'),
     ], 'sc-data')))
 
-# ---- 2. the lie
+# ---- 2. v0, then discovery
+disc = kit.section(
+    kit.block('Everyone liked the rough v0 but me.',
+              'I patched it together fast from our other products: one passion as a heatmap, a persona card, a CSV '
+              'export. It proved the concept, and the company set a £1M first-year target on the strength of it.',
+              'I wanted to see what we could do if we really tried, so I ran 3 rounds: data and engineering on how far '
+              'the data could go, sales on what clients always asked for and never got, and our closest clients on '
+              'their wishlist, constraints aside. The high hitters: upload their own customers and catchments, drop a '
+              'pin for a geofence, see it all as density, and find lookalike markets.'),
+    kit.panel(kit.fig([
+        (s('v0', 'Audiences v0: a purple heatmap of the Midlands for one passion, a passions picker, a postcode with a '
+              'radius, top passions, a persona card and an export button', sq=True),
+         '<b>v0.</b> One passion as a heatmap, a persona card, an export.'),
+        (s('v2', 'Audiences v2: CRM on and catchment off, a postcode pinned with a 24 km radius over Oxfordshire, its '
+              'top passions, and the audience summary', sq=True),
+         '<b>v2.</b> The wishlist built in: client files on and off, a pin with a radius, a summary.'),
+    ], 'cs-2 cs-end sc-disc')))
+
+# ---- 3. features: one switch for every upload
+feat = kit.section(
+    kit.block('Every feature ran through the map, in both directions.',
+              'Clients overlaid their own customer and catchment files, and dropped pins to define bespoke geofences. '
+              'Testers loved watching the map shift as they switched a file on and off, so I made that switch the one '
+              'control for every upload, with 6 states: file upload, processing, cancel, ON, OFF, delete.',
+              'Filters fine-tuned an audience, and the summary pane updated live. Lookalikes ran the logic in reverse: '
+              'given a market that works, it suggested areas with matching interests and behaviors. All of it had to '
+              'fit the small laptops sales reps carried, and a 27-inch screen.'),
+    kit.panel(kit.fig([
+        (s('toggles', 'Four states of the catchment switch: empty with an add button, uploading, on, and off, the last '
+                      'three with a discard button', maxw=300),
+         '<b>One switch.</b> 4 of its states: empty, uploading, on, off, each with its add or discard.'),
+        (s('tiny', 'Audiences at 1280 wide: the layer bar with customers, catchment, geofence and filter, London’s '
+                   'passions, a customer file uploading, and the Audience Insight pane', sq=True),
+         '<b>1280 wide.</b> On a rep’s laptop, the filter folds into the layer bar, and stats and export move to the '
+         'bottom bar.'),
+    ], 'cs-end sc-feat')))
+
+# ---- 4. the lie
 STEPS = [('100', '100%'), ('75', 'Top 75%'), ('50', 'Top 50%'), ('10', 'Top 10%')]
 def strip(kind, name):
     cells = ''.join(f'<div>{s(f"{kind}-{k}", f"{name} map of England, heat filter at {t.lower()}")}<span>{t}</span></div>' for k, t in STEPS)
     return f'<div class="sc-strip">{cells}</div>'
 lie = kit.section(
     kit.block('The map was accurate but useless, so I made it lie, correctly.',
-              'Nudging a filter by 8% blanked 90% of the country: London always won. Clients needed to see where else '
-              'demand existed, not where people live.',
+              'In round after round of testing in our office, Audiences wowed on sight, then let people down in use. '
+              'Nudging the filter by 8% blanked 90% of the country: London always won. Clients already knew London '
+              'was dense. They came to find demand everywhere else.',
               'With the Data team I rebalanced the projection: technically wrong, like a subway map, and chosen for the '
-              'decision it serves.'),
+              'decision it serves. At 100% both maps show exactly the same data; as the filter tightens, the rebalanced '
+              'one thins out the way users expect. It was questioned internally as a risk, and became one of the '
+              'product’s best-received features.'),
     kit.panel('<div class="sc-lie">'
               f'<figure>{strip("acc", "Accurate")}<figcaption><b>Accurate.</b> One step in, London and one speck are left. '
               'At the top 10%, nothing.</figcaption></figure>'
@@ -71,89 +117,53 @@ lie = kit.section(
               'the country, and at the top 10% London and one spot in the north remain.</figcaption></figure>'
               '</div>'))
 
-# ---- 3. the prototype sold it
+# ---- 5. the prototype sold it
 proto = kit.section(
-    kit.block('Clients committed on the strength of the prototype alone.',
+    kit.block('The prototype was the sales deck.',
               'Most of our clients still ran software from the 90s. When sales walked in with a rough proof of concept, '
               'prospects wanted it on sight, price unset, features half-built. So every pass ran function and polish in '
-              'equal parts: the prototype was the sales deck.',
-              '3D extrusion tied height to value, which freed color for secondary cues. Animation showed interest '
-              'moving as waves: in and out of London, or spreading across neighboring areas.'),
+              'equal parts, and the polish alone had 3 months of exploration behind it.',
+              'Where demand was densest, color maxed out and the heatmap lost its punch. 3D extrusion tied height to '
+              'value, which freed color for secondary cues. Animation showed interest moving as waves: in and out of '
+              'London, or spreading across neighboring areas.'),
     kit.panel(kit.fig([
         (s('extruded', 'Audiences in 3D: London’s areas extruded by audience score, with the Audience Insight pane'),
          '<b>Extruded.</b> Audience score as height, around London. Color is left for other cues.')], 'cs-1')))
 
-# ---- 4. features
-# the layer bar: whole on wide screens; on a phone in 3 pieces at one scale, so its labels stay readable.
-# Not lazy: one of the two is always hidden, and a hidden lazy image never loads.
-BAR_ALT = ('The layer bar: Customers off, Lookalikes, Catchment, Geofence with 12 pins and Motivations with 14 picks on, '
-           'each with a delete, then the heat filter')
-feat = kit.section(
-    kit.block('Every feature ran through the map, in both directions.',
-              'Clients overlaid their own CRM and catchment files, and dropped pins to define bespoke geofences. '
-              'Every upload ran through one <span class="nw">6-state</span> toggle: file upload, processing, cancel, ON, OFF, delete. I sized '
-              'it for the small laptops sales reps carried.',
-              'Filters fine-tuned an audience, and the summary pane updated live. Lookalikes ran the logic in reverse: '
-              'given a market that works, it suggested areas with matching interests and behaviors.'),
-    kit.panel(
-        kit.fig([('<div class="sc-bar-d">' + s('f-bar', BAR_ALT).replace(' loading="lazy"', '') + '</div>'
-                  '<div class="sc-bar-m" role="img" aria-label="' + kit.esc(BAR_ALT) + '">'
-                  + ''.join(f'<img class="cs-shot" src="img/f-bar{i}.webp" alt="" width="{wh(f"f-bar{i}")[0]}" '
-                            f'height="{wh(f"f-bar{i}")[1]}" style="width:{wh(f"f-bar{i}")[0] / 589 * 100:.2f}%">' for i in (1, 2, 3))
-                  + '</div>',
-                  '<b>Layers.</b> Customers, lookalikes, catchment, geofence, motivations: one toggle each, with its '
-                  'count and a delete.')], 'cs-1 sc-bar')
-        + kit.fig([
-            (s('f-upload', 'Upload customer file: a .csv with customer_id, postcode, segment, uploading, with a cancel'),
-             '<b>Upload.</b> A customer file on its way in, with its cancel.'),
-            (s('f-filter', 'The motivations filter: lifestyle, financial, time and social media groups, with counts of picks'),
-             '<b>Filters.</b> Motivations picked by group, with a count on each.'),
-            (s('f-insight', 'The Audience Insight pane: passions, lifestyle, financial and time motivations'),
-             '<b>Summary.</b> The insight pane follows every filter.'),
-        ], 'sc-feat')))
-
 # ---- close
 last = kit.section(
-    kit.block('The map that lied was among the product’s best received features.',
-              'The rebalanced heatmap had been questioned internally as a risk. Audiences passed its £1M first-year '
-              'target on day 91. Accurate is a property of the data; helpful is a design decision. Clients paid for the '
-              'decision.',
-              'Design grew from one designer reporting into engineering to a <span class="nw">5-person</span> department driving product.'),
+    kit.block('Audiences passed the £1M target set on its rough v0 in 91 days.',
+              'With the lie, the 3D and the waves in place, it flew off the virtual shelves. Accurate is a property '
+              'of the data; helpful is a design decision.',
+              'I joined as Starcount’s first product designer, reporting into engineering. Design grew into a '
+              '<span class="nw">5-person</span> department driving product, and I hired and led the team.'),
     cls='cs-last')
 
 CSS = """
 .sc-hero{padding-bottom:clamp(24px,4vw,56px)}
 .cs-shot{border-radius:6px}
+.cs-shot.sq{border-radius:0}
 .sc-dia{display:block;width:100%;height:auto;margin-inline:auto}
-.cs-row+.cs-row{margin-top:clamp(40px,6vw,72px)}
+.nw{white-space:nowrap}
 /* the data panel: the wide inference diagram beside the Venn */
 .sc-data{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);align-items:end;gap:clamp(32px,5vw,72px)}
-.nw{white-space:nowrap}
+.cs-row figcaption{max-width:44ch}
+.sc-disc figcaption{min-height:2.9em}
+/* features: the switch study beside the 1280 screen, bottom-aligned */
+.sc-feat{grid-template-columns:minmax(0,.36fr) minmax(0,1fr);align-items:end}
 /* the lie: two rows of the same 4 filter steps */
 .sc-lie figure+figure{margin-top:clamp(40px,6vw,72px)}
 .sc-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
 .sc-strip span{display:block;margin-top:10px;text-align:center;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .sc-lie figcaption{margin-top:16px;font-size:14px;line-height:1.45;color:var(--body);max-width:60ch}
 .sc-lie figcaption b{font-weight:600;color:var(--ink)}
-.cs-row figcaption{max-width:44ch}
-/* features: the bar on top, then 3 details, top-aligned */
-.sc-bar-m{display:none}
-.sc-bar-m img{margin:0}
-.sc-bar-m img+img{margin-top:8px}
-.sc-feat{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.72fr);align-items:start;max-width:1000px;margin-inline:auto}
-.sc-bar{max-width:1000px;margin-inline:auto}
 @media (max-width:860px){.sc-data{grid-template-columns:1fr}.sc-data .sc-dia{max-width:560px}}
 @media (max-width:600px){
   .sc-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sc-feat{grid-template-columns:1fr}
-  .sc-bar-d{display:none}
-  .sc-bar-m{display:block}
+  .cs-2,.sc-feat{grid-template-columns:1fr}
+  .sc-feat .cs-shot[src*="toggles"]{max-width:200px!important}
   .cs-top .cs-facts{grid-template-columns:1fr}
-  .sc-feat figure:nth-child(2) .cs-shot{max-width:300px}
-  .sc-feat figure:nth-child(3) .cs-shot{max-width:220px}
 }
 """
-body = top + hero + '\n' + data + lie + proto + feat + last
-K.write_case('starcount', 'Starcount · Cesar Garcia', body,
-             desc='Starcount’s Audiences lied on purpose, and hit its £1M first-year target in 91 days.',
-             tint='#66fff7', css_extra=CSS)
+body = top + hero + '\n' + data + disc + feat + lie + proto + last
+K.write_case('starcount', 'Starcount · Cesar Garcia', body, desc='I sold a lie.', tint='#66fff7', css_extra=CSS)
