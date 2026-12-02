@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Confirmo, cxg v3 (Clarus case design, his "I" voice). v2 is kept at _work/v3/build-v2.py.
+"""Confirmo, cxg v4 (outline: OUTLINE-v4-confirmo.md; v3 kept at _work/v3/build-v3.py) (Clarus case design, his "I" voice). v2 is kept at _work/v3/build-v2.py.
 v3 brief: BRIEF-v3-confirmo.md. Titles + screens tell the story alone; every row of screens shares one height (a desktop
 screen keeps it and is wider); source screens only, fresh 3x captures of the live cxd page's HTML screens
 (_work/v3/make_img.py); the log section cut; the craft test (v3 vs v4) added; the page ends on a recap.
@@ -73,18 +73,16 @@ body += kit.section(
               'Once the payment details were on screen, an invoice had to exist to match them, and changing the pick could '
               'break the payment. $750M a year reached that checkout. Rebuilding its backend mid-flight was a risk nobody would '
               'take, so every fix had to live in the front end.'),
-    kit.panel(kit.fig(zip([s('y-token', 'Yellow wireframe: select token, each token with its number of networks, the total pinned below'),
-                           s('y-tabs', 'Yellow wireframe: select payment method, Pay from Wallet and Manual as tabs'),
+    kit.panel(kit.fig(zip([s('y-tabs', 'Yellow wireframe: select payment method, Pay from Wallet and Manual as tabs'),
                            s('y-back', 'Yellow wireframe: payment details, with a back arrow top left'),
                            s('y-paid', 'Yellow wireframe: payment received, with Continue to merchant’s store')], [
-        '<b>Token.</b> Approved: each token shows its networks, and the total stays in view.',
         '<b>Payment method.</b> Approved: wallet and address get a tab each.',
-        '<b>Back arrow.</b> Refused: by this screen, the invoice existed.',
-        '<b>Paid.</b> Approved: the old flow never showed that a payment had worked.']), 'cs-4')))
+        '<b>Back arrow.</b> Refused on this screen: by now, the invoice existed.',
+        '<b>Paid.</b> Approved: the old flow never showed that a payment had worked.']), 'cs-3')))
 
 # ---------------------------------------------------------------- 3. breadcrumbs
 body += kit.section(
-    kit.block('The breadcrumbs failed, and showed me the real problem.',
+    kit.block('Success rose to 16%. The breadcrumbs still failed, and showed me why.',
               'At 9%, moving the needle mattered more than knowing what moved it. So I loaded the next version with every fix it '
               'could carry, and shipped it as a live test in our 2 key markets, our best, where every release went first. '
               'Success there rose from 11% to 16%. The approved fixes went with it: wallet and address in tabs of their own, '
@@ -114,106 +112,73 @@ body += kit.section(
         '<b>Token.</b> A tap moves on to networks.', '<b>Network.</b> The token waits in the button.',
         '<b>Next.</b> A network tap only selects. The buyer goes when ready.']), 'cs-3')))
 
-# ---------------------------------------------------------------- 5. the craft test: same flow, v3 against v4
-PAIRS = [('payment', 'v3-payment', 'v4-payment'), ('processing', 'v3-processing', 'v4-processing'), ('paid', 'v3-paid', 'v4-paid')]
-V3 = ['<b>v3 · Payment.</b> Brand purple on top, brand yellow below.',
-      '<b>v3 · Processing.</b> Confirmations counted, 3 of 10.',
-      '<b>v3 · Paid.</b> The payment history, step by step.']
-V4 = ['<b>v4 · Payment.</b> Same step, on white. One price line and the button.',
-      '<b>v4 · Processing.</b> Same step. Progress in percent, every figure in the history.',
-      '<b>v4 · Paid.</b> Same step. One line per event, then a rating.']
-w3, h3 = size('v3-payment'); w4, h4 = size('v4-payment'); K4 = (w4 / h4) / (w3 / h3) * 100   # v4 width that matches v3's height
-craft = '<div class="cf-craft" style="--k4:{:.3f}%">'.format(K4)
-for i, (step, a, _) in enumerate(PAIRS):
-    craft += f'<figure class="v3 o{2 * i + 1}">{s(a, f"v3, the first full rollout: {step}")}<figcaption>{V3[i]}</figcaption></figure>'
-for i, (step, _, b) in enumerate(PAIRS):
-    craft += f'<figure class="v4 o{2 * i + 2}">{s(b, f"v4, the final release: {step}, same step as v3")}<figcaption>{V4[i]}</figcaption></figure>'
-craft += '</div>'
+# ---------------------------------------------------------------- 5. the final release: same flow, the craft, and its evidence
 body += kit.section(
-    kit.block('Same flow, a finished look. Success rose from 15% to 27%.',
-              'The final release kept every step and tap of the one before. The UX stayed the same; the craft changed. The '
-              'brand’s purple and yellow frame gave way to a white ground, and every element on every screen was refined.',
+    kit.block('Same flow, a finished look. Success rose to 27%, and 43% in key markets.',
+              'The final release kept every step and tap of the one before. Only the craft changed. The brand’s purple and '
+              'yellow frame gave way to a white ground, and one button took on three jobs: it guided the first steps, absorbed '
+              'the push forward, and kept the price in sight to the end.',
               'Within days, success rose from 15% to 27% across all markets, and to 43% in key markets. Nothing else changed: '
-              'same volume, same merchants, no marketing. On payments, trust is the product. Working isn’t enough: a checkout '
-              'has to look solid, with a professional business behind it.'),
-    kit.panel(craft))
-
-# ---------------------------------------------------------------- 6. the button and the system
-body += kit.section(
-    kit.block('One button took on three jobs.',
-              'In the final release, one button guided the first steps, absorbed the push forward, and kept the price in sight '
-              'to the end, with more detail as it became available: users had been sending wrong amounts and wrong tokens. '
-              'Amounts sit in a true monospace, so 1111 never looks smaller than 888.',
-              'It also let me mature Confirmo’s first design system. It covers the full checkout, 20+ screens, and stayed small '
-              'by reusing first and creating new only when needed.'),
-    kit.panel(kit.fig(zip([s('dock-asleep', 'The button asleep: select token'),
+              'same volume, same merchants, no marketing. Working isn’t enough for a payment. It has to look like a solid '
+              'business stands behind it.'),
+    kit.panel(eq([[('v3-payment', 'The release before: payment screen in the brand’s purple and yellow frame',
+                    '<b>Before.</b> The brand frame: purple on top, yellow below.'),
+                   ('v4-payment', 'The final release: the same payment screen on white',
+                    '<b>After.</b> Same step, same taps. A white ground, one price line, and the amount and network in the button.')]],
+                 hmax=680, cls='cf-pair')
+              + '<div class="cf-gap cf-gap2"></div>' + kit.fig(zip([s('dock-asleep', 'The button asleep: select token'),
                            s('dock-waking', 'The button waking: converted price, select network'),
                            s('dock-live', 'The button live: amount, token and network')], [
-        '<b>Asleep.</b> Adds guidance.', '<b>Waking.</b> Previews the converted price.', '<b>Live.</b> Full summary.']), 'cs-3 cf-dock')
-              + '<div class="cf-gap"></div><div class="cf-ds">'
-              + kit.fig([(s('ds-states', 'Design system board, Confirmo button in 8 states: select token, select network, ready '
-                            'with Next, payment, processing, verify, paid, and done'),
-                          '<b>8 states.</b> The same button from first tap to paid, in Confirmo’s first design system.')], 'cs-1')
-              + '</div>'))
+        '<b>Asleep.</b> Asks for a token.', '<b>Waking.</b> Shows the converted price.',
+        '<b>Live.</b> Amount, token and network, in a true monospace: 1111 never looks smaller than 888.']), 'cs-3 cf-dock')
+              + '<div class="cf-gap"></div>'
+              + eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
+                      '<b>Timers.</b> The one place colour shouts: red at 2:59 below, a warning at 1:29 on top. I traded '
+                      'restraint for assurance.'),
+                     ('desktop', 'Desktop payment screen, wider, with the details on a tinted panel',
+                      '<b>Desktop.</b> The same payment, wider. The details sit on a tinted panel, easy to copy to a phone.')]],
+                   hmax=520)))
 
-# ---------------------------------------------------------------- 7. colour
-body += kit.section(
-    kit.block('I held colour back, except for the timers.',
-              'Colour is what guides the eye. The exception is the timers: two of them, shouting from both ends of the screen. '
-              'It still feels like overkill. But in crypto a lost payment costs adoption, and nothing else stopped a user from '
-              'paying an expired invoice. I traded restraint for assurance.',
-              'With a more toned-down brand, we could finally address a long-standing client need: a white-label option. A '
-              'client gives one primary colour and an optional accent, and colour maths derives the rest.'),
-    kit.panel(eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
-                    '<b>1-2 punch.</b> The bottom timer turns red at 2:59. The top warning comes in at 1:29.'),
-                   ('desktop', 'Desktop payment screen, wider, with the details on a tinted panel',
-                    '<b>Desktop.</b> The same payment, wider. A tinted panel keeps the details easy to track when copying them to a '
-                    'phone. The single-use warning is always on, so it is set in accent, not red.')],
-                  [('brand-token', 'Green branded checkout: select token', '<b>Branded.</b> One colour in from the client.'),
-                   ('brand-payment', 'Green branded checkout: payment', '<b>Branded.</b> The rest derived by colour maths.')]],
-                 hmax=520)))
-
-# ---------------------------------------------------------------- 8. results
+# ---------------------------------------------------------------- 6. the peak: every rung on one chart
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
+RUNGS = ((9, 11, 'base', 'When I arrived'), (None, 16, 'test', 'Breadcrumbs test'), (15, 24, 'ver', 'With Next'),
+         (27, 43, 'out', 'Final release'))
 growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate. When I arrived: 9% all markets, 11% key markets. '
-          'With Next: 15% and 24%. Final release: 27% and 43%.">'
-          + ''.join(f'<div class="g"><div class="bars">{bar(a, c + " all")}{bar(k, c + " key")}</div><p>{t}</p></div>'
-                    for a, k, c, t in ((9, 11, 'base', 'When I arrived'), (15, 24, 'ver', 'With Next'), (27, 43, 'out', 'Final release')))
+          'Breadcrumbs test, key markets only: 16%. With Next: 15% and 24%. Final release: 27% and 43%.">'
+          + ''.join(f'<div class="g"><div class="bars">{bar(a, c + " all") if a else ""}{bar(k, c + " key")}</div><p>{t}</p></div>'
+                    for a, k, c, t in RUNGS)
           + '</div><p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
-    kit.block('4x in key markets, 3x overall, on the same $750M a year.',
-              'Key markets went from 11% to 43%, and all markets from 9% to 27%, past the 24% crypto industry average. The '
-              'volume didn’t change. On the same $750M a year, those 18 points meant $135M a year more in successful payments.',
+    kit.block('$135M a year more, on the same $750M.',
+              'Success is the share of payments that reached the checkout and went through. All markets went from 9% to 27%, '
+              'past the 24% crypto industry average, and key markets from 11% to 43%. The volume didn’t change, so those 18 '
+              'points meant $135M a year more in successful payments.',
               'Support tickets about getting stuck fell, mirroring the rise in success.'),
     kit.panel(growth))
 
-# ---------------------------------------------------------------- 9. Subscriptions + the live prototype
+# ---------------------------------------------------------------- 7. the coda: white-label and Subscriptions, + the live prototype
 P = open(f'{D}/proto/proto.html').read()
 body += kit.section(
-    kit.block('The checkout’s best idea became a new product: Subscriptions.',
-              'In the checkout, I had worked out a one-click version for when backend resources came free: start with the '
-              'wallet, not the token. Connect first, and it offers only the tokens the wallet holds, on the right network. In '
-              'the checkout, it stayed a concept.',
-              'Subscriptions was built on it: Confirmo’s first new product in almost a decade, launched with Circle and Solana, '
-              'and designed in under a month. I used Claude Code to go from the PRD to the first wireframes, then from '
-              'wireframe to high fidelity in days.',
-              'The time it saved went into a prototype real enough that testers went off script: internal users and a merchant '
-              'picked a token they had no balance in, and got stuck. Refresh balances came from that, before launch.'),
-    kit.panel(kit.fig(zip([s('wf-1', 'Subscriptions wireframe: select payment'),
-                           s('wf-2', 'Subscriptions wireframe: confirm spending limit'),
-                           s('wf-3', 'Subscriptions wireframe: subscription activated'),
-                           s('subs-hifi', 'Subscriptions, high fidelity: choose a token, with Refresh balances')], [
-        '<b>Wireframe.</b> Select payment.', '<b>Wireframe.</b> Confirm spending limit.', '<b>Wireframe.</b> Activated.',
-        '<b>High fidelity.</b> Refresh balances shows when a pick falls short.']), 'cs-4')),
+    kit.block('Two more things grew out of the checkout: white-label, and a new product.',
+              'With the brand toned down, we could finally offer what clients had long asked for: white-label. A client gives '
+              'one primary colour and an optional accent, and colour maths derives the rest.',
+              'In the checkout, a wallet-first, one-click version stayed my concept. It became Subscriptions: Confirmo’s first '
+              'new product in almost a decade, launched with Circle and Solana, and designed in under a month. I used Claude '
+              'Code to go from the PRD to wireframes, then to high fidelity in days. The time it saved went into a prototype '
+              'real enough that testers went off script, picked a token they had no balance in, and got stuck. Refresh '
+              'balances came from that, before launch.'),
+    kit.panel(eq([[('brand-token', 'Green branded checkout: select token', '<b>White-label.</b> One colour in from the client.'),
+                   ('brand-payment', 'Green branded checkout: payment', '<b>White-label.</b> The rest derived by colour maths.')],
+                  [('wf-1', 'Subscriptions wireframe: select payment', '<b>Subscriptions.</b> The wireframe, from the PRD with Claude Code.'),
+                   ('subs-hifi', 'Subscriptions, high fidelity: choose a token, with Refresh balances',
+                    '<b>Subscriptions.</b> High fidelity: Refresh balances, found by testers.')]], hmax=520)),
     kit.panel('<div class="protoband cf-proto">' + P + '</div>', cls='cf-protopanel'))
 
-# ---------------------------------------------------------------- 10. recap
+# ---------------------------------------------------------------- 8. the close: no numbers
 body += kit.section(
     '<h2 class="cf-end">The back button never shipped.<br>The fix did.</h2>'
-    + K.stats([('4x', 'Key markets, from 11% to 43%'), ('3x', 'All markets, from 9% to 27%, past the 24% average'),
-               ('$135M', 'A year recovered, on the same $750M'), ('0', 'Backend changes')])
-    + '<p class="cf-recap">I was Confirmo’s first designer. I fixed its checkout in a layer on the front end, built its first '
-      'design system, and designed Subscriptions, launched with Circle and Solana.</p>',
+    + '<p class="cf-recap">Users never needed to go back. They needed not to be pushed. I gave them that in the front end, on '
+      'a backend that never changed, and built Confirmo’s first design system on the way.</p>',
     cls='cs-last cf-close')
 
 # ---------------------------------------------------------------- styles and scripts
@@ -222,7 +187,7 @@ CSS = """
 .cs-3 figcaption b{margin-right:0}
 .cf-cap{margin-top:clamp(20px,3vw,32px);text-align:center;font-size:14px;color:var(--body)}
 .cf-cap a,.cs-text a{color:var(--ink);text-underline-offset:3px}
-.cf-gap{height:clamp(32px,5vw,64px)}
+.cf-gap{height:clamp(32px,5vw,64px)}.cf-gap2{height:clamp(48px,8vw,112px)}
 /* the 3 button crops are wide: on a phone, one per line so the button reads */
 @media (max-width:600px){.cs-3.cf-dock{grid-template-columns:1fr;max-width:320px;gap:24px}.cs-3.cf-dock figcaption{font-size:14px;margin-top:10px}}
 /* one height per row: figures grow in proportion to their aspect ratio (flex set inline), capped at --hm tall */
@@ -246,12 +211,14 @@ CSS = """
 .cf-ds img{border-radius:clamp(8px,1.2vw,14px)}
 .cf-ds figcaption{max-width:60ch}
 /* the growth chart, as on the live page: pairs of bars on a baseline, numbers in a mono */
-.cf-growth{--acc:#6030d8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,6vw,88px);max-width:820px;margin:0 auto}
+.cf-growth{--acc:#6030d8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,4.5vw,64px);max-width:900px;margin:0 auto}
+.cf-growth .bars:has(.test){justify-content:center}.cf-growth .b.test{flex:0 0 calc(50% - clamp(2px,.5vw,5px))}
 .cf-growth .bars{display:flex;align-items:flex-end;gap:clamp(4px,1vw,10px);height:clamp(170px,24vw,300px);border-bottom:1px solid var(--ink);padding-top:28px}
 .cf-growth .b{position:relative;flex:1;height:calc(var(--v) / 43 * 100%);border-radius:5px 5px 0 0}
 .cf-growth .b span{position:absolute;left:-8px;right:-8px;bottom:100%;padding-bottom:6px;text-align:center;font:500 clamp(12px,1.4vw,16px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
 .cf-growth .base.all{background:color-mix(in srgb,var(--soft) 45%,transparent)}
 .cf-growth .base.key{background:color-mix(in srgb,var(--soft) 80%,transparent)}
+.cf-growth .b.test{background:color-mix(in srgb,var(--acc) 70%,transparent)}
 .cf-growth .all{background:color-mix(in srgb,var(--acc) 45%,transparent)}
 .cf-growth .key{background:var(--acc)}
 .cf-growth .out.key span{color:var(--acc);font-weight:600}
