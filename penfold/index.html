@@ -1,0 +1,227 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penfold · Cesar Garcia</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Pensions took days. Ours took minutes. Penfold, from a 7-day first version to 3,000 savers and £4M under management in year one.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@600&display=swap">
+<style>
+*,::before,::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+ul{list-style:none}
+
+/* ---- the page (new). Screens inside .cs-in are Figma layers and keep the Figma classes below. ---- */
+:root{--bg:#ffffff;--ink:#141413;--body:#4f4d49;--soft:#8c8a85;--rule:#dfddd8;--panel:#efeeeb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--ink:#f3f2ee;--body:#b9b6b0;--soft:#85827c;--rule:#2c2b29;--panel:#1d1c1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121211;--ink:#f3f2ee;--body:#b9b6b0;--soft:#85827c;--rule:#2c2b29;--panel:#1d1c1b;color-scheme:dark}
+body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.cs{max-width:1328px;margin:0 auto;padding-block:clamp(48px,9vw,120px) clamp(72px,10vw,140px);padding-left:max(clamp(20px,5vw,64px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,5vw,64px),env(safe-area-inset-right,0px))}
+.cs h1,.cs h2{font-family:"Inter Tight",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;color:var(--ink);text-wrap:balance}
+.cs h1{font-size:clamp(38px,6.4vw,88px);line-height:1.03;letter-spacing:-.022em;max-width:17ch}
+.cs-lede{margin-top:clamp(24px,3vw,40px);font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--ink)}
+.cs-facts{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;border-top:1px solid var(--rule)}
+.cs-facts div{padding-top:16px}
+.cs-facts dt{font-size:14px;color:var(--soft)}
+.cs-facts dd{margin-top:2px;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.cs-panel{margin-top:clamp(32px,5vw,64px);background:var(--panel);border-radius:6px;padding:clamp(24px,6vw,88px)}
+.cs-hero{padding-block:clamp(24px,4vw,56px) 0;display:flex;justify-content:center}
+.cs section{margin-top:clamp(88px,13vw,184px)}
+.cs-text{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(32px,6vw,96px);align-items:start}
+.cs-text h2{font-size:clamp(28px,3.5vw,48px);line-height:1.1;letter-spacing:-.018em;max-width:16ch}
+.cs-text div{max-width:52ch;padding-top:.35em}
+.cs-text p+p{margin-top:1em}
+/* a Figma layer at true size, scaled to its box by the script at the end */
+.cs-scr{position:relative;width:100%;margin-inline:auto;overflow:hidden}
+.cs-in{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--panel);text-align:left;line-height:1.5}
+.cs-row{display:grid;gap:clamp(20px,3vw,40px) clamp(16px,2.4vw,32px)}
+.cs-3{grid-template-columns:repeat(3,1fr);max-width:1020px;margin-inline:auto}
+.cs-4{grid-template-columns:repeat(4,1fr)}
+.cs-row figure{display:flex;flex-direction:column;min-width:0}
+.cs-end figure{justify-content:flex-end}
+.cs-row figcaption{margin-top:16px;font-size:14px;line-height:1.45;color:var(--body);max-width:30ch}
+.cs-end figcaption{min-height:5.8em}
+.cs-row figcaption b{font-weight:600;color:var(--ink)}
+.cs-3 figcaption b{margin-right:.5em;font-variant-numeric:tabular-nums}
+.cs-brief{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.cs-lists{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(24px,4vw,56px);align-items:start}
+.cs-list h3{font-size:14px;font-weight:400;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.cs-list li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.4;color:var(--ink)}
+.cs-last{padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule)}
+@media (max-width:860px){
+  .cs-text{grid-template-columns:1fr}
+  .cs-4{grid-template-columns:repeat(2,1fr)}
+  .cs-lists{grid-template-columns:1fr}
+  .cs-facts{grid-template-columns:repeat(2,1fr)}
+  .cs-facts div{padding-bottom:16px}
+}
+@media (max-width:600px){
+  .cs-brief{grid-template-columns:1fr}
+  .cs-brief .cs-scr{max-width:260px!important}
+  .cs-3{gap:12px}
+  .cs-3 figcaption{font-size:12px}
+}
+/* a light shadow under each screen (his call 2026-12-01): code sprites that know their corner radius, and pictures */
+.cs-sh{box-shadow:0 12px 30px rgba(0,0,0,.09),0 2px 6px rgba(0,0,0,.05)}
+.cs-shot{filter:drop-shadow(0 10px 20px rgba(0,0,0,.10)) drop-shadow(0 2px 4px rgba(0,0,0,.05))}
+/* plain images (screens that are pictures, not code) */
+.cs-shot{display:block;width:100%;height:auto;margin-inline:auto}
+.cs-2{grid-template-columns:repeat(2,1fr)}
+.cs-1{grid-template-columns:1fr}
+.cs-row figcaption.cs-wide{max-width:60ch}
+
+.pf-hero{max-width:900px}
+.cs-5{grid-template-columns:repeat(5,1fr)}
+.cs-6{grid-template-columns:repeat(6,1fr)}
+.cs-row figcaption b,.cs-3 figcaption b{margin-right:0}
+.pf-wide figcaption{max-width:60ch}
+.pf-wide figure+figure{margin-top:clamp(24px,4vw,56px)}
+.pf-tight{margin-top:16px}
+/* paper pictures (sketches, the Estimate montage): no shadow; white paper sinks into the panel in light, black in dark */
+.cs-shot.pf-flat{filter:none;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.cs-shot.pf-flat{mix-blend-mode:screen}}
+/* the 2 fixed diagrams: 6 days to a pension, and the instant pension */
+.pf-relays{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,5vw,72px)}
+.pf-relay h3{font-size:14px;font-weight:400;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.pf-relay ol{list-style:none}
+.pf-relay li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.5;color:var(--ink)}
+.pf-relay b{font-weight:600}
+.pf-n{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;padding-top:2px}
+.pf-h{grid-column:2;font-size:13px;color:var(--soft)}
+.pf-relay li:last-child .pf-h{color:var(--ink);font-weight:600}
+.pf-after li:first-child .pf-h{color:var(--ink);font-weight:600}
+.pf-after li:not(:first-child) .pf-t{color:var(--soft)}
+.pf-after li:not(:first-child) b{font-weight:400}
+.pf-relay code{font:500 12.5px/1 ui-monospace,"SF Mono",Menlo,monospace;padding:3px 6px;border-radius:4px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.pf-relay code.pf-key{background:var(--ink);color:var(--bg)}
+.pf-after li:not(:first-child) code{color:var(--soft)}
+/* App Store reviews, live: they cycle every 6s while on screen; hover or focus holds one; arrows and dots step */
+.pf-voices{margin-top:clamp(48px,6vw,88px);border-top:1px solid var(--rule);padding-top:20px}
+.pf-qhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.pf-dots{display:flex;gap:2px}
+.pf-dots button{width:16px;height:16px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.pf-dots button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--soft);opacity:.4}
+.pf-dots button[aria-current="true"]::before{background:var(--ink);opacity:1}
+.pf-qs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:clamp(24px,3vw,40px);outline:none}
+.pf-quote{display:grid}
+.pf-quote blockquote{grid-area:1/1;transition:opacity .4s ease}
+.pf-quote blockquote[hidden]{display:block;opacity:0;visibility:hidden}
+.pf-q{font:600 clamp(24px,3vw,40px)/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.015em;color:var(--ink);max-width:28ch;text-wrap:balance}
+.pf-who{margin-top:14px;font-size:15px;color:var(--body)}
+.pf-nav{display:flex;gap:8px}
+.pf-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.pf-nav button:hover{border-color:var(--soft)}
+.pf-nav svg{width:16px;height:16px}
+.pf-qs:focus-visible,.pf-nav button:focus-visible,.pf-dots button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pf-quote blockquote{transition:none}}
+/* the closing line */
+.pf-close p{font:600 clamp(38px,6.4vw,88px)/1.03 "Inter Tight",Inter,sans-serif;letter-spacing:-.022em;color:var(--ink)}
+@media (max-width:860px){
+  .pf-relays{grid-template-columns:1fr}
+  .cs-5,.cs-6{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:600px){
+  .cs-5,.cs-6{gap:12px}
+  .cs-5 figcaption{font-size:12px}
+  .pf-qs{grid-template-columns:1fr}
+  .cs-2{grid-template-columns:1fr}
+}
+
+.cs{padding-top:28px}
+.cx-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:clamp(48px,8vw,104px)}
+.cx-top a{color:var(--ink);text-decoration:none}
+.cx-mark{font:700 15px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.06em}
+.cx-links{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.cx-links a{font:700 11px/1 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);transition:color .15s}
+.cx-links a:hover{color:var(--ink)}
+.cs-foot{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--rule);padding-top:28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:16px;font-size:15px}
+.cs-foot a{color:var(--ink);text-decoration:none}
+.cs-foot a:last-child{text-align:right}
+.cs-foot span{font-size:13px;color:var(--soft)}
+/* facts: as many columns as the page has facts */
+.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr)}
+/* a row of headline numbers (optional) */
+.cx-stats{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(var(--ns,3),minmax(0,1fr));gap:24px 32px}
+.cx-stats b{display:block;font:600 clamp(32px,4vw,56px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.cx-stats span{display:block;margin-top:8px;font-size:14px;color:var(--body);max-width:24ch}
+@media (max-width:600px){.cs-facts{grid-template-columns:1fr}.cx-links{gap:14px}.cx-links a{font-size:10px}.cx-stats{grid-template-columns:1fr 1fr}}
+@supports (color:color-mix(in srgb,red,blue)){
+:root{--bg:color-mix(in srgb,#ff5081 3%,#ffffff);--panel:color-mix(in srgb,#ff5081 7%,#efeeeb);--rule:color-mix(in srgb,#ff5081 12%,#dfddd8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:color-mix(in srgb,#ff5081 4%,#121211);--panel:color-mix(in srgb,#ff5081 8%,#1d1c1b);--rule:color-mix(in srgb,#ff5081 14%,#2c2b29)}}
+:root[data-theme="dark"]{--bg:color-mix(in srgb,#ff5081 4%,#121211);--panel:color-mix(in srgb,#ff5081 8%,#1d1c1b);--rule:color-mix(in srgb,#ff5081 14%,#2c2b29)}
+:root[data-theme="light"]{--bg:color-mix(in srgb,#ff5081 3%,#ffffff);--panel:color-mix(in srgb,#ff5081 7%,#efeeeb);--rule:color-mix(in srgb,#ff5081 12%,#dfddd8)}
+}
+</style>
+</head><body>
+<div class="cs">
+<header class="cx-top"><a class="cx-mark" href="../">CXG</a><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
+<main>
+<header class="cs-top">
+  <h1>Pensions took days. Ours took minutes.</h1>
+  <p class="cs-lede">Penfold is a pension you open and manage on mobile and web. I joined 7 days before a funding deadline, shipped an ugly, slow and cumbersome first version in time, then spent the year making it fast and finding who it was for.</p>
+  <div class="cx-stats" style="--ns:3"><div><b>0 → 1</b><span>Live product in 7 days</span></div><div><b>£4M</b><span>Under management, year one</span></div><div><b>3,000</b><span>Savers, year one</span></div></div>
+  <dl class="cs-facts" style="--nf:3"><div><dt>Role</dt><dd>Founding Designer, first hire</dd></div><div><dt>Timeline</dt><dd>Jun 2019 to May 2020</dd></div><div><dt>Users</dt><dd>UK savers</dd></div></dl>
+</header>
+<div class="cs-panel "><div class="cs-row cs-3 pf-hero"><figure><img class="cs-shot" src="img/hero-1.webp" alt="Penfold dashboard: the yearly goal ring, with contributions paused" loading="lazy" width="408" height="880"></figure><figure><img class="cs-shot" src="img/hero-2.webp" alt="Penfold saving: monthly amount, payment day, growth chart and debit details" loading="lazy" width="408" height="880"></figure><figure><img class="cs-shot" src="img/hero-3.webp" alt="Penfold Combine: request submitted for a pension with Aviva" loading="lazy" width="408" height="880"></figure></div></div>
+<section class="">
+<div class="cs-text"><h2>The first version went live in 7 days. Signing up took over 15 minutes.</h2><div><p>The deadline needed a live product with real customers, and I knew nothing about pensions. Day 1, I read the proof of concept’s code and sketched. Day 2, I checked every required step was covered. Day 3, it was ready. Day 4, it went to our developer, with 3 days to ship.</p><p>With more time, I’d have made it shorter. But engineering was building on the same code as me, so I kept the flow as close to the proof of concept as I could, to stay off their own tight deadline. We made the deadline, and funding was secured. The flow was 10 pages and 33 steps long, and took up to 6 days to set up a pension.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1 pf-wide"><figure><picture><source media="(prefers-color-scheme: dark)" srcset="img/sketches-dk.webp" width="2800" height="853"><img class="cs-shot pf-flat " src="img/sketches-lt.webp" alt="Day-one sketches: notes, a 3D pot, dashboard layouts, the donut and the transaction rows" loading="lazy" width="2800" height="853"></picture><figcaption>Day 1: notes and sketches for the pot, the donut and the transaction view.</figcaption></figure><figure><img class="cs-shot" src="img/first-onboarding.webp" alt="The first onboarding, all 10 pages: the 3 things to know, sign-up, savings path and calculator, plan selection, the full sign-up form, documents, monthly payment, standing order and confirmation" loading="lazy" width="2682" height="1601"><figcaption>The first onboarding, all 10 pages. Personal details were split over 2 of them, far apart: the 2nd and the 6th.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>Mobile and modular onboarding tripled signups.</h2><div><p>The long onboarding won the funding, but bled users from day one: around 80% dropped off, and our investors watched acquisition closely. I had seen it coming. The new onboarding had half the screens, in a logical order: how much to save, then how to invest it, and only once you’d committed, your personal details. No more filling in every detail, only to find the product didn’t fit.</p><p>Making it modular meant changing our data model. Accounts assumed one or more pensions, so zero didn’t work, and the flow couldn’t save progress before an account existed. Fixing that let users finish each module on its own, when it suited them.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1 pf-wide"><figure><img class="cs-shot" src="img/modular-onboarding.webp" alt="The modular onboarding: contribution, investment risk level, personal info, Direct Debit, and done" loading="lazy" width="2682" height="1919"><figcaption>The modular onboarding: how much to save, how to invest it, then personal details and the Direct Debit.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>I argued for desktop. The live data disagreed.</h2><div><p>One developer meant one platform. I favoured desktop, because a mobile-only pension would look less serious. The live data quickly disagreed. With a few tweaks to the components, I made a mobile flow that gave us the desktop one for free.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-2"><figure><img class="cs-shot" src="img/duo-fund.webp" alt="Choosing a fund, on desktop and on mobile" loading="lazy" width="1293" height="905"><figcaption>Choosing a fund, on desktop and on mobile.</figcaption></figure><figure><img class="cs-shot" src="img/duo-dashboard.webp" alt="The dashboard, on desktop and on mobile" loading="lazy" width="1293" height="905"><figcaption>The dashboard, on desktop and on mobile.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>The pension took up to 6 days. I&nbsp;made it instant.</h2><div><p>Signup now took a few minutes, but creating the pension needed 4 IDs, made one after another: ours, then the Custodian’s, the Operator’s and the Bank’s. None of the 3 shared our enthusiasm for speed. Up to 144 hours: better than the banks, an eternity by any other standard.</p><p>With some prodding, I learned their ID checks were manual, and a wrong ID could simply be overwritten, with no consequence. So we created 2 temporary IDs, tracked them, and replaced them as the real ones arrived: instant pensions, a first in our industry. Built, tested and launched that afternoon.</p><p>It almost didn’t work: money paid in couldn’t be received until all the IDs were corrected. But the investment fund took a few days to accept its first sum, so it acted as an unofficial escrow, covering every edge case.</p></div></div>
+<div class="cs-panel "><div class="pf-relays"><div class="pf-relay "><h3>6 days to a pension</h3><ol><li><span class="pf-n">01</span><span class="pf-t">Once the user finishes onboarding, Penfold creates a request for a pension and a <code class="">userID</code></span></li><li><span class="pf-n">02</span><span class="pf-t">Penfold passes it on to the <b>Custodian</b>, to create <code class="">custodianID</code></span><span class=pf-h>up to 24 hours</span></li><li><span class="pf-n">03</span><span class="pf-t">Penfold receives the new ID and passes it on to the <b>Operator</b>, to create <code class="">operatorID</code></span><span class=pf-h>up to 72 hours</span></li><li><span class="pf-n">04</span><span class="pf-t">Penfold receives the new ID and passes it on to the <b>Bank</b>, to create <code class="">bankID</code></span><span class=pf-h>up to 48 hours</span></li><li><span class="pf-n">05</span><span class="pf-t">With all 4 IDs, Penfold creates the <code class="pf-key">pension</code></span><span class=pf-h>up to 144 hours in all</span></li></ol></div><div class="pf-relay pf-after"><h3>Instant pension</h3><ol><li><span class="pf-n">01</span><span class="pf-t">Once the user finishes onboarding, Penfold creates a <code class="">userID</code>, 2 <code class="">temporaryIDs</code>, and the <code class="pf-key">pension</code></span><span class=pf-h>instant</span></li><li><span class="pf-n">02</span><span class="pf-t">The <b>Custodian</b>, <b>Operator</b>, and <b>Bank</b> receive the <code class="">userID</code> and the <code class="">temporaryIDs</code></span></li><li><span class="pf-n">03</span><span class="pf-t">The <b>Custodian</b>, <b>Operator</b>, and <b>Bank</b> take up to 72h to create <code class="">custodianID</code>, <code class="">operatorID</code>, and <code class="">bankID</code></span></li><li><span class="pf-n">04</span><span class="pf-t">Penfold receives the new IDs, updates the ID ledger, the <b>Operator</b>, and the <b>Bank</b></span></li><li><span class="pf-n">05</span><span class="pf-t">With all 4 IDs, Penfold creates… no wait, we’ve done this part instantly, in the first step</span></li></ol></div></div></div>
+<div class="cs-panel pf-tight"><div class="cs-row cs-5"><figure><img class="cs-shot" src="img/shipped-1.webp" alt="Sign up for free: email and password" loading="lazy" width="498" height="1076"><figcaption><b>Sign up.</b> Email and password.</figcaption></figure><figure><img class="cs-shot" src="img/shipped-2.webp" alt="Welcome: 3 steps, investment fund first, 25% complete" loading="lazy" width="498" height="1076"><figcaption><b>Welcome.</b> 3 steps, 25% done.</figcaption></figure><figure><img class="cs-shot" src="img/shipped-3.webp" alt="Invest: select risk level, Level 1 selected" loading="lazy" width="498" height="1076"><figcaption><b>Invest.</b> Pick a risk level.</figcaption></figure><figure><img class="cs-shot" src="img/shipped-4.webp" alt="Welcome: personal information complete, payment details left, 75% complete" loading="lazy" width="498" height="1076"><figcaption><b>Welcome.</b> 1 step left, 75% done.</figcaption></figure><figure><img class="cs-shot" src="img/shipped-5.webp" alt="Dashboard: investment fund, next payment and the yearly goal" loading="lazy" width="498" height="1076"><figcaption><b>Dashboard.</b> The pension, ready.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>With the big leaks patched, I went after single-digit gains.</h2><div><p>We checked the funnel daily, and every drop was discussed at the morning stand-up. I followed up with FullStory, rage clicks and coffee. Every Friday, Support and I, and sometimes a guest user, went through the week’s top complaints and requests.</p><p>I started a voluntary beta programme for users keen to try new things and give feedback. When we shipped what a user had asked for, I thanked them personally, and every fix on a reported bug or feature got an auto-reply.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1 pf-wide"><figure><picture><source media="(max-width:600px) and (prefers-color-scheme: dark)" srcset="img/montage-sm-dk.webp" width="1392" height="1667"><source media="(max-width:600px)" srcset="img/montage-sm-lt.webp" width="1392" height="1667"><source media="(prefers-color-scheme: dark)" srcset="img/montage-dk.webp" width="2800" height="1667"><img class="cs-shot pf-flat " src="img/montage-lt.webp" alt="The savings estimate prototype: 12 screens, wireframe to high fidelity, wired up with interaction lines and annotated in handwriting: review copy, more contrast, check touch targets, not helpful for small values, allows inconsistent state, spacing" loading="lazy" width="2800" height="1667"></picture><figcaption>The Estimate screen in 12 states, wireframe to final, wired as a prototype, with review notes: copy, contrast, touch targets, an inconsistent state.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>“But what if I die?” Asked in the morning, shipped that afternoon.</h2><div><p>That’s how Joe T. wrapped up a Friday guest session. After the meeting, I asked Support to call our partners: nominating a beneficiary was a manual process, and all we needed were a few inputs.</p><p>I put up a single screen, built entirely from existing components, and challenged the engineers to ship it before drinks. We thanked Joe from the pub.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-3"><figure><img class="cs-shot" src="img/beneficiary-1.webp" alt="Nominate beneficiary: empty form, Nominate switched off" loading="lazy" width="567" height="1230"><figcaption><b>Empty.</b> Nominate stays off.</figcaption></figure><figure><img class="cs-shot" src="img/beneficiary-2.webp" alt="Nominate beneficiary: filled, declaration accepted" loading="lazy" width="568" height="1230"><figcaption><b>Filled.</b> Declaration accepted.</figcaption></figure><figure><img class="cs-shot" src="img/beneficiary-3.webp" alt="Nominate beneficiary: success" loading="lazy" width="567" height="1230"><figcaption><b>Done.</b> Records being updated.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>Growth stalled, so I suggested a new target: the pensioned.</h2><div><p>For months we tried to educate the unpensioned, the self-employed in particular. They simply didn’t seem to care. With no clear holes left in the product, I suggested we target those who’d proven they cared, by already having a pension.</p><p>Combine, which moves a pension from another provider into Penfold, sat 9th on our website, dead last. The site was already a bit stiff, so we redesigned all of it, and Combine moved up to 3rd.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1 pf-wide"><figure><picture><source media="(max-width:600px)" srcset="img/web-before-sm.webp" width="758" height="538"><img class="cs-shot" src="img/web-before.webp" alt="The Penfold website before: hero “Create a new pension in minutes”, the page as a minimap with Find and combine marked 9th from the top, and the Find and combine section" loading="lazy" width="1726" height="538"></picture><figcaption><b>Before.</b> “Create a new pension in minutes.” Find and combine, 9th from the top.</figcaption></figure><figure><picture><source media="(max-width:600px)" srcset="img/web-after-sm.webp" width="758" height="538"><img class="cs-shot" src="img/web-after.webp" alt="The Penfold website redesigned: hero “Create a new pension, or Combine existing ones”, the page as a minimap with Combine old pensions marked 3rd from the top, and the Combine section" loading="lazy" width="1726" height="538"></picture><figcaption><b>After.</b> “Create a new pension, or Combine existing ones.” Combine, 3rd from the top.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>Combine became the flagship, and signups grew 6x.</h2><div><p>The new target made Combine the product’s flagship overnight, and put it at the top of my list. Any minor improvement now had an outsized effect on growth, so we shipped every refinement as soon as it was ready.</p><p>Growth finally caught up with the product: the new strategy yielded 6x the signups.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-3"><figure><img class="cs-shot" src="img/combine-1.webp" alt="Combine, first version: employer, provider, policy number and amount, all optional" loading="lazy" width="780" height="1689"><figcaption><b>01</b> Bare minimum. There from the start, not a priority for months.</figcaption></figure><figure><img class="cs-shot" src="img/combine-2.webp" alt="Combine: amount, scheme number, provider and the provider’s address, all required" loading="lazy" width="780" height="1689"><figcaption><b>02</b> Provider’s address required. With low usage we had filled it in ourselves; now we couldn’t.</figcaption></figure><figure><img class="cs-shot" src="img/combine-3.webp" alt="Combine: provider picked from a dropdown, no address" loading="lazy" width="780" height="1689"><figcaption><b>03</b> Address gone: an exhaustive list of providers, picked from a dropdown.</figcaption></figure><figure><img class="cs-shot" src="img/combine-4.webp" alt="Combine: a pop-up explaining the pension amount" loading="lazy" width="780" height="1689"><figcaption><b>04</b> Our first pop-up, easier to dismiss than a full page and a Back button.</figcaption></figure><figure><img class="cs-shot" src="img/combine-5.webp" alt="Combine: employer back, filled in for an Aviva pension" loading="lazy" width="780" height="1689"><figcaption><b>05</b> Employer back, so users could name their pensions as they combined more pots.</figcaption></figure><figure><img class="cs-shot" src="img/combine-6.webp" alt="Combine: success, with Combine another" loading="lazy" width="780" height="1689"><figcaption><b>06</b> Combine another, without starting from scratch.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>From 0 to 3,000 savers, and £4M under management, in year one.</h2><div><p>For months the market challenged us, and we challenged everything else: how fast our partners moved, and how much our audience actually cared. We kept failing until we didn’t. The one thing never up for debate was how well we served our users.</p><p>To this day, Penfold is the best working experience I’ve had, and a true 0 → 1. It now manages over £1B, and was voted Best Pension 2026.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-6"><figure><img class="cs-shot" src="img/wall-01.webp" alt="Penfold: Set up your pension: new user" loading="lazy" width="407" height="882"></figure><figure><img class="cs-shot" src="img/wall-02.webp" alt="Penfold: Welcome: getting started" loading="lazy" width="405" height="882"></figure><figure><img class="cs-shot" src="img/wall-03.webp" alt="Penfold: Dashboard: yearly goal" loading="lazy" width="407" height="882"></figure><figure><img class="cs-shot" src="img/wall-04.webp" alt="Penfold: Dashboard: contributions paused" loading="lazy" width="407" height="882"></figure><figure><img class="cs-shot" src="img/wall-05.webp" alt="Penfold: Pause contributions" loading="lazy" width="405" height="882"></figure><figure><img class="cs-shot" src="img/wall-06.webp" alt="Penfold: Combine: success" loading="lazy" width="407" height="882"></figure><figure><img class="cs-shot" src="img/wall-07.webp" alt="Penfold: Transactions" loading="lazy" width="407" height="882"></figure><figure><img class="cs-shot" src="img/wall-08.webp" alt="Penfold: Invest: fund and risk level" loading="lazy" width="405" height="882"></figure><figure><img class="cs-shot" src="img/wall-09.webp" alt="Penfold: Payment: pay-in amount and debit details" loading="lazy" width="407" height="882"></figure><figure><img class="cs-shot" src="img/wall-10.webp" alt="Penfold: Nominate beneficiary" loading="lazy" width="407" height="882"></figure><figure><img class="cs-shot" src="img/wall-11.webp" alt="Penfold: What is a beneficiary" loading="lazy" width="406" height="882"></figure><figure><img class="cs-shot" src="img/wall-12.webp" alt="Penfold: Estimate: pay-in amount, monthly income and the growth chart" loading="lazy" width="407" height="882"></figure></div></div>
+<div class="pf-voices"><div class="pf-qhead"><span>App Store, April to June 2020 · 12 reviews, all five stars</span><div class="pf-dots" id="pf-dots" aria-label="Reviews"></div></div><div class="pf-qs" id="pf-qs" role="region" aria-roledescription="carousel" aria-label="App Store reviews" tabindex="0"><div class="pf-quote" aria-live="off"><blockquote role="group" aria-roledescription="slide" aria-label="1 of 12"><p class="pf-q">“Setting up my pension with Penfold took me 5mins.”</p><p class="pf-who">Bobby, 14 May 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="2 of 12" hidden><p class="pf-q">“I’ve put off sorting out my pension for AGES as I always assumed it would be annoying and complicated.”</p><p class="pf-who">Kim, 13 May 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="3 of 12" hidden><p class="pf-q">“I’m a self-employed wedding photographer so I didn’t feel like I fit in properly with other providers.”</p><p class="pf-who">Cara, 14 May 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="4 of 12" hidden><p class="pf-q">“…customer service was not patronising just helpful”</p><p class="pf-who">Michelle, 18 May 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="5 of 12" hidden><p class="pf-q">“Having been trying to set up a pension for ages. This was really easy!”</p><p class="pf-who">Bennew05, 22 April 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="6 of 12" hidden><p class="pf-q">“Super simple and easy to set up”</p><p class="pf-who">Caroline, 22 April 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="7 of 12" hidden><p class="pf-q">“Great App!”</p><p class="pf-who">Daniela, 24 April 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="8 of 12" hidden><p class="pf-q">“Great app, simple, clean and no jargon, easy to understand and says what it does on the tin!”</p><p class="pf-who">LMKeys, 24 April 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="9 of 12" hidden><p class="pf-q">“Super helpful with deciding the right amount to submit monthly”</p><p class="pf-who">Kanisha, 1 May 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="10 of 12" hidden><p class="pf-q">“Great easy to use app, fantastic service”</p><p class="pf-who">Ed, 19 May 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="11 of 12" hidden><p class="pf-q">“So simple”</p><p class="pf-who">BPHollins, 4 June 2020</p></blockquote><blockquote role="group" aria-roledescription="slide" aria-label="12 of 12" hidden><p class="pf-q">“I’ve never set up a pension before, and this made it a breeze I had my account set up in 5 mins.”</p><p class="pf-who">TamIyn, 25 June 2020</p></blockquote></div><div class="pf-nav"><button type="button" data-d="-1" aria-label="Previous review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" data-d="1" aria-label="Next review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div></div></div>
+</section>
+<section class="pf-close"><p>Ship often.<br>Make it fast.<br>Target accordingly.</p></section>
+</main>
+<footer class="cs-foot"><a href="../">← All work</a><span>&copy; 2026 Cesar Garcia</span><a href="../mara/">Mara →</a></footer>
+</div>
+<script>
+(function(){var s=[].slice.call(document.querySelectorAll('.cs-scr'));
+function lay(){s.forEach(function(e){var w=e.clientWidth;if(w)e.firstElementChild.style.transform='scale('+(w/parseFloat(e.getAttribute('data-w')))+')';});}
+lay();window.addEventListener('resize',lay);
+if(window.ResizeObserver){var r=new ResizeObserver(lay);s.forEach(function(e){r.observe(e);});}
+})();
+</script>
+<script>
+(function(){var r=document.getElementById('pf-qs'),q=r.querySelectorAll('blockquote'),live=r.querySelector('.pf-quote'),dots=document.getElementById('pf-dots'),i=0,held=false,seen=false,timer;
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(n){i=(n+q.length)%q.length;q.forEach(function(e,j){e.hidden=j!==i});dots.querySelectorAll('button').forEach(function(d,j){d.setAttribute('aria-current',j===i)})}
+function tick(){clearTimeout(timer);if(still||held||!seen||document.hidden)return;timer=setTimeout(function(){go(i+1);tick()},6000)}
+function step(d){live.setAttribute('aria-live','polite');go(i+d);tick()}
+q.forEach(function(e,j){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Review '+(j+1)+' of '+q.length);d.addEventListener('click',function(){step(j-i)});dots.appendChild(d)});
+r.querySelectorAll('.pf-nav button').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.d)})});
+r.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();step(d)}});
+[r,dots].forEach(function(el){el.addEventListener('mouseenter',function(){held=true;tick()});el.addEventListener('mouseleave',function(){held=false;tick()})});
+r.addEventListener('focusin',function(){held=true;tick()});r.addEventListener('focusout',function(){held=false;live.setAttribute('aria-live','off');tick()});
+document.addEventListener('visibilitychange',tick);
+if(window.IntersectionObserver)new IntersectionObserver(function(es){seen=es[0].isIntersecting;tick()},{threshold:.5}).observe(r);go(0)})();
+</script>
+</body></html>
