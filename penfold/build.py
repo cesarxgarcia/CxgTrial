@@ -6,6 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
+K.VERSION = 'v3'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -40,15 +41,26 @@ body += kit.panel(row(['hero-1', 'hero-2', 'hero-3'], 'cs-3 pf-hero', [
     'Penfold saving: monthly amount, payment day, growth chart and debit details',
     'Penfold Combine: request submitted for a pension with Aviva'])) + '\n'
 
-# ---- Jun: live in 7 days
+# ---- the moment: a section whose proof is a decision, not a screen (reusable: copy moment() and its CSS into any case)
+def moment(idea, rows, note='', head=('Before', 'After')):
+    """idea: the move in one line (display serif). rows: (name, before, after), read row by row. note: one line under it."""
+    tr = ''.join(f'<div class="mo-r" role="row"><span class="mo-k" role="rowheader">{k}</span>'
+                 f'<span class="mo-b" role="cell">{b}</span><span class="mo-a" role="cell">{a}</span></div>' for k, b, a in rows)
+    return (f'<div class="cs-panel mo"><p class="mo-idea">{idea}</p>'
+            f'<div class="mo-t" role="table" aria-label="{kit.esc(head[0])} and {kit.esc(head[1])}">'
+            f'<div class="mo-r mo-h" role="row"><span role="columnheader"></span><span role="columnheader">{head[0]}</span>'
+            f'<span role="columnheader">{head[1]}</span></div>{tr}</div>'
+            + (f'<p class="mo-note">{note}</p>' if note else '') + '</div>')
+
+# ---- 1. live in 7 days
 body += kit.section(
     kit.block('The first version went live in 7 days. Signing up took over 15 minutes.',
-              'I joined 7 days before a funding deadline that needed a live product with real customers, and I knew nothing about pensions. '
-              'Day 1, I read the proof of concept’s code and sketched. Day 2, I checked every required step was covered. '
-              'Day 3, it was ready. Day 4, it went to our developer, with 3 days to ship.',
-              'With more time, I’d have made it shorter. But engineering was building on the same code as me, so I kept the flow '
-              'as close to the proof of concept as I could, to stay off their own tight deadline. Our first customers signed up that week, '
-              'and funding was secured. The flow was 10 pages and 33 steps long.'),
+              'Penfold had a proof of concept and no customers. I joined as first hire, 7 days before a funding round that needed a live '
+              'product with real customers, and I knew nothing about pensions. Day 1, I read the proof of concept’s code and sketched. '
+              'Day 4, it went to our developer, with 3 days to ship.',
+              'It shipped as the week allowed: 10 pages, 33 steps, over 15 minutes. The code depended on the order of the questions, so I kept '
+              'the flow as close to the proof of concept as I could, rather than hand engineering a rewrite on their own deadline. '
+              'A dozen customers signed up that week, and the round closed.'),
     kit.panel(kit.fig([
         (duo('sketches', 'Day-one sketches: notes, a 3D pot, dashboard layouts, the donut and the transaction rows'),
          'Day 1: notes and sketches for the pot, the donut and the transaction view.'),
@@ -57,14 +69,15 @@ body += kit.section(
          'The first onboarding, all 10 pages. Personal details were split over 2 of them, far apart: the 2nd and the 6th.'),
     ], 'cs-1 pf-wide')))
 
-# ---- Jul: modules
+# ---- 2. modules
 body += kit.section(
     kit.block('Around 80% dropped off. I&nbsp;broke onboarding into modules.',
-              'Nothing was saved until the very end, so anyone who stopped halfway had to start again, and most never came back. '
-              'Our investors watched acquisition closely, and I had seen it coming.',
-              'I grouped the 33 steps into modules, each one finished on its own, whenever it suited you. That meant changing our data model: '
-              'accounts assumed one or more pensions, so an account with none didn’t work. The new onboarding had half the screens, '
-              'in a logical order: how much to save, then how to invest it, and only once you’d committed, your personal details.'),
+              'Around 80% of the people our website sent never finished. Every morning I watched where they stopped, in FullStory session '
+              'replays. Nothing was saved until the very end: creating the account and creating the pension were the same event, so leaving '
+              'halfway meant coming back to nothing, and most never came back.',
+              'I worked with our developer to split them: an account on just email and password, and the rest in modules you could finish '
+              'in your own time. The new onboarding had half the screens, in a logical order: how much to save, then how to invest it, '
+              'and only once you’d committed, your personal details.'),
     kit.panel(kit.fig([
         (s('steps-33', 'The first onboarding’s 33 steps, page by page, in coloured groups: the 3 things to know, sign-up, '
            'the savings calculator, monthly payment, choosing a fund, documents, the sign-up form, and the standing order'),
@@ -73,11 +86,12 @@ body += kit.section(
          'The modular onboarding: how much to save, how to invest it, then personal details and the Direct Debit.'),
     ], 'cs-1 pf-wide')))
 
-# ---- mobile feeds desktop
+# ---- 3. mobile feeds desktop
 body += kit.section(
     kit.block('I argued for desktop. The live data disagreed.',
-              'One developer meant one platform. I favoured desktop, because a mobile-only pension would look less serious. '
-              'The live data quickly disagreed: not having mobile was our biggest cause of drop-off.',
+              'One developer meant one platform. I argued for desktop: a pension that worked on a phone but not on a computer would look '
+              'less serious, and with money, trust is everything. The live data quickly disagreed: not having mobile was our biggest cause '
+              'of drop-off.',
               'Building the mobile views from the desktop ones, I found most components only needed new spacing, a new size, or a part '
               'shown or hidden. So I made mobile the source that fed desktop: one set of components, built once. It halved the engineering '
               'load and let us ship daily, at the cost of a few desktop screens that didn’t look or work as well as they could. '
@@ -89,77 +103,56 @@ body += kit.section(
         (s('duo-fund', 'Choosing a fund, on desktop and on mobile', maxw=820), 'Choosing a fund, built once, on desktop and on mobile.'),
     ], 'cs-1 pf-wide')))
 
-# ---- Sep: instant pension
-def relay(title, steps, cls=''):
-    li = ''.join(f'<li><span class="pf-n">{i + 1:02d}</span><span class="pf-t">{t}</span>{f"<span class=pf-h>{h}</span>" if h else ""}</li>'
-                 for i, (t, h) in enumerate(steps))
-    return f'<div class="pf-relay {cls}"><h3>{title}</h3><ol>{li}</ol></div>'
-C = lambda t, k='': f'<code class="{k}">{t}</code>'
-before = relay('6 days to a pension', [
-    (f'Once the user finishes onboarding, Penfold creates a request for a pension and a {C("userID")}', ''),
-    (f'Penfold passes it on to the <b>Custodian</b>, to create {C("custodianID")}', 'up to 24 hours'),
-    (f'Penfold receives the new ID and passes it on to the <b>Operator</b>, to create {C("operatorID")}', 'up to 72 hours'),
-    (f'Penfold receives the new ID and passes it on to the <b>Bank</b>, to create {C("bankID")}', 'up to 48 hours'),
-    (f'With all 4 IDs, Penfold creates the {C("pension", "pf-key")}', 'up to 144 hours in all'),
-])
-after = relay('Instant pension', [
-    (f'Once the user finishes onboarding, Penfold creates a {C("userID")}, 2 {C("provisionalIDs")}, and the {C("pension", "pf-key")}', 'instant'),
-    (f'The <b>Custodian</b>, <b>Operator</b>, and <b>Bank</b> receive the {C("userID")} and the {C("provisionalIDs")}', ''),
-    (f'The <b>Custodian</b>, <b>Operator</b>, and <b>Bank</b> take up to 72h to create {C("custodianID")}, {C("operatorID")}, and {C("bankID")}', ''),
-    ('Penfold receives the new IDs, updates the ID ledger, the <b>Operator</b>, and the <b>Bank</b>', ''),
-    ('With all 4 IDs, Penfold creates… no wait, we’ve done this part instantly, in the first step', ''),
-], 'pf-after')
+# ---- 4. the wait, and moment 1: provisional IDs
 body += kit.section(
     kit.block('Signup took minutes. The pension took up to 6&nbsp;days.',
-              'Penfold had no licence of its own, so every pension went through 3 partners and needed 4 IDs, made one after another: ours, then the Custodian’s, '
-              'the Operator’s and the Bank’s. Up to 24 hours, then 72, then 48: bad, then much worse, then no relief. A wait that bad gets '
-              'tolerated, where an unbearable one gets fixed. That’s the region-beta paradox, and I had to crack it.',
-              'I offered our partners help to speed up their side. They declined, and in explaining why, told me their ID checks were manual, '
-              'and a wrong ID was simply replaced, with no penalty. So we sent 2 provisional IDs at once, tracked every one, and swapped in each '
-              'real ID as it arrived. The pension existed the moment signup ended, a first in our industry. Built, tested and launched that afternoon.',
-              'It almost didn’t work: money paid in couldn’t be received until all the IDs were real. But the investment fund took '
-              'a few days to accept its first sum, so it acted as an unofficial escrow, covering every edge case.'),
-    kit.panel(f'<div class="pf-relays">{before}{after}</div>'),
+              'Penfold had no licence of its own yet, so every pension went through 3 partners, each waiting on an ID from the one before. '
+              'Until the last one came back, the pension didn’t exist, and nobody could pay in. A wait that bad gets tolerated, where an '
+              'unbearable one gets fixed. That’s the region-beta paradox, and I had to crack it.',
+              'My first fix was a word: call it a pot until the pension existed. It broke on the first top-up, because the money had nowhere '
+              'to go. So, with a healthy mix of optimism and arrogance, I offered the partners help to speed up. They declined, but in '
+              'explaining why, they told me their ID checks were manual and rare, and a wrong ID was simply replaced with the right one.'),
+    moment('The IDs always came back. So&nbsp;we stopped waiting in line.', [
+        ('The order', 'One partner after another', 'All 3 partners at once'),
+        ('The wait', 'Up to 24 hours, then 72, then 48', 'The longest one, up to 72 hours'),
+        ('The IDs', 'Each partner waits for the last one’s', 'Provisional IDs, each swapped for the real one as it arrives'),
+        ('The pension', 'Up to 6 days after signup', 'The moment signup ends'),
+    ], 'The idea was mine. Our engineers built it, and tracked every provisional ID until its real one replaced it.'),
     kit.panel(kit.fig(zip([s(f'shipped-{i}', a) for i, a in enumerate([
         'Sign up for free: email and password', 'Welcome: 3 steps, investment fund first, 25% complete',
         'Invest: select risk level, Level 1 selected', 'Welcome: personal information complete, payment details left, 75% complete',
         'Dashboard: investment fund, next payment and the yearly goal'], 1)], [
         '<b>Sign up.</b> Email and password.', '<b>Welcome.</b> 3 steps, 25% done.', '<b>Invest.</b> Pick a risk level.',
-        '<b>Welcome.</b> 1 step left, 75% done.', '<b>Dashboard.</b> The pension, there at once.']), 'cs-5'), 'pf-tight'))
+        '<b>Welcome.</b> 1 step left, 75% done.', '<b>Dashboard.</b> The pension, there at once.']), 'cs-5')))
 
-# ---- Oct: tuning
-body += kit.section(
-    kit.block('With the big leaks patched, I went after single-digit gains.',
-              'We checked the funnel daily, and every drop was discussed at the morning stand-up. I followed up with FullStory, '
-              'rage clicks and coffee. Every Friday, Support and I, and sometimes a guest user, went through the week’s top complaints and requests.',
-              'I started a voluntary beta programme for users keen to try new things and give feedback. When we shipped what a user '
-              'had asked for, I thanked them personally, and every fix on a reported bug or feature got an auto-reply.'),
-    kit.panel(kit.fig([
-        (duo('montage', 'The savings estimate prototype: 12 screens, wireframe to high fidelity, wired up with interaction lines and '
-             'annotated in handwriting: review copy, more contrast, check touch targets, not helpful for small values, '
-             'allows inconsistent state, spacing', small='montage-sm'),
-         'The Estimate screen in 12 states, wireframe to final, wired as a prototype, with review notes: copy, contrast, '
-         'touch targets, an inconsistent state.'),
-    ], 'cs-1 pf-wide')))
-
+# ---- 5. the loop, and Joe
 body += kit.section(
     kit.block('“But what if I die?” Asked in the morning, shipped that afternoon.',
-              'That’s how Joe T. wrapped up a Friday guest session. After the meeting, I asked Support to call our partners: '
-              'nominating a beneficiary was a manual process, and all we needed were a few inputs.',
-              'I put up a single screen, built entirely from existing components, and challenged the engineers to ship it before drinks. '
-              'We thanked Joe from the pub.'),
+              'Every Friday, Support and I went through the week’s top complaints and requests, sometimes with a user as our guest. '
+              'Joe T. wrapped up one of those sessions with that question, as a joke. None of my flows had ever considered it.',
+              'After the meeting, I asked Support to call our partners: nominating a beneficiary was a manual process, and all we needed '
+              'were a few inputs. I put up a single screen, built entirely from existing components, and challenged the engineers to ship '
+              'it before drinks. We thanked Joe from the pub. Joe was happy. We weren’t.'),
     kit.panel(kit.fig(zip([s(f'beneficiary-{i}', a) for i, a in enumerate([
         'Nominate beneficiary: empty form, Nominate switched off', 'Nominate beneficiary: filled, declaration accepted',
         'Nominate beneficiary: success'], 1)], [
         '<b>Empty.</b> Nominate stays off.', '<b>Filled.</b> Declaration accepted.', '<b>Done.</b> Records being updated.']), 'cs-3')))
 
-# ---- Dec: targeting
+# ---- 6. moment 2: the new target
 body += kit.section(
     kit.block('Signups stalled at 100 a month, so I&nbsp;proposed a new target: people with a pension.',
-              'For months we tried to educate people without a pension, the self-employed in particular. They simply didn’t seem to care. '
-              'With no clear holes left in the product, I proposed we target those who’d proven they cared, by already having one.',
-              'Combine, which moves a pension from another provider into Penfold, had been in the product from the start. On our website '
-              'it sat 9th, dead last. The site was already a bit stiff, so we redesigned all of it, and Combine moved up to 3rd.'),
+              'For months we tried to teach people without a pension why they needed one, the self-employed in particular: the free money '
+              'from the government, and what a few pounds today grow into. They simply didn’t seem to care, and there were no clear holes '
+              'left in the product to blame.',
+              'So I proposed the opposite: people who already had a pension, often several, left with old employers. They had proven they '
+              'cared. Winning them meant beating other providers on product, a fight I’d pick any day, and their friends would follow. '
+              'The product was ready for them: Combine, which moves an old pension into Penfold, had been there from the start.'),
+    moment('Stop selling pensions to people who don’t care. Win the ones who&nbsp;do.', [
+        ('Who', 'People without a pension, mostly the self-employed', 'People with a pension, often several'),
+        ('What we said', 'Free money from the government', 'How simple and fast Penfold is'),
+        ('The fight', 'Educating every signup first', 'Product merit, against other providers'),
+        ('The way in', 'A new, empty pension', 'Combine, with a pot from day one'),
+    ], 'We were already redesigning the website, so the new message went straight onto it.'),
     kit.panel(kit.fig([
         (pic('web-before', 'The Penfold website before: hero “Create a new pension in minutes”, the page as a minimap with '
            'Find and combine marked 9th from the top, and the Find and combine section', 'web-before-sm'),
@@ -169,43 +162,20 @@ body += kit.section(
          '<b>After.</b> “Create a new pension, or Combine existing ones.” Combine, 3rd from the top.'),
     ], 'cs-1 pf-wide')))
 
+# ---- 7. Combine
 body += kit.section(
-    kit.block('Combine became the flagship, and signups grew 6x.',
-              'The new target made Combine the product’s flagship overnight, and put it at the top of my list. Any small improvement now had '
-              'an outsized effect on growth, so we shipped every refinement as soon as it was ready.',
-              'Signups grew from about 100 to 600 a month, and each one arrived with a pot.'),
-    kit.panel(kit.fig(zip([s(f'combine-{i}', a) for i, a in enumerate([
-        'Combine, first version: employer, provider, policy number and amount, all optional',
-        'Combine: amount, scheme number, provider and the provider’s address, all required',
-        'Combine: provider picked from a dropdown, no address',
-        'Combine: a pop-up explaining the pension amount',
-        'Combine: employer back, filled in for an Aviva pension',
-        'Combine: success, with Combine another'], 1)], [
-        '<b>01</b> Bare minimum. There from the start, not a priority for months.',
-        '<b>02</b> Provider’s address required. With low usage we had filled it in ourselves; now we couldn’t.',
-        '<b>03</b> Address gone: an exhaustive list of providers, picked from a dropdown.',
-        '<b>04</b> Our first pop-up, easier to dismiss than a full page and a Back button.',
-        '<b>05</b> Employer back, so users could name their pensions as they combined more pots.',
-        '<b>06</b> Combine another, without starting from scratch.']), 'cs-3 pf-combine')))
-
-# ---- transaction history, designed backwards
-body += kit.section(
-    kit.block('Transaction history waited for months. Then I&nbsp;designed it backwards.',
-              'For months there was no way to see your transactions: without the features that created them, there would be none to show. '
-              'When its turn came, I designed it as far ahead as I could, then dialled it back to a first version: a list with 3 properties, '
-              'opened from the menu.',
-              'Every version after it stood on its own and set up the next: types before filters, filters before totals, and the most complex, '
-              'least essential part last, so engineering had room for other priorities in between. By the last one, combined pots showed up '
-              'in the list as they moved, and a request that needed action said so.'),
-    kit.panel(kit.fig(zip([s(f'tx-{i}', a) for i, a in enumerate([
-        'Transactions, first version: a page with Paid in, Tax bonus, Combine and Referral rows, each with a date and an amount',
-        'Transactions on the dashboard: rows with type icons, a tax bonus expected in 8 days and a referral processing',
-        'Transactions with a type filter bar and notifications: a payment expected, a Funding Circle pension processing, and a yearly total of £23,392',
-        'Transactions filtered to Combine: Funding Circle processing, Catapult and Aviva combined, and a McDonalds request that needs action'], 1)], [
-        '<b>v0.</b> A page off the menu: what, when, how much.',
-        '<b>Types and states.</b> On the dashboard, with expected and processing rows.',
-        '<b>Filters and totals.</b> Filter by type, notifications, a yearly total.',
-        '<b>Final.</b> Combine only: pots on their way, and one request that needs action.']), 'cs-4')))
+    kit.block('Combine became the flagship overnight, and signups grew 6x.',
+              'Most new users now went straight to Combine, so every improvement shipped the moment it was ready, some days more than once. '
+              'I hated the first two versions, but each beat what we had, and together they carried hundreds of requests.',
+              'Then the form asked for the old provider’s postal address. Nobody knows that, so we compiled every provider’s address '
+              'ourselves, and the question became a dropdown. Signups grew from about 100 to 600 a month, and each one arrived with a pot.'),
+    kit.panel(kit.fig(zip([s(f'combine-{i}', a) for i, a in [
+        (2, 'Combine: amount, scheme number, provider and the provider’s address, all required'),
+        (3, 'Combine: provider picked from a dropdown, no address'),
+        (6, 'Combine: success, with Combine another')]], [
+        '<b>Address required.</b> With low usage we had filled it in ourselves; now we couldn’t.',
+        '<b>Address gone.</b> Every provider in a dropdown, its address already on file.',
+        '<b>Combine another.</b> The next pot, without starting from scratch.']), 'cs-3')))
 
 # ---- Year 1: outcome
 QUOTES = [('“Setting up my pension with Penfold took me 5mins.”', 'Bobby, 14 May 2020'),
@@ -232,9 +202,10 @@ reviews = ('<div class="pf-voices"><div class="pf-qhead"><span>App Store, April 
            '</div></div></div>')
 body += kit.section(
     kit.block('From 0 to 3,000 savers, and £4M under management, in year one.',
-              'For months the market challenged us, and we challenged everything else: how fast our partners moved, and how much our '
-              'audience actually cared. We kept failing until we didn’t. The one thing never up for debate was how well we served our users.',
-              'To this day, Penfold is the best working experience I’ve had, and a true 0 → 1.'),
+              'A dozen customers in week one became 3,000 savers by the end of the year. Two moves did most of it, and neither was a screen: '
+              'a pension that stopped waiting on its partners, and a target that already cared.',
+              'The design is what made them pay. Everything built while nobody was coming, the onboarding you could finish later, one set '
+              'of components, the Friday sessions, was ready when they came.'),
     reviews)
 
 body += '<section class="pf-close"><p>Ship often.<br>Make it fast.<br>Target accordingly.</p></section>\n'
@@ -250,21 +221,6 @@ CSS = """
 /* paper pictures (sketches, the Estimate montage): no shadow; white paper sinks into the panel in light, black in dark */
 .cs-shot.pf-flat{filter:none;mix-blend-mode:multiply}
 @media (prefers-color-scheme:dark){.cs-shot.pf-flat{mix-blend-mode:screen}}
-/* the 2 fixed diagrams: 6 days to a pension, and the instant pension */
-.pf-relays{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,5vw,72px)}
-.pf-relay h3{font-size:14px;font-weight:400;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--rule)}
-.pf-relay ol{list-style:none}
-.pf-relay li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.5;color:var(--ink)}
-.pf-relay b{font-weight:600}
-.pf-n{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;padding-top:2px}
-.pf-h{grid-column:2;font-size:13px;color:var(--soft)}
-.pf-relay li:last-child .pf-h{color:var(--ink);font-weight:600}
-.pf-after li:first-child .pf-h{color:var(--ink);font-weight:600}
-.pf-after li:not(:first-child) .pf-t{color:var(--soft)}
-.pf-after li:not(:first-child) b{font-weight:400}
-.pf-relay code{font:500 12.5px/1 ui-monospace,"SF Mono",Menlo,monospace;padding:3px 6px;border-radius:4px;background:var(--bg);color:var(--ink);white-space:nowrap}
-.pf-relay code.pf-key{background:var(--ink);color:var(--bg)}
-.pf-after li:not(:first-child) code{color:var(--soft)}
 /* App Store reviews, live: they cycle every 6s while on screen; hover or focus holds one; arrows and dots step */
 .pf-voices{margin-top:clamp(48px,6vw,88px);border-top:1px solid var(--rule);padding-top:20px}
 .pf-qhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
@@ -284,10 +240,24 @@ CSS = """
 .pf-nav svg{width:16px;height:16px}
 .pf-qs:focus-visible,.pf-nav button:focus-visible,.pf-dots button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.pf-quote blockquote{transition:none}}
+/* the moment: a decision with no screen. The idea in the page's only serif, then before and after, row by row */
+.cs-panel.mo{padding:clamp(36px,6.5vw,96px) clamp(20px,6vw,88px)}
+.mo-idea{font:400 clamp(34px,4.9vw,66px)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;color:var(--ink);max-width:19ch;text-wrap:balance}
+.mo-t{margin-top:clamp(36px,5.5vw,72px)}
+.mo-r{display:grid;grid-template-columns:minmax(96px,.55fr) 1fr 1fr;gap:6px clamp(16px,3vw,40px);padding:16px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.45}
+.mo-r.mo-h{border-top:0;padding:0 0 10px;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
+.mo-k{font:500 12px/1.9 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
+.mo-b{color:var(--soft)}
+.mo-a{color:var(--ink);font-weight:600}
+.mo-note{margin-top:clamp(20px,2.5vw,32px);padding-top:16px;border-top:1px solid var(--rule);font-size:15px;line-height:1.5;color:var(--body);max-width:60ch}
+@media (max-width:600px){
+  .mo-r{grid-template-columns:1fr 1fr}
+  .mo-r .mo-k{grid-column:1/-1}
+  .mo-r.mo-h span:first-child{display:none}
+}
 /* the closing line */
 .pf-close p{font:600 clamp(38px,6.4vw,88px)/1.03 "Inter Tight",Inter,sans-serif;letter-spacing:-.022em;color:var(--ink)}
 @media (max-width:860px){
-  .pf-relays{grid-template-columns:1fr}
   .cs-5{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:600px){
@@ -314,5 +284,6 @@ document.addEventListener('visibilitychange',tick);
 if(window.IntersectionObserver)new IntersectionObserver(function(es){seen=es[0].isIntersecting;tick()},{threshold:.5}).observe(r);go(0)})();
 </script>
 """
-K.write_case('penfold', 'Penfold · Cesar Garcia', body, tint=TINT, css_extra=CSS, tail_extra=TAIL,
+HEAD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">'
+K.write_case('penfold', 'Penfold · Cesar Garcia', body, tint=TINT, css_extra=CSS, tail_extra=TAIL, head_extra=HEAD,
              desc='Pensions took days. I made ours instant.')
