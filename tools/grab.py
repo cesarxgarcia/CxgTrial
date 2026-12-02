@@ -38,6 +38,7 @@ def args(argv):
         a = argv[i]
         if a in ("--dsf", "--width", "--pad"): o[a[2:]] = float(argv[i + 1]); i += 2; continue
         if a == "--root": o["root"] = os.path.expanduser(argv[i + 1]); i += 2; continue
+        if a == "--js": o["js"] = open(os.path.expanduser(argv[i + 1])).read(); i += 2; continue   # run before capture
         if a in ("--dark", "--clear"): o[a[2:]] = True; i += 1; continue
         pos.append(a); i += 1
     return pos, o
@@ -86,6 +87,7 @@ def main():
           scrollTo(0,0);await new Promise(r=>setTimeout(r,1200));
           await Promise.race([Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,8000))]);
           return 1})()""")
+        if o.get("js"): print("js:", ev(o["js"]))
         if mode == "text":
             print(ev("(document.querySelector('main')||document.body).innerText"))
         elif mode == "eval":

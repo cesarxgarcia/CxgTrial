@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Confirmo, cxg v7: the back button as the thread, one release per section (spine: _work/spine.md). v6 working tree at _work/v6wt-build.py. Earlier: v5 at _work/v5-build.py (v4 + white-label in the craft step, v5 wallet first linking to Subscriptions; v4 kept at _work/v4/build-v4.py; v3 at _work/v3/build-v3.py) (Clarus case design, his "I" voice). v2 is kept at _work/v3/build-v2.py.
+"""Confirmo, cxg v7.2 (v4 as 3 panels: button stack + screen, timers + desktop, white-label + design system; Subscriptions 2 + 2). v7: the back button as the thread, one release per section (spine: _work/spine.md). v6 working tree at _work/v6wt-build.py. Earlier: v5 at _work/v5-build.py (v4 + white-label in the craft step, v5 wallet first linking to Subscriptions; v4 kept at _work/v4/build-v4.py; v3 at _work/v3/build-v3.py) (Clarus case design, his "I" voice). v2 is kept at _work/v3/build-v2.py.
 v3 brief: BRIEF-v3-confirmo.md. Titles + screens tell the story alone; every row of screens shares one height (a desktop
 screen keeps it and is wider); source screens only, fresh 3x captures of the live cxd page's HTML screens
 (_work/v3/make_img.py); the log section cut; the craft test (v3 vs v4) added; the page ends on a recap.
@@ -8,6 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
+K.VERSION = 'v7.2'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -113,41 +114,43 @@ body += kit.section(
         '<b>Token.</b> A tap moves on to networks.', '<b>Network.</b> The token waits in the button.',
         '<b>Next.</b> A network tap only selects. The buyer goes when ready.']), 'cs-3')))
 
-# ---------------------------------------------------------------- 5. v4: 27%, the finished look, and its evidence
+# ---------------------------------------------------------------- 5. v4: 27%, the deep dive: 3 panels, no text between
+def stackrow():
+    """the cxd v4 layout: the button's 3 states stacked beside the screen it lives on, labels on leader lines"""
+    st = (('dock-asleep', 'The button asleep: select token', 'Asleep', 'Says what to pick.'),
+          ('dock-waking', 'The button waking: the converted price, select network', 'Waking', 'Shows the converted price.'),
+          ('dock-live', 'The button live: amount, token and network', 'Live', 'Amount, token and network, in one line.'))
+    lab = lambda h, c, cls='': f'<div class="cf-lab {cls}"><b>{h}</b><span>{c}</span></div>'
+    left = ''.join(f'<div class="cf-lrow">{lab(h, c)}</div>' for _, _, h, c in st)
+    mid = ''.join(f'<figure>{s(n, a)}<figcaption><b>{h}.</b> {c}</figcaption></figure>' for n, a, h, c in st)
+    return ('<div class="cf-btn"><div class="cf-lcol">' + left + '</div>'
+            f'<div class="cf-stack">{mid}</div>'
+            '<figure class="cf-scr">' + s('v4-breakdown', 'Payment screen with the full price breakdown open above the button')
+            + '<figcaption><b>Drawer control.</b> Opens the full breakdown.</figcaption></figure>'
+            '<div class="cf-rcol">' + lab('Drawer control', 'Opens the full breakdown.', 'r') + '</div></div>')
+
 body += kit.section(
     kit.block('The forward button grew to carry the whole checkout, in a finished look.',
-              'v4 kept every step and tap of v3, and built the flow around one button. Asleep, it asks for a token. Waking, it '
-              'shows the converted price. Live, it keeps amount, token and network in sight to the end, against wrong payments. '
-              'Its 8 states became the core of Confirmo’s first design system.',
+              'v4 kept every step and tap of v3, and built the flow around one button. It changes as the buyer picks, and '
+              'keeps the total in sight to the end, against wrong payments. It became the core of Confirmo’s first design '
+              'system: 20+ screens, kept small by reusing first.',
               'Around it, the brand’s purple and yellow frame gave way to a white ground. Within days, success rose from 15% to '
               '27% across all markets, and from 24% to 43% in key markets. Working isn’t enough for a payment. It has to look '
               'like a solid business stands behind it.'),
-    kit.panel(kit.fig(zip([s('dock-asleep', 'The button asleep: select token'),
-                           s('dock-waking', 'The button waking: converted price, select network'),
-                           s('dock-live', 'The button live: amount, token and network')], [
-        '<b>Asleep.</b> Asks for a token.', '<b>Waking.</b> Shows the converted price.',
-        '<b>Live.</b> Amount, token and network, in a true monospace: 1111 never looks smaller than 888.']), 'cs-3 cf-dock')
-              + '<div class="cf-gap"></div><div class="cf-ds">'
-              + kit.fig([(s('ds-states', 'Design system board, Confirmo button in 8 states: select token, select network, ready '
-                            'with Next, payment, processing, verify, paid, and done'),
-                          '<b>Design system.</b> The same button in its 8 states, from first tap to paid.')], 'cs-1')
-              + '</div><div class="cf-gap cf-gap2"></div>'
-              + eq([[('v3-processing', 'v3: processing screen in the brand’s purple and yellow frame',
-                    '<b>v3.</b> The brand frame: purple on top, yellow below.'),
-                   ('v4-processing', 'v4: the same processing screen on white',
-                    '<b>v4.</b> Same step, same taps. A white ground, and every figure in one history.')]],
-                 hmax=680, cls='cf-pair')
-              + '<div class="cf-gap cf-gap2"></div>'
-              + eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
-                      '<b>Timers.</b> The one place colour shouts: a warning on top, red under the button. I traded '
-                      'restraint for assurance.'),
-                     ('desktop', 'Desktop payment screen, wider, with the details on a tinted panel',
-                      '<b>Desktop.</b> The same payment, wider. The details sit on a tinted panel, easy to copy to a phone.')],
-                    [('brand-token', 'Green branded checkout: select token',
-                      '<b>White-label.</b> With the brand toned down, we could finally offer what clients had long asked for.'),
-                     ('brand-payment', 'Green branded checkout: payment',
-                      '<b>White-label.</b> One colour in from the client; colour maths derives the rest.')]],
-                   hmax=520)))
+    kit.panel(stackrow()),
+    kit.panel(eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
+                    '<b>Timers.</b> The one place colour shouts: a warning on top, red under the button. I traded '
+                    'restraint for assurance.'),
+                   ('desktop', 'Desktop payment screen, wider, with the details on a tinted panel',
+                    '<b>Desktop.</b> The same payment, wider. The details sit on a tinted panel, easy to copy to a phone.')]],
+                 hmax=620)),
+    kit.panel(eq([[('brand-token', 'Green branded checkout: select token',
+                    '<b>White-label.</b> With the brand toned down, clients could finally have what they’d long asked for.'),
+                   ('brand-payment', 'Green branded checkout: payment',
+                    '<b>One colour in.</b> A client gives a primary colour; colour maths derives the rest.')],
+                  [('ds-board2', 'Design system board: the Confirmo button in 8 states, buttons, line items and payment details',
+                    '<b>Design system.</b> The button’s 8 states, from first tap to paid, and the parts around it.')]],
+                 hmax=560)))
 
 # ---------------------------------------------------------------- 6. v5: wallet first, needed the backend
 body += kit.section(
@@ -172,9 +175,13 @@ body += kit.section(
               'I designed it in under a month. I used Claude Code to go from the PRD to wireframes, then to high fidelity in '
               'days. The time it saved went into a prototype real enough that testers went off script: internal users and a '
               'merchant picked a token they had no balance in, and got stuck. Refresh balances came from that, before launch.'),
-    kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment', '<b>Wireframe.</b> From the PRD, with Claude Code.'),
-                   ('subs-hifi', 'Subscriptions, high fidelity: choose a token, with Refresh balances',
-                    '<b>High fidelity.</b> Refresh balances shows when a pick falls short, found by testers.')]], hmax=600)),
+    kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment, balances per chain',
+                    '<b>Wireframe.</b> Select payment, from the PRD with Claude Code.'),
+                   ('wf-3', 'Subscriptions wireframe: subscription activated', '<b>Wireframe.</b> Activated.')],
+                  [('subs-hifi', 'Subscriptions, high fidelity: choose a token, with Refresh balances',
+                    '<b>High fidelity.</b> Refresh balances, found by testers.'),
+                   ('subs-done', 'Subscriptions, high fidelity: Pro Monthly activated, charged in USDC on Ethereum',
+                    '<b>High fidelity.</b> Activated, €29 a month.')]], hmax=520)),
     kit.panel('<div class="protoband cf-proto">' + P + '</div>', cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 8. the close: the climb, on one chart
@@ -204,6 +211,21 @@ CSS = """
 .cf-gap{height:clamp(32px,5vw,64px)}.cf-gap2{height:clamp(48px,8vw,112px)}
 /* the 3 button crops are wide: on a phone, one per line so the button reads */
 @media (max-width:600px){.cs-3.cf-dock{grid-template-columns:1fr;max-width:320px;gap:24px}.cs-3.cf-dock figcaption{font-size:14px;margin-top:10px}}
+/* v4 button panel: labels | the 3 states stacked | the screen they live on | label (the cxd layout) */
+.cf-btn{--w:min(300px,24vw);display:grid;grid-template-columns:1fr var(--w) var(--w) 1fr;gap:0 clamp(16px,2.4vw,32px);max-width:1100px;margin-inline:auto;align-items:stretch}
+.cf-stack{display:flex;flex-direction:column;justify-content:space-between}
+.cf-stack figure,.cf-scr{margin:0}.cf-stack figcaption,.cf-scr figcaption{display:none}
+.cf-lcol{display:flex;flex-direction:column;justify-content:space-between}
+.cf-lrow{position:relative;height:calc(var(--w) / 1.5056)}
+.cf-lab{position:absolute;right:0;left:0;top:35%;transform:translateY(-1.1em);display:flex;flex-direction:column;gap:6px;padding-right:28px;text-align:right}
+.cf-lab::after{content:"";position:absolute;right:-12px;top:.65em;width:32px;height:1px;background:var(--tint,#6030d8)}
+.cf-lab::before{content:"";position:absolute;right:16px;top:calc(.65em - 3px);width:7px;height:7px;border-radius:50%;background:var(--tint,#6030d8)}
+.cf-lab b{font-weight:600;color:var(--ink);font-size:16px}.cf-lab span{font-size:14px;color:var(--body)}
+.cf-rcol{position:relative}.cf-lab.r{top:80%;text-align:left;padding:0 0 0 28px}
+.cf-lab.r::after{left:-12px;right:auto}.cf-lab.r::before{left:16px;right:auto}
+@media (max-width:760px){.cf-btn{--w:calc((100vw - 76px) / 2);grid-template-columns:var(--w) var(--w);gap:0 12px}.cf-lcol,.cf-rcol{display:none}
+  .cf-stack figcaption,.cf-scr figcaption{display:block;margin-top:6px;font-size:12px;line-height:1.4;color:var(--body)}.cf-stack figcaption b,.cf-scr figcaption b{color:var(--ink);font-weight:600}
+  .cf-stack{gap:14px;justify-content:flex-start}}
 /* one height per row: figures grow in proportion to their aspect ratio (flex set inline), capped at --hm tall */
 .cf-eq{--g:clamp(16px,2.4vw,32px);display:flex;gap:clamp(24px,3vw,40px) var(--g);margin-inline:auto;
   max-width:calc(var(--hm) * var(--sum) + var(--gn) * var(--g))}

@@ -13,6 +13,7 @@ SITE_CSS = """
 .cs{padding-top:28px}
 .cx-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:clamp(48px,8vw,104px)}
 .cx-top a{color:var(--ink);text-decoration:none}
+.cx-id{display:flex;align-items:baseline;gap:12px}.cx-ver{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
 .cx-mark{font:700 15px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.06em}
 .cx-links{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
 .cx-links a{font:700 11px/1 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);transition:color .15s}
@@ -35,9 +36,15 @@ SITE_CSS = """
 LINKS = [('CV', 'https://www.cesarxgarcia.com/cv'), ('LinkedIn', 'https://www.linkedin.com/in/cesarxgarcia'),
          ('GitHub', 'https://github.com/cesarxgarcia'), ('Contact', 'mailto:cesar@cesarxgarcia.com')]
 
+VERSION = None   # set by a case's build.py while he reviews: shows the version and build time next to the mark
+
 def header(home='../'):
     l = ''.join(f'<a href="{h}">{t}</a>' for t, h in LINKS)
-    return f'<header class="cx-top"><a class="cx-mark" href="{home}">CXG</a><nav class="cx-links">{l}</nav></header>\n'
+    v = ''
+    if VERSION:
+        import datetime
+        n = datetime.datetime.now(); v = f'<span class="cx-ver">{VERSION} · {n.day} {n:%b %H:%M}</span>'
+    return f'<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="{home}">CXG</a>{v}</span><nav class="cx-links">{l}</nav></header>\n'
 
 def stats(items):
     """items = [(value, label)]: the page's headline numbers, exactly as on the source page"""
