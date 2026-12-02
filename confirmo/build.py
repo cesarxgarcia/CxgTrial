@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v7.6'
+K.VERSION = 'v7.7'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -186,13 +186,13 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 8. the close: the climb, on one chart
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
-RUNGS = ((9, 11, 'base', 'v0 · When I arrived'), (12, 16, 'test', 'v2 · Breadcrumbs'), (15, 24, 'ver', 'v3 · Next'),
+RUNGS = ((9, 11, 'base', 'v0 · When I arrived'), (12, 16, 'step', 'v2 · Breadcrumbs'), (15, 24, 'step', 'v3 · Next'),
          (27, 43, 'out', 'v4 · Final look'))
+SUB = '<div class="sub"><span>all<i> markets</i></span><span>key<i> markets</i></span></div>'
 growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by release. v0, when I arrived: 9% all markets, '
           '11% key markets. v2, breadcrumbs: 12% and 16%. v3, Next: 15% and 24%. v4, final look: 27% and 43%.">'
-          + ''.join(f'<div class="g"><div class="bars">{bar(a, c + " all")}{bar(k, c + " key")}</div><p>{t}</p></div>'
-                    for a, k, c, t in RUNGS)
-          + '</div><p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p>')
+          + ''.join(f'<div class="g {c}"><div class="bars">{bar(a, "all")}{bar(k, "key")}</div>{SUB}<p>{t}</p></div>'
+                    for a, k, c, t in RUNGS) + '</div>')
 body += kit.section(
     kit.block('The back button never shipped. The fix did.',
               'Success is the share of payments that reached the checkout and went through. Release by release, it rose from 9% '
@@ -246,24 +246,29 @@ CSS = """
 .cf-ds{max-width:680px;margin-inline:auto}
 .cf-ds img{border-radius:clamp(8px,1.2vw,14px)}
 .cf-ds figcaption{max-width:60ch}
-/* the growth chart, as on the live page: pairs of bars on a baseline, numbers in a mono */
-.cf-growth{--acc:#6030d8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,4.5vw,64px);max-width:900px;margin:0 auto}
-.cf-growth .bars:has(.test){justify-content:center}.cf-growth .b.test{flex:0 0 calc(50% - clamp(2px,.5vw,5px))}
-.cf-growth .bars{display:flex;align-items:flex-end;gap:clamp(4px,1vw,10px);height:clamp(170px,24vw,300px);border-bottom:1px solid var(--ink);padding-top:28px}
-.cf-growth .b{position:relative;flex:1;height:calc(var(--v) / 43 * 100%);border-radius:5px 5px 0 0}
-.cf-growth .b span{position:absolute;left:-8px;right:-8px;bottom:100%;padding-bottom:6px;text-align:center;font:500 clamp(12px,1.4vw,16px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
-.cf-growth .base.all{background:color-mix(in srgb,var(--soft) 45%,transparent)}
-.cf-growth .base.key{background:color-mix(in srgb,var(--soft) 80%,transparent)}
-.cf-growth .b.test{background:color-mix(in srgb,var(--acc) 70%,transparent)}
-.cf-growth .all{background:color-mix(in srgb,var(--acc) 45%,transparent)}
-.cf-growth .key{background:var(--acc)}
-.cf-growth .out.key span{color:var(--acc);font-weight:600}
-.cf-growth p{margin-top:12px;text-align:center;font-size:14px;color:var(--ink)}
-.cf-key{display:flex;justify-content:center;gap:24px;margin-top:clamp(24px,3vw,40px);font-size:14px;color:var(--body)}
-.cf-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
-.cf-key .all{background:color-mix(in srgb,#6030d8 45%,transparent)}.cf-key .key{background:#6030d8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-growth{--acc:#a58cf5}:root:not([data-theme="light"]) .cf-key .all{background:color-mix(in srgb,#a58cf5 45%,transparent)}:root:not([data-theme="light"]) .cf-key .key{background:#a58cf5}}
-:root[data-theme="dark"] .cf-growth{--acc:#a58cf5}:root[data-theme="dark"] .cf-key .all{background:color-mix(in srgb,#a58cf5 45%,transparent)}:root[data-theme="dark"] .cf-key .key{background:#a58cf5}
+/* the growth chart: gradient bars on a baseline, faint gridlines every 10 points that fade at the edges, mono labels */
+.cf-growth{--acc:#6030d8;--H:clamp(170px,24vw,300px);--step:calc((var(--H) - 28px) * 10 / 43);position:relative;display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,4.5vw,64px);max-width:900px;margin:0 auto}
+.cf-growth::before{content:"";position:absolute;left:-4%;right:-4%;top:28px;height:calc(var(--H) - 28px);box-sizing:border-box;pointer-events:none;
+  background:repeating-linear-gradient(to top,transparent 0 calc(var(--step) - 1px),color-mix(in srgb,var(--ink) 9%,transparent) calc(var(--step) - 1px) var(--step));
+  border-bottom:1px solid color-mix(in srgb,var(--ink) 45%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+.cf-growth .g{position:relative;z-index:1;min-width:0}
+.cf-growth .bars{display:flex;align-items:flex-end;gap:clamp(4px,.7vw,8px);height:var(--H);padding-top:28px}
+.cf-growth .b{position:relative;flex:1;height:calc(var(--v) / 43 * 100%);border-radius:7px 7px 0 0;box-sizing:border-box;border-top:2px solid var(--c);
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--c) var(--a1),transparent),color-mix(in srgb,var(--c) var(--a2),transparent))}
+.cf-growth .b span{position:absolute;left:-8px;right:-8px;bottom:100%;padding-bottom:8px;text-align:center;font:600 clamp(12px,1.3vw,15px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
+.cf-growth .base .b{--c:var(--soft)}.cf-growth .step .b,.cf-growth .out .b{--c:var(--acc)}
+.cf-growth .all{--a1:55%;--a2:4%}.cf-growth .key{--a1:100%;--a2:22%}.cf-growth .base .key{--a1:80%;--a2:12%}
+.cf-growth .out .key span{font-size:clamp(15px,1.9vw,22px);color:var(--acc)}
+.cf-growth .sub{display:flex;gap:clamp(4px,.7vw,8px);margin-top:12px}
+.cf-growth .sub span{flex:1;text-align:center;font:500 11px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+.cf-growth .sub i{display:block;font-style:normal}
+.cf-growth .base .sub span{color:var(--soft)}
+.cf-growth p{margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);text-align:center;font:600 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
+@media (max-width:600px){.cf-growth .sub span{font-size:9px}.cf-growth .sub i{display:none}.cf-growth p{font-size:10px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-growth{--acc:#a58cf5}}
+:root[data-theme="dark"] .cf-growth{--acc:#a58cf5}
 /* facts: one per line on a phone, where 3 narrow columns broke the Role line into 7 */
 @media (max-width:600px){.cs .cs-facts{grid-template-columns:1fr}.cs .cs-facts div{padding-bottom:0}}
 /* the recap */
@@ -275,9 +280,11 @@ CSS = """
 .cf-proto{--accent:#6030d8;--line:var(--rule);--mut:var(--soft);--h-sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;--h-mono:"IBM Plex Mono",ui-monospace,monospace;--h-key:12px;--h-textW:820px;--paper:#fff}
 :root[data-theme="dark"] .cf-proto{--accent:#c0abf5}
 .cf-proto.protoband .protobox{padding:0!important}
-.cf-protopanel{padding:clamp(24px,6vw,88px) clamp(24px,6vw,88px) clamp(32px,5vw,72px)}
+.cf-protopanel{padding:clamp(24px,6vw,88px) clamp(24px,6vw,88px) clamp(32px,5vw,72px);--sad:#fff;--stp:48%;
+  background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--sad) var(--stp),transparent) 0 2.5px,transparent 2.5px 10px),var(--panel)}
+:root[data-theme="dark"] .cf-protopanel{--sad:#7C8188;--stp:10%}
 .cf-proto .tryrow{margin-top:0}
-@media (max-width:760px){.cf-protopanel{padding:24px 0 32px;background:transparent}.cf-proto .protobox{padding:0}
+@media (max-width:760px){.cf-protopanel{padding:24px 0 32px}.cf-proto .protobox{padding:0}
   /* the lifted rules skip rendering screens off view (content-visibility:auto); here the prototype is one screen, keep it drawn */
   .cf-proto .ph{content-visibility:visible}}
 """
