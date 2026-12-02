@@ -52,7 +52,7 @@ body += kit.panel(hero) + '\n'
 
 # ---------------------------------------------------------------- 1. v0: 9%, the audit
 body += kit.section(
-    kit.block('<span class="cf-k">v0 · As found · 9%</span>9 in 10 payments were unsuccessful, 8 of which on one screen.',
+    kit.block('9 in 10 payments were unsuccessful, 8 of which on one screen.',
               'I was Confirmo’s first designer, reporting to the CPO. In week 1 I audited the checkout’s 20+ screens and its '
               'analytics. In week 2 I went through the support tickets with Sales, Engineering, Product and Support. That '
               'turned up 78 problems, and one request above all: a back button on the payment screen.',
@@ -69,7 +69,7 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 2. v1: pass / fail
 body += kit.section(
-    kit.block('<span class="cf-k">v1 · Yellow wireframe</span>I pitched 59 fixes. The backend refused the one users wanted most.',
+    kit.block('I pitched 59 fixes. The backend refused the one users wanted most.',
               'v1 was a wireframe, painted yellow so it could never ship, with each of the 59 fixes tied to a problem from the '
               'audit. Most passed. The ones that touched the backend failed, and the back button was one of them.',
               'By the payment screen, an invoice already existed, and changing the pick could break the payment. $750M a year '
@@ -84,7 +84,7 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 3. v2: 12%, the breadcrumbs fail
 body += kit.section(
-    kit.block('<span class="cf-k">v2 · Breadcrumbs · 12%</span>Breadcrumbs stood in for the back button. They failed, and showed me why.',
+    kit.block('Breadcrumbs stood in for the back button. They failed, and showed me why.',
               'v2 shipped everything that passed: wallet and address in tabs of their own, and the details nobody needed moved '
               'to a support screen. At 9%, moving the needle mattered more than knowing what moved it. Every release went to our '
               '2 key markets first. Success rose from 9% to 12% across all markets, and from 11% to 16% in key markets.',
@@ -100,7 +100,7 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 4. v3: 15%, the forward button
 body += kit.section(
-    kit.block('<span class="cf-k">v3 · Next · 15%</span>I couldn’t give users a back button, so I gave them a forward button.',
+    kit.block('I couldn’t give users a back button, so I gave them a forward button.',
               'So in v3 a network tap only selects. The front end holds it, the price shows, nothing is locked, and the buyer moves '
               'on with Next. Only then does the held tap reach the backend, which sees the flow it always had. The 3 front-end '
               'engineers built it. It costs one more tap, and traps fewer.',
@@ -115,7 +115,7 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 5. v4: 27%, the finished look, and its evidence
 body += kit.section(
-    kit.block('<span class="cf-k">v4 · Final look · 27%</span>The forward button grew to carry the whole checkout, in a finished look.',
+    kit.block('The forward button grew to carry the whole checkout, in a finished look.',
               'v4 kept every step and tap of v3, and built the flow around one button. Asleep, it asks for a token. Waking, it '
               'shows the converted price. Live, it keeps amount, token and network in sight to the end, against wrong payments. '
               'Its 8 states became the core of Confirmo’s first design system.',
@@ -151,7 +151,7 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 6. v5: wallet first, needed the backend
 body += kit.section(
-    kit.block('<span class="cf-k">v5 · Wallet first · never shipped</span>Wallet first wouldn’t have needed a back button. It needed the backend.',
+    kit.block('Wallet first wouldn’t have needed a back button. It needed the backend.',
               'v5 was the version to come once success had earned a backend change: start with the wallet, not the token. The '
               'wallet shows which tokens the buyer holds, so the checkout offers only those, on the right network, and fewer '
               'payments fail.',
@@ -166,7 +166,7 @@ body += kit.section(
 # ---------------------------------------------------------------- 7. Subscriptions: shipped on the checkout's work, + the live prototype
 P = open(f'{D}/proto/proto.html').read()
 body += kit.section(
-    kit.block('<span class="cf-k">Subscriptions · launched</span>Subscriptions shipped wallet first, on everything the checkout had learned.',
+    kit.block('Subscriptions shipped wallet first, on everything the checkout had learned.',
               'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It starts '
               'with the wallet and reads its balances, on the checkout’s button, design system and white-label.',
               'I designed it in under a month. I used Claude Code to go from the PRD to wireframes, then to high fidelity in '
@@ -198,8 +198,6 @@ body += kit.section(
 # ---------------------------------------------------------------- styles and scripts
 CSS = """
 .cf-hero{max-width:1100px;margin-inline:auto}
-/* the cadence: each release opens with its label and rung */
-.cs-text h2 .cf-k{display:block;margin-bottom:clamp(12px,1.4vw,18px);font:500 13px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;color:var(--body)}
 .cs-3 figcaption b{margin-right:0}
 .cf-cap{margin-top:clamp(20px,3vw,32px);text-align:center;font-size:14px;color:var(--body)}
 .cf-cap a,.cs-text a{color:var(--ink);text-underline-offset:3px}
