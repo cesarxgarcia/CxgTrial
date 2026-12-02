@@ -250,15 +250,18 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 .cf-growth .b span{position:absolute;left:-8px;right:-8px;bottom:100%;padding-bottom:8px;text-align:center;font:600 clamp(12px,1.3vw,15px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
 .cf-growth .base .b{--c:var(--soft)}.cf-growth .step .b,.cf-growth .out .b{--c:var(--acc)}
 .cf-growth .all{--a1:55%;--a2:4%}.cf-growth .key{--a1:100%;--a2:22%}.cf-growth .base .key{--a1:80%;--a2:12%}
-.cf-growth .out .key span{font-size:clamp(15px,1.9vw,22px);color:var(--acc)}
-.cf-growth .sub{display:flex;gap:clamp(4px,.7vw,8px);margin-top:12px}
-.cf-growth .sub span{flex:1;text-align:center;font:500 11px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
-.cf-growth .sub i{display:block;font-style:normal}
-.cf-growth .base .sub span{color:var(--soft)}
+.cf-growth .out .key span{color:var(--acc)}
 .cf-growth p{margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);text-align:center;font:600 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
-@media (max-width:600px){.cf-growth .sub span{font-size:9px}.cf-growth .sub i{display:none}.cf-growth p{font-size:10px}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-growth{--acc:#a58cf5}}
-:root[data-theme="dark"] .cf-growth{--acc:#a58cf5}
+@media (max-width:600px){.cf-growth p{font-size:10px}}
+.cf-growth p{margin-top:14px}
+.cf-key{display:flex;justify-content:center;gap:24px;margin-top:clamp(28px,3.5vw,44px);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+.cf-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px;--acc:#6030d8}
+.cf-key .all{background:linear-gradient(to bottom,color-mix(in srgb,var(--acc) 55%,transparent),color-mix(in srgb,var(--acc) 20%,transparent));box-shadow:inset 0 2px 0 var(--acc)}
+.cf-key .key{background:var(--acc)}
+/* the chart sits on the page, like the text: no panel */
+.cs-panel.cf-bare{background:transparent;padding:clamp(8px,2vw,24px) 0 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-growth,:root:not([data-theme="light"]) .cf-key i{--acc:#a58cf5}}
+:root[data-theme="dark"] .cf-growth,:root[data-theme="dark"] .cf-key i{--acc:#a58cf5}
 /* facts: one per line on a phone, where 3 narrow columns broke the Role line into 7 */
 @media (max-width:600px){.cs .cs-facts{grid-template-columns:1fr}.cs .cs-facts div{padding-bottom:0}}
 /* the recap */
@@ -316,7 +319,7 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 @font-face{font-family:'IBM Plex Mono';font-weight:700;font-display:swap;src:url(fonts/IBMPlexMono-700.woff2) format('woff2')}</style>
 </head><body>
 <div class="cs">
-<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v7.7 · 2 Dec 19:42</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
+<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v7.8 · 2 Dec 19:45</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
 <main>
 <header class="cs-top">
   <h1>4x payment success.<br>$135M recovered.</h1>
@@ -1172,7 +1175,7 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 </section>
 <section class="cs-last">
 <div class="cs-text"><h2>The back button never shipped. The fix did.</h2><div><p>Success is the share of payments that reached the checkout and went through. Release by release, it rose from 9% to 27% across all markets, past the 24% crypto industry average, and from 11% to 43% in key markets.</p><p>On the same $750M a year, those 18 points are $135M more in successful payments.</p><p>Users never needed to go back. They needed not to be pushed. Every release gave them more of that, in the front end, on a backend that never changed. Support tickets about getting stuck fell, mirroring the rise.</p></div></div>
-<div class="cs-panel "><div class="cf-growth" role="img" aria-label="Payment success rate by release. v0, when I arrived: 9% all markets, 11% key markets. v2, breadcrumbs: 12% and 16%. v3, Next: 15% and 24%. v4, final look: 27% and 43%."><div class="g base"><div class="bars"><div class="b all" style="--v:9"><span>9%</span></div><div class="b key" style="--v:11"><span>11%</span></div></div><div class="sub"><span>all<i> markets</i></span><span>key<i> markets</i></span></div><p>v0 · When I arrived</p></div><div class="g step"><div class="bars"><div class="b all" style="--v:12"><span>12%</span></div><div class="b key" style="--v:16"><span>16%</span></div></div><div class="sub"><span>all<i> markets</i></span><span>key<i> markets</i></span></div><p>v2 · Breadcrumbs</p></div><div class="g step"><div class="bars"><div class="b all" style="--v:15"><span>15%</span></div><div class="b key" style="--v:24"><span>24%</span></div></div><div class="sub"><span>all<i> markets</i></span><span>key<i> markets</i></span></div><p>v3 · Next</p></div><div class="g out"><div class="bars"><div class="b all" style="--v:27"><span>27%</span></div><div class="b key" style="--v:43"><span>43%</span></div></div><div class="sub"><span>all<i> markets</i></span><span>key<i> markets</i></span></div><p>v4 · Final look</p></div></div></div>
+<div class="cs-panel cf-bare"><div class="cf-growth" role="img" aria-label="Payment success rate by release. v0, when I arrived: 9% all markets, 11% key markets. v2, breadcrumbs: 12% and 16%. v3, Next: 15% and 24%. v4, final look: 27% and 43%."><div class="g base"><div class="bars"><div class="b all" style="--v:9"><span>9%</span></div><div class="b key" style="--v:11"><span>11%</span></div></div><p>v0 · When I arrived</p></div><div class="g step"><div class="bars"><div class="b all" style="--v:12"><span>12%</span></div><div class="b key" style="--v:16"><span>16%</span></div></div><p>v2 · Breadcrumbs</p></div><div class="g step"><div class="bars"><div class="b all" style="--v:15"><span>15%</span></div><div class="b key" style="--v:24"><span>24%</span></div></div><p>v3 · Next</p></div><div class="g out"><div class="bars"><div class="b all" style="--v:27"><span>27%</span></div><div class="b key" style="--v:43"><span>43%</span></div></div><p>v4 · Final look</p></div></div><p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p></div>
 </section>
 </main>
 <footer class="cs-foot"><a href="../">← All work</a><span>&copy; 2026 Cesar Garcia</span><a href="../penfold/">Penfold →</a></footer>

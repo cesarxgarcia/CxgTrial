@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v7.7'
+K.VERSION = 'v7.8'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -188,11 +188,11 @@ body += kit.section(
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
 RUNGS = ((9, 11, 'base', 'v0 · When I arrived'), (12, 16, 'step', 'v2 · Breadcrumbs'), (15, 24, 'step', 'v3 · Next'),
          (27, 43, 'out', 'v4 · Final look'))
-SUB = '<div class="sub"><span>all<i> markets</i></span><span>key<i> markets</i></span></div>'
 growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by release. v0, when I arrived: 9% all markets, '
           '11% key markets. v2, breadcrumbs: 12% and 16%. v3, Next: 15% and 24%. v4, final look: 27% and 43%.">'
-          + ''.join(f'<div class="g {c}"><div class="bars">{bar(a, "all")}{bar(k, "key")}</div>{SUB}<p>{t}</p></div>'
-                    for a, k, c, t in RUNGS) + '</div>')
+          + ''.join(f'<div class="g {c}"><div class="bars">{bar(a, "all")}{bar(k, "key")}</div><p>{t}</p></div>'
+                    for a, k, c, t in RUNGS) + '</div>'
+          '<p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
     kit.block('The back button never shipped. The fix did.',
               'Success is the share of payments that reached the checkout and went through. Release by release, it rose from 9% '
@@ -200,7 +200,7 @@ body += kit.section(
               'On the same $750M a year, those 18 points are $135M more in successful payments.',
               'Users never needed to go back. They needed not to be pushed. Every release gave them more of that, in the front '
               'end, on a backend that never changed. Support tickets about getting stuck fell, mirroring the rise.'),
-    kit.panel(growth), cls='cs-last')
+    kit.panel(growth, cls='cf-bare'), cls='cs-last')
 
 # ---------------------------------------------------------------- styles and scripts
 CSS = """
@@ -260,15 +260,18 @@ CSS = """
 .cf-growth .b span{position:absolute;left:-8px;right:-8px;bottom:100%;padding-bottom:8px;text-align:center;font:600 clamp(12px,1.3vw,15px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
 .cf-growth .base .b{--c:var(--soft)}.cf-growth .step .b,.cf-growth .out .b{--c:var(--acc)}
 .cf-growth .all{--a1:55%;--a2:4%}.cf-growth .key{--a1:100%;--a2:22%}.cf-growth .base .key{--a1:80%;--a2:12%}
-.cf-growth .out .key span{font-size:clamp(15px,1.9vw,22px);color:var(--acc)}
-.cf-growth .sub{display:flex;gap:clamp(4px,.7vw,8px);margin-top:12px}
-.cf-growth .sub span{flex:1;text-align:center;font:500 11px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
-.cf-growth .sub i{display:block;font-style:normal}
-.cf-growth .base .sub span{color:var(--soft)}
+.cf-growth .out .key span{color:var(--acc)}
 .cf-growth p{margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);text-align:center;font:600 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
-@media (max-width:600px){.cf-growth .sub span{font-size:9px}.cf-growth .sub i{display:none}.cf-growth p{font-size:10px}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-growth{--acc:#a58cf5}}
-:root[data-theme="dark"] .cf-growth{--acc:#a58cf5}
+@media (max-width:600px){.cf-growth p{font-size:10px}}
+.cf-growth p{margin-top:14px}
+.cf-key{display:flex;justify-content:center;gap:24px;margin-top:clamp(28px,3.5vw,44px);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+.cf-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px;--acc:#6030d8}
+.cf-key .all{background:linear-gradient(to bottom,color-mix(in srgb,var(--acc) 55%,transparent),color-mix(in srgb,var(--acc) 20%,transparent));box-shadow:inset 0 2px 0 var(--acc)}
+.cf-key .key{background:var(--acc)}
+/* the chart sits on the page, like the text: no panel */
+.cs-panel.cf-bare{background:transparent;padding:clamp(8px,2vw,24px) 0 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-growth,:root:not([data-theme="light"]) .cf-key i{--acc:#a58cf5}}
+:root[data-theme="dark"] .cf-growth,:root[data-theme="dark"] .cf-key i{--acc:#a58cf5}
 /* facts: one per line on a phone, where 3 narrow columns broke the Role line into 7 */
 @media (max-width:600px){.cs .cs-facts{grid-template-columns:1fr}.cs .cs-facts div{padding-bottom:0}}
 /* the recap */
