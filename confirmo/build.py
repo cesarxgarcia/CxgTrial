@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v7.11'
+K.VERSION = 'v7.12'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -188,11 +188,11 @@ body += kit.section(
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
 RUNGS = ((9, 11, 'base', 'v0 · When I arrived'), (12, 16, 'step', 'v2 · Breadcrumbs'), (15, 24, 'step', 'v3 · Next'),
          (27, 43, 'out', 'v4 · Final look'))
-growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by release. v0, when I arrived: 9% all markets, '
+growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by release. v0, when I arrived: 9% globally, '
           '11% key markets. v2, breadcrumbs: 12% and 16%. v3, Next: 15% and 24%. v4, final look: 27% and 43%.">'
           + ''.join(f'<div class="g {c}"><div class="bars">{bar(a, "all")}{bar(k, "key")}</div><p>{t}</p></div>'
                     for a, k, c, t in RUNGS) + '</div>'
-          '<p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p>')
+          '<p class="cf-key"><span><i class="all"></i>Globally</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
     kit.block('The back button never shipped. The fix did.',
               'Success is the share of payments that reached the checkout and went through. Release by release, it rose from 9% '
@@ -254,7 +254,7 @@ CSS = """
   -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
 .cf-growth .g{position:relative;z-index:1;min-width:0}
 /* the baseline, drawn over the bars so they stand on it */
-.cf-growth::after{content:"";position:absolute;z-index:2;left:-4%;right:-4%;top:calc(var(--H) - 1px);height:1px;pointer-events:none;
+.cf-growth::after{content:"";position:absolute;z-index:2;left:-9%;right:-9%;top:calc(var(--H) - 1px);height:1px;pointer-events:none;
   background:color-mix(in srgb,var(--ink) 45%,transparent);
   -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
 .cf-growth .bars{display:flex;align-items:flex-end;gap:clamp(4px,.7vw,8px);height:var(--H);padding-top:28px}
@@ -264,7 +264,7 @@ CSS = """
 .cf-growth .base .b{--c:var(--soft)}.cf-growth .step .b,.cf-growth .out .b{--c:var(--acc)}
 .cf-growth .all{--a1:55%;--a2:4%}.cf-growth .key{--a1:100%;--a2:22%}.cf-growth .base .key{--a1:80%;--a2:12%}
 .cf-growth p{margin-top:10px;text-align:center;font:600 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
-@media (max-width:600px){.cf-growth p{font-size:10px}}
+@media (max-width:600px){.cf-growth p{font-size:10px}.cf-growth::after{left:-18px;right:-18px}}   /* inside the 20px gutter */
 .cf-growth p{margin-top:14px}
 .cf-key{display:flex;justify-content:center;gap:24px;margin-top:clamp(28px,3.5vw,44px);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
 .cf-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px;--acc:#6030d8}
