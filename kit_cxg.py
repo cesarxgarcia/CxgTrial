@@ -22,11 +22,14 @@ SITE_CSS = """
 .cs-foot a:last-child{text-align:right}
 .cs-foot span{font-size:13px;color:var(--soft)}
 /* facts: as many columns as the page has facts */
-.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr)}
+.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr);row-gap:24px}
 /* a row of headline numbers (optional) */
 .cx-stats{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(var(--ns,3),minmax(0,1fr));gap:24px 32px}
 .cx-stats b{display:block;font:600 clamp(32px,4vw,56px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .cx-stats span{display:block;margin-top:8px;font-size:14px;color:var(--body);max-width:24ch}
+/* lede at 2/3 of the column, ending where the home page's middle card ends (same formula as home .lead p) */
+.cs-lede{max-width:calc((200% - clamp(16px,2vw,24px)) / 3)}
+@media (max-width:860px){.cs-lede{max-width:none}}
 @media (max-width:600px){.cs-facts{grid-template-columns:1fr}.cx-links{gap:14px}.cx-links a{font-size:10px}.cx-stats{grid-template-columns:1fr 1fr}}
 """
 LINKS = [('CV', 'https://www.cesarxgarcia.com/cv'), ('LinkedIn', 'https://www.linkedin.com/in/cesarxgarcia'),
@@ -42,7 +45,8 @@ def stats(items):
 
 def top(h1, lede, facts, stats_row=None):
     """kit.top with any number of facts (cxg pages carry 3 or 4), optional headline numbers under the lede"""
-    t = kit.top(h1, lede, facts).replace('<dl class="cs-facts">', f'<dl class="cs-facts" style="--nf:{len(facts)}">')
+    nf = 3 if len(facts) == 6 else len(facts)          # 6 tags sit in a 3 x 2 grid
+    t = kit.top(h1, lede, facts).replace('<dl class="cs-facts">', f'<dl class="cs-facts" style="--nf:{nf}">')
     if stats_row: t = t.replace('<dl class="cs-facts"', stats(stats_row) + '\n  <dl class="cs-facts"', 1)
     return t
 

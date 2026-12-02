@@ -16,7 +16,8 @@ body = K.top(
     'Cable worked, and nobody used it. Built for outcomes, it grew into a suite that sold.',
     'One screen, one feature, one pilot, no sales. That was Cable when I joined: '
     'financial-crime software for the compliance teams at banks and fintechs.',
-    [('Role', 'Founding designer'), ('Timeline', 'Jul 2020 to Oct 2022'), ('Users', 'Compliance officers (MLROs)')],
+    [('Role', 'Founding Designer'), ('Years', '2020–22'),
+     ('Product', 'Compliance platform'), ('Market', 'B2B, financial crime'), ('Platform', 'Web')],
     stats_row=[('Free → Paid', 'From pilot to paying clients'), ('10x', 'The feature set, from 1 feature'),
                ('90%+', 'Of users engaged with the account ID list')])
 body += kit.panel(s('paper-trail-3', 'Cable 3.0: a PEP QA trail under review, every account listed with its review state, '

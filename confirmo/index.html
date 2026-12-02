@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Confirmo · Cesar Garcia</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Confirmo’s checkout tripled its payment success rate on a backend nobody could touch.">
+<meta name="description" content="4x payment success. $135M recovered.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@600&display=swap">
 <style>
 *,::before,::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
@@ -245,11 +245,14 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 .cs-foot a:last-child{text-align:right}
 .cs-foot span{font-size:13px;color:var(--soft)}
 /* facts: as many columns as the page has facts */
-.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr)}
+.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr);row-gap:24px}
 /* a row of headline numbers (optional) */
 .cx-stats{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(var(--ns,3),minmax(0,1fr));gap:24px 32px}
 .cx-stats b{display:block;font:600 clamp(32px,4vw,56px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .cx-stats span{display:block;margin-top:8px;font-size:14px;color:var(--body);max-width:24ch}
+/* lede at 2/3 of the column, ending where the home page's middle card ends (same formula as home .lead p) */
+.cs-lede{max-width:calc((200% - clamp(16px,2vw,24px)) / 3)}
+@media (max-width:860px){.cs-lede{max-width:none}}
 @media (max-width:600px){.cs-facts{grid-template-columns:1fr}.cx-links{gap:14px}.cx-links a{font-size:10px}.cx-stats{grid-template-columns:1fr 1fr}}
 @supports (color:color-mix(in srgb,red,blue)){
 :root{--bg:color-mix(in srgb,#6030d8 3%,#ffffff);--panel:color-mix(in srgb,#6030d8 7%,#efeeeb);--rule:color-mix(in srgb,#6030d8 12%,#dfddd8)}
@@ -270,10 +273,9 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 <header class="cx-top"><a class="cx-mark" href="../">CXG</a><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
 <main>
 <header class="cs-top">
-  <h1>Confirmo’s checkout tripled its payment success rate on a backend nobody could touch.</h1>
-  <p class="cs-lede">Confirmo processes crypto payments for merchants. $750M a year reached its checkout, where one wrong tap could not be undone. The backend was off limits, so every fix had to live on the screen.</p>
-  <div class="cx-stats" style="--ns:2"><div><b>3x</b><span>success overall, 9% to 27%</span></div><div><b>4x</b><span>success in key markets, 11% to 43%</span></div></div>
-  <dl class="cs-facts" style="--nf:3"><div><dt>Role</dt><dd>Principal Product Designer, first and only, reporting to the CPO</dd></div><div><dt>Timeline</dt><dd>Sep 2025 to Aug 2026</dd></div><div><dt>Users</dt><dd>Buyers at the checkout, merchants behind it</dd></div></dl>
+  <h1>4x payment success.<br>$135M recovered.</h1>
+  <p class="cs-lede">Confirmo processes crypto payments for merchants. $750M a year reached its checkout, on a backend nobody could touch. I redesigned the flow on top of it. Payment success rose from 9% to 27% overall, and from 11% to 43% in key markets: successful payments grew from $68M to $203M a year.</p>
+  <dl class="cs-facts" style="--nf:5"><div><dt>Role</dt><dd>Principal Product Designer</dd></div><div><dt>Years</dt><dd>2025–26</dd></div><div><dt>Product</dt><dd>Checkout</dd></div><div><dt>Market</dt><dd>B2B2C, crypto payments</dd></div><div><dt>Platform</dt><dd>Web</dd></div></dl>
 </header>
 <div class="cs-panel "><div class="cs-row cs-4 cf-hero"><figure><img class="cs-shot" src="img/v4-token.webp" alt="Final checkout: select token, the button asks for a token" loading="lazy" width="810" height="1761"></figure><figure><img class="cs-shot" src="img/v4-network.webp" alt="Final checkout: select network, the button shows the converted price" loading="lazy" width="810" height="1761"></figure><figure><img class="cs-shot" src="img/v4-payment.webp" alt="Final checkout: payment screen, the total held in the button" loading="lazy" width="810" height="1761"></figure><figure><img class="cs-shot" src="img/v4-paid.webp" alt="Final checkout: Paid, with the payment history" loading="lazy" width="810" height="1761"></figure></div><p class="cf-cap">The checkout as it shipped: token, network, payment, paid. <a href="https://confirmo.com/resources/demo">Live demo at confirmo.com</a></p></div>
 <section class="">

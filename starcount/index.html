@@ -111,11 +111,14 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 .cs-foot a:last-child{text-align:right}
 .cs-foot span{font-size:13px;color:var(--soft)}
 /* facts: as many columns as the page has facts */
-.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr)}
+.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr);row-gap:24px}
 /* a row of headline numbers (optional) */
 .cx-stats{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(var(--ns,3),minmax(0,1fr));gap:24px 32px}
 .cx-stats b{display:block;font:600 clamp(32px,4vw,56px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .cx-stats span{display:block;margin-top:8px;font-size:14px;color:var(--body);max-width:24ch}
+/* lede at 2/3 of the column, ending where the home page's middle card ends (same formula as home .lead p) */
+.cs-lede{max-width:calc((200% - clamp(16px,2vw,24px)) / 3)}
+@media (max-width:860px){.cs-lede{max-width:none}}
 @media (max-width:600px){.cs-facts{grid-template-columns:1fr}.cx-links{gap:14px}.cx-links a{font-size:10px}.cx-stats{grid-template-columns:1fr 1fr}}
 @supports (color:color-mix(in srgb,red,blue)){
 :root{--bg:color-mix(in srgb,#66fff7 3%,#ffffff);--panel:color-mix(in srgb,#66fff7 7%,#efeeeb);--rule:color-mix(in srgb,#66fff7 12%,#dfddd8)}
@@ -131,7 +134,7 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 <header class="cs-top">
   <h1>Starcount’s Audiences lied on purpose, and hit its £1M <span class="nw">first-year</span> target in 91 days.</h1>
   <p class="cs-lede">Starcount built a clever dataset of its own, and had rights to data nobody had monetized before. I designed Audiences, the product that put it in clients’ hands: a live map of UK demand. The accurate map was useless, so I made it lie.</p>
-  <dl class="cs-facts" style="--nf:3"><div><dt>Role</dt><dd>Head of Product Design, first designer</dd></div><div><dt>Timeline</dt><dd>Jan 2016 to May 2019</dd></div><div><dt>Users</dt><dd>Enterprise marketing teams</dd></div></dl>
+  <dl class="cs-facts" style="--nf:5"><div><dt>Role</dt><dd>Head of Product Design</dd></div><div><dt>Years</dt><dd>2016–19</dd></div><div><dt>Product</dt><dd>Audience data platform</dd></div><div><dt>Market</dt><dd>B2B, data intelligence</dd></div><div><dt>Platform</dt><dd>Web</dd></div></dl>
 </header>
 <div class="cs-panel cs-hero sc-hero"><img class="cs-shot" src="img/product.webp" alt="Starcount Audiences: a map of the South East coloured by audience score, with London and Manchester compared, a motivations filter, a customer file uploading, a postcode search and the Audience Insight pane" loading="lazy" width="2400" height="1350"></div>
 <section class="">

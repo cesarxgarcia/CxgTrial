@@ -17,13 +17,12 @@ def s(name, alt, maxw=None):
 
 # ---------------------------------------------------------------- top
 body = K.top(
-    'Confirmo’s checkout tripled its payment success rate on a backend nobody could touch.',
-    'Confirmo processes crypto payments for merchants. $750M a year reached its checkout, where one wrong tap could not '
-    'be undone. The backend was off limits, so every fix had to live on the screen.',
-    [('Role', 'Principal Product Designer, first and only, reporting to the CPO'),
-     ('Timeline', 'Sep 2025 to Aug 2026'),
-     ('Users', 'Buyers at the checkout, merchants behind it')],
-    stats_row=[('3x', 'success overall, 9% to 27%'), ('4x', 'success in key markets, 11% to 43%')])
+    '4x payment success.<br>$135M recovered.',
+    'Confirmo processes crypto payments for merchants. $750M a year reached its checkout, on a backend nobody could touch. '
+    'I redesigned the flow on top of it. Payment success rose from 9% to 27% overall, and from 11% to 43% in key markets: '
+    'successful payments grew from $68M to $203M a year.',
+    [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
+     ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 
 hero = ('<div class="cs-row cs-4 cf-hero">' + ''.join(f'<figure>{s(n, a)}</figure>' for n, a in (
     ('v4-token', 'Final checkout: select token, the button asks for a token'),
@@ -222,6 +221,6 @@ HEAD = """<script>/* the lifted prototype keys its dark rules to data-theme on t
 @font-face{font-family:'IBM Plex Mono';font-weight:700;font-display:swap;src:url(fonts/IBMPlexMono-700.woff2) format('woff2')}</style>
 """
 K.write_case('confirmo', 'Confirmo · Cesar Garcia', body, tint='#6030d8',
-             desc='Confirmo’s checkout tripled its payment success rate on a backend nobody could touch.',
+             desc='4x payment success. $135M recovered.',
              css_extra=open(f'{D}/proto/proto.css').read() + CSS, head_extra=HEAD,
              tail_extra=open(f'{D}/proto/proto.js.html').read())

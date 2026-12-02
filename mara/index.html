@@ -104,11 +104,14 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 .cs-foot a:last-child{text-align:right}
 .cs-foot span{font-size:13px;color:var(--soft)}
 /* facts: as many columns as the page has facts */
-.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr)}
+.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr);row-gap:24px}
 /* a row of headline numbers (optional) */
 .cx-stats{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(var(--ns,3),minmax(0,1fr));gap:24px 32px}
 .cx-stats b{display:block;font:600 clamp(32px,4vw,56px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .cx-stats span{display:block;margin-top:8px;font-size:14px;color:var(--body);max-width:24ch}
+/* lede at 2/3 of the column, ending where the home page's middle card ends (same formula as home .lead p) */
+.cs-lede{max-width:calc((200% - clamp(16px,2vw,24px)) / 3)}
+@media (max-width:860px){.cs-lede{max-width:none}}
 @media (max-width:600px){.cs-facts{grid-template-columns:1fr}.cx-links{gap:14px}.cx-links a{font-size:10px}.cx-stats{grid-template-columns:1fr 1fr}}
 @supports (color:color-mix(in srgb,red,blue)){
 :root{--bg:color-mix(in srgb,#ff7500 3%,#ffffff);--panel:color-mix(in srgb,#ff7500 7%,#efeeeb);--rule:color-mix(in srgb,#ff7500 12%,#dfddd8)}
@@ -125,7 +128,7 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
   <h1>Mara’s 27-step signup, cut to 3 actions: 88% got through, up from 12%.</h1>
   <p class="cs-lede">50,000 people a day tried to open a Mara account, with a $1M World Cup push about to double that. A 27-step gauntlet wasted most of it. Paid to get them, paid to lose them. I moved KYC to the first transaction and cut the rest of signup to email, details and PIN.</p>
   <div class="cx-stats" style="--ns:3"><div><b>20M</b><span>users added</span></div><div><b>2.1M</b><span>new users a month</span></div><div><b>$6.9M</b><span>saved a year, $5.7M of it on KYC</span></div></div>
-  <dl class="cs-facts" style="--nf:3"><div><dt>Role</dt><dd>Head of Design and Product Owner</dd></div><div><dt>Timeline</dt><dd>Nov 2022 to Feb 2024</dd></div><div><dt>Users</dt><dd>Wallet users in Africa, mostly Nigerian</dd></div></dl>
+  <dl class="cs-facts" style="--nf:5"><div><dt>Role</dt><dd>Head of Design and Product Owner</dd></div><div><dt>Years</dt><dd>2022–24</dd></div><div><dt>Product</dt><dd>Wallet</dd></div><div><dt>Market</dt><dd>B2C, crypto and fiat</dd></div><div><dt>Platform</dt><dd>iOS, Android</dd></div></dl>
 </header>
 <div class="cs-panel mr-hero"><img class="cs-shot" src="img/hero.webp" alt="The Mara wallet home screen on an iPhone and an Android phone beside the Mara logo" loading="lazy" width="2400" height="1200"></div>
 <section class="">

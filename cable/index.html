@@ -97,11 +97,14 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 .cs-foot a:last-child{text-align:right}
 .cs-foot span{font-size:13px;color:var(--soft)}
 /* facts: as many columns as the page has facts */
-.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr)}
+.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr);row-gap:24px}
 /* a row of headline numbers (optional) */
 .cx-stats{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(var(--ns,3),minmax(0,1fr));gap:24px 32px}
 .cx-stats b{display:block;font:600 clamp(32px,4vw,56px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .cx-stats span{display:block;margin-top:8px;font-size:14px;color:var(--body);max-width:24ch}
+/* lede at 2/3 of the column, ending where the home page's middle card ends (same formula as home .lead p) */
+.cs-lede{max-width:calc((200% - clamp(16px,2vw,24px)) / 3)}
+@media (max-width:860px){.cs-lede{max-width:none}}
 @media (max-width:600px){.cs-facts{grid-template-columns:1fr}.cx-links{gap:14px}.cx-links a{font-size:10px}.cx-stats{grid-template-columns:1fr 1fr}}
 @supports (color:color-mix(in srgb,red,blue)){
 :root{--bg:color-mix(in srgb,#2a63c4 3%,#ffffff);--panel:color-mix(in srgb,#2a63c4 7%,#efeeeb);--rule:color-mix(in srgb,#2a63c4 12%,#dfddd8)}
@@ -118,7 +121,7 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
   <h1>Cable worked, and nobody used it. Built for outcomes, it grew into a suite that sold.</h1>
   <p class="cs-lede">One screen, one feature, one pilot, no sales. That was Cable when I joined: financial-crime software for the compliance teams at banks and fintechs.</p>
   <div class="cx-stats" style="--ns:3"><div><b>Free → Paid</b><span>From pilot to paying clients</span></div><div><b>10x</b><span>The feature set, from 1 feature</span></div><div><b>90%+</b><span>Of users engaged with the account ID list</span></div></div>
-  <dl class="cs-facts" style="--nf:3"><div><dt>Role</dt><dd>Founding designer</dd></div><div><dt>Timeline</dt><dd>Jul 2020 to Oct 2022</dd></div><div><dt>Users</dt><dd>Compliance officers (MLROs)</dd></div></dl>
+  <dl class="cs-facts" style="--nf:5"><div><dt>Role</dt><dd>Founding Designer</dd></div><div><dt>Years</dt><dd>2020–22</dd></div><div><dt>Product</dt><dd>Compliance platform</dd></div><div><dt>Market</dt><dd>B2B, financial crime</dd></div><div><dt>Platform</dt><dd>Web</dd></div></dl>
 </header>
 <div class="cs-panel "><img class="cs-shot" src="img/paper-trail-3.webp" alt="Cable 3.0: a PEP QA trail under review, every account listed with its review state, one opened on its QA questions" loading="lazy" width="1240" height="799" style="max-width:1040px"></div>
 <section class="">

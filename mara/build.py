@@ -42,7 +42,8 @@ body = K.top(
     '50,000 people a day tried to open a Mara account, with a $1M World Cup push about to double that. A 27-step gauntlet '
     'wasted most of it. Paid to get them, paid to lose them. I moved KYC to the first transaction and cut the rest of '
     'signup to email, details and PIN.',
-    [('Role', 'Head of Design and Product Owner'), ('Timeline', 'Nov 2022 to Feb 2024'), ('Users', 'Wallet users in Africa, mostly Nigerian')],
+    [('Role', 'Head of Design and Product Owner'), ('Years', '2022–24'),
+     ('Product', 'Wallet'), ('Market', 'B2C, crypto and fiat'), ('Platform', 'iOS, Android')],
     stats_row=[('20M', 'users added'), ('2.1M', 'new users a month'), ('$6.9M', 'saved a year, $5.7M of it on KYC')])
 body += kit.panel(kit.shot('img/hero.webp', 'The Mara wallet home screen on an iPhone and an Android phone beside the Mara logo',
                            w=2400, h=1200), 'mr-hero') + '\n'

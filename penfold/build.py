@@ -32,7 +32,8 @@ body = K.top(
     'Pensions took days. Ours took minutes.',
     'Penfold is a pension you open and manage on mobile and web. I joined 7 days before a funding deadline, '
     'shipped an ugly, slow and cumbersome first version in time, then spent the year making it fast and finding who it was for.',
-    [('Role', 'Founding Designer, first hire'), ('Timeline', 'Jun 2019 to May 2020'), ('Users', 'UK savers')],
+    [('Role', 'Founding Designer'), ('Years', '2019–20'), ('Product', 'Pension app'),
+     ('Market', 'B2C, private pensions'), ('Platform', 'Responsive web')],
     stats_row=[('0 → 1', 'Live product in 7 days'), ('£4M', 'Under management, year one'), ('3,000', 'Savers, year one')])
 body += kit.panel(row(['hero-1', 'hero-2', 'hero-3'], 'cs-3 pf-hero', [
     'Penfold dashboard: the yearly goal ring, with contributions paused',

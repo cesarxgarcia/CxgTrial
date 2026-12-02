@@ -30,7 +30,8 @@ top = K.top(
     'Starcount built a clever dataset of its own, and had rights to data nobody had monetized before. I designed '
     'Audiences, the product that put it in clients’ hands: a live map of UK demand. The accurate map was useless, '
     'so I made it lie.',
-    [('Role', 'Head of Product Design, first designer'), ('Timeline', 'Jan 2016 to May 2019'), ('Users', 'Enterprise marketing teams')])
+    [('Role', 'Head of Product Design'), ('Years', '2016–19'),
+     ('Product', 'Audience data platform'), ('Market', 'B2B, data intelligence'), ('Platform', 'Web')])
 
 hero = kit.panel(s('product', 'Starcount Audiences: a map of the South East coloured by audience score, with London and '
                    'Manchester compared, a motivations filter, a customer file uploading, a postcode search and the '
