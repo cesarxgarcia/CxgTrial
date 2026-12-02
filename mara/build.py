@@ -47,7 +47,7 @@ H1 = '7x onboarding completion.<br>20M users added.'
 body = K.top(
     H1,
     'Mara was a crypto and fiat wallet for African markets, mostly Nigeria, with Coinbase as lead investor. 50,000 people '
-    'a day tried to open an account, and 12% got through its 27-screen signup. I moved KYC to the first transaction and '
+    'a day tried to open an account, with a $1M World Cup push about to double that. 12% got through its 27-screen signup. I moved KYC to the first transaction and '
     'cut the rest to email, details and PIN. Completion rose to 88%, and Mara added 20M users.',
     [('Role', 'Head of Design and Product Owner'), ('Years', '2022–24'),
      ('Product', 'Wallet'), ('Market', 'B2C, crypto and fiat'), ('Platform', 'iOS, Android')])
