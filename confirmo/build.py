@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v7.4'
+K.VERSION = 'v7.5'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -181,7 +181,6 @@ body += kit.section(
                    ('subs-ready', 'Subscriptions: USDC on Ethereum set, Confirm in MetaMask',
                     '<b>Ready.</b> Token and network set from the balances. One signature covers today and every month.')]],
                  hmax=560, spacer=0.2328, match=(SUBS2, 520))),
-    kit.panel(eq(SUBS2, hmax=520)),
     kit.panel('<div class="protoband cf-proto">' + P + '</div>', cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 8. the close: the climb, on one chart
