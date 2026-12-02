@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v7.12'
+K.VERSION = 'v7.13'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -95,7 +95,7 @@ body += kit.section(
     kit.block('Breadcrumbs stood in for the back button. They failed, and showed me why.',
               'v2 shipped everything that passed: wallet and address in tabs of their own, and the details nobody needed moved '
               'to a support screen. At 9%, moving the needle mattered more than knowing what moved it. Every release went to our '
-              '2 key markets first. Success rose from 9% to 12% across all markets, and from 11% to 16% in key markets.',
+              '2 key markets first. Success rose from 9% to 12% globally, and from 11% to 16% in key markets.',
               'In place of the back button, I tried breadcrumbs. They failed: users got a new target to rage click, and crumb 2 '
               'was the favourite. My mistake, and the clue: going back wasn’t the problem. Being pushed onto the payment '
               'screen was.'),
@@ -113,7 +113,7 @@ body += kit.section(
               'on with Next. Only then does the held tap reach the backend, which sees the flow it always had. The 3 front-end '
               'engineers built it. It costs one more tap, and traps fewer.',
               'The test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
-              'came back, the new mechanics stayed. Rolled out to all markets, success rose from 12% to 15%, and from 16% to 24% '
+              'came back, the new mechanics stayed. Rolled out globally, success rose from 12% to 15%, and from 16% to 24% '
               'in key markets. And the mechanics now stood apart from the look, so the look could change on its own.'),
     kit.panel(kit.fig(zip([s('hold-token', 'v3: token list, Next switched off'),
                            s('hold-network', 'v3: network list, token held in the button'),
@@ -142,7 +142,7 @@ body += kit.section(
               'keeps the total in sight to the end, against wrong payments. It became the core of Confirmo’s first design '
               'system: 20+ screens, kept small by reusing first.',
               'Around it, the brand’s purple and yellow frame gave way to a white ground. Within days, success rose from 15% to '
-              '27% across all markets, and from 24% to 43% in key markets. Working isn’t enough for a payment. It has to look '
+              '27% globally, and from 24% to 43% in key markets. Working isn’t enough for a payment. It has to look '
               'like a solid business stands behind it.'),
     kit.panel(stackrow()),
     kit.panel(eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
@@ -196,7 +196,7 @@ growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by
 body += kit.section(
     kit.block('The back button never shipped. The fix did.',
               'Success is the share of payments that reached the checkout and went through. Release by release, it rose from 9% '
-              'to 27% across all markets, past the 24% crypto industry average, and from 11% to 43% in key markets.',
+              'to 27% globally, past the 24% crypto industry average, and from 11% to 43% in key markets.',
               'On the same $750M a year, those 18 points are $135M more in successful payments.',
               'Users never needed to go back. They needed not to be pushed. Every release gave them more of that, in the front '
               'end, on a backend that never changed. Support tickets about getting stuck fell, mirroring the rise.'),
