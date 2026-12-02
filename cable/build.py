@@ -6,7 +6,7 @@ the Figma page's header diagram); the four feature tiles and Paper Trail 3.0 are
 Run: python3 cable/build.py"""
 import sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v3'
+K.VERSION = 'v3.1'
 
 def moment(idea, rows, note='', head=('Before', 'After')):
     """a decision with no screen: the idea in one line, then before and after, row by row"""
@@ -57,12 +57,13 @@ body += kit.section(
 
 # ---- 2 the first move: the work into the product
 body += kit.section(
-    kit.block('I moved the work out of the attachment. Over 90% of users engaged with it.',
+    kit.block('I moved the work out of the attachment and into the product.',
               'I audited it and tuned it up first, with small moves engineering could afford. I split the single screen in two. '
               'Paper Trails got a home of its own: each trail a card in its state, a pattern users knew from their project '
               'management tools, which let me drop the filter component.',
               'Then each trail got a view of its own, and the account IDs came out of the attachment into a list, one click to '
-              'copy each. Same feature set, different value proposition. The list stayed the most used component in the product.'),
+              'copy each. Same feature set, different value proposition: over 90% of users engaged with the list, and it stayed the most used '
+              'component in the product.'),
     panel(kit.fig([
         (s('v2-v1-board', 'Cable v1.0: the Paper Trails home, trails as cards grouped into Needs Reviewing, In Progress and Closed',
            2160, 1428),
@@ -92,11 +93,9 @@ body += kit.section(
                   '<b>Priority and owner, on the card.</b> Seen in how supervisors worked, then confirmed in interviews.')],
                 'cs-1 cb-narrow'),
         kit.fig([
-            (s('assurance', 'Assurance: every check against the bank’s controls, passed, failed or without data', 900, 640),
+            (s('assurance', 'Assurance: every check against the bank’s controls, passed, failed or without data', 900, 640, maxw=900),
              '<b>Assurance.</b> Every account and transaction tested against the bank’s controls, continuously, not a sample once a quarter.'),
-            (s('risk-assessment', 'Risk Assessment: each typology risk scored for inherent and residual risk as it is filled in', 900, 640),
-             '<b>Risk Assessment.</b> The yearly assessment, built in rather than in a spreadsheet: scored as you fill it in, locked once approved.'),
-        ], 'cs-2')))
+        ], 'cs-1')))
 
 # ---- 4 the banks' ask
 body += kit.section(
@@ -117,7 +116,7 @@ body += kit.section(
 body += kit.section(
     kit.block('Oversight broke the UI. That made the case for rebuilding it as one system.',
               'Every feature had grown its own way of doing things, and Oversight stacked header on header. A full rebuild was a '
-              'hard sell. Oversight pushed it through, with the banks’ interest in it rising, and engineering rebuilt the '
+              'hard sell. Oversight pushed it through, with the banks’ interest in it rising. Engineering and I rebuilt the '
               'information architecture and the code beneath it.',
               'Removing the menu bar looked like a small design change and was a big engineering one, because so much of the '
               'structure hung on it. With the code being rewritten anyway, I found the patterns doing the same job in different '
@@ -141,17 +140,13 @@ body += kit.section(
 body += kit.section(
     kit.block('After 3.0, the free pilot became Cable’s first paying client.',
               'Banks buy slowly, on trust, and on a return worth the disruption of changing how people work. '
-              'Tide, our pilot partner, converted first. Quaint Oak Bank, Griffin and Ramp followed.'),
-    panel(kit.fig([
-        (s('v2-griffin', 'Griffin’s Cable: its own risk assessment beside the fintech programs it oversees', 1800, 1280, maxw=1040),
-         '<b>Griffin.</b> Its own risk assessment, beside the fintech programs it oversees.')], 'cs-1')))
+              'Tide, our pilot partner, converted first. Quaint Oak Bank, Griffin and Ramp followed.'))
 
 # ---- close
 body += kit.section(
     kit.block('Working isn’t enough. It has to be worth switching to.',
               'Cable worked from day one. What it lacked was a reason to switch: the work happening inside it, features built '
-              'for what users needed, and one system holding them together.',
-              'The 10 features were never the point. The change in how we found them was.'),
+              'for what users needed, and one system holding them together.'),
     cls='cs-last')
 
 HEAD = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
