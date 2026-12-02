@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Confirmo, cxg v4 (outline: OUTLINE-v4-confirmo.md; v3 kept at _work/v3/build-v3.py) (Clarus case design, his "I" voice). v2 is kept at _work/v3/build-v2.py.
+"""Confirmo, cxg v5 (v4 + white-label in the craft step, v5 wallet first linking to Subscriptions; v4 kept at _work/v4/build-v4.py; v3 at _work/v3/build-v3.py) (Clarus case design, his "I" voice). v2 is kept at _work/v3/build-v2.py.
 v3 brief: BRIEF-v3-confirmo.md. Titles + screens tell the story alone; every row of screens shares one height (a desktop
 screen keeps it and is wider); source screens only, fresh 3x captures of the live cxd page's HTML screens
 (_work/v3/make_img.py); the log section cut; the craft test (v3 vs v4) added; the page ends on a recap.
@@ -82,10 +82,10 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 3. breadcrumbs
 body += kit.section(
-    kit.block('Success rose to 16%. The breadcrumbs still failed, and showed me why.',
+    kit.block('Success rose to 16% in key markets. The breadcrumbs still failed, and showed me why.',
               'At 9%, moving the needle mattered more than knowing what moved it. So I loaded the next version with every fix it '
               'could carry, and shipped it as a live test in our 2 key markets, our best, where every release went first. '
-              'Success there rose from 11% to 16%. The approved fixes went with it: wallet and address in tabs of their own, '
+              'Success there rose from 11% to 16%, and across all markets from 9% to 12%. The approved fixes went with it: wallet and address in tabs of their own, '
               'and what a buyer didn’t need moved to a support screen.',
               'In place of a warning that users couldn’t go back, I tried breadcrumbs. They failed: users got a new target to '
               'rage click, and crumb 2 was the favourite. My mistake, and the clue: going back wasn’t the problem. Being pushed '
@@ -105,7 +105,7 @@ body += kit.section(
               'sees the flow it always had. The 3 front-end engineers built it. It costs one more tap, and traps fewer.',
               'The test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
               'came back, the new mechanics stayed. That separated the mechanics from the look. Rolled out to all markets, '
-              'success rose from 9% to 15%, and to 24% in key markets.'),
+              'success rose from 12% to 15%, and from 16% to 24% in key markets.'),
     kit.panel(kit.fig(zip([s('hold-token', 'New flow: token list, Next switched off'),
                            s('hold-network', 'New flow: network list, token held in the button'),
                            s('hold-next', 'New flow: network picked, Next lit')], [
@@ -131,21 +131,30 @@ body += kit.section(
                            s('dock-live', 'The button live: amount, token and network')], [
         '<b>Asleep.</b> Asks for a token.', '<b>Waking.</b> Shows the converted price.',
         '<b>Live.</b> Amount, token and network, in a true monospace: 1111 never looks smaller than 888.']), 'cs-3 cf-dock')
-              + '<div class="cf-gap"></div>'
+              + '<div class="cf-gap"></div><div class="cf-ds">'
+              + kit.fig([(s('ds-states', 'Design system board, Confirmo button in 8 states: select token, select network, ready '
+                            'with Next, payment, processing, verify, paid, and done'),
+                          '<b>Design system.</b> The same button in its 8 states, from first tap to paid, in Confirmo’s first '
+                          'design system.')], 'cs-1')
+              + '</div><div class="cf-gap"></div>'
               + eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
                       '<b>Timers.</b> The one place colour shouts: red at 2:59 below, a warning at 1:29 on top. I traded '
                       'restraint for assurance.'),
                      ('desktop', 'Desktop payment screen, wider, with the details on a tinted panel',
-                      '<b>Desktop.</b> The same payment, wider. The details sit on a tinted panel, easy to copy to a phone.')]],
+                      '<b>Desktop.</b> The same payment, wider. The details sit on a tinted panel, easy to copy to a phone.')],
+                    [('brand-token', 'Green branded checkout: select token',
+                      '<b>White-label.</b> With the brand toned down, we could finally offer what clients had long asked for.'),
+                     ('brand-payment', 'Green branded checkout: payment',
+                      '<b>White-label.</b> One colour in from the client; colour maths derives the rest.')]],
                    hmax=520)))
 
 # ---------------------------------------------------------------- 6. the peak: every rung on one chart
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
-RUNGS = ((9, 11, 'base', 'When I arrived'), (None, 16, 'test', 'Breadcrumbs test'), (15, 24, 'ver', 'With Next'),
+RUNGS = ((9, 11, 'base', 'When I arrived'), (12, 16, 'test', 'Breadcrumbs test'), (15, 24, 'ver', 'With Next'),
          (27, 43, 'out', 'Final release'))
 growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate. When I arrived: 9% all markets, 11% key markets. '
-          'Breadcrumbs test, key markets only: 16%. With Next: 15% and 24%. Final release: 27% and 43%.">'
-          + ''.join(f'<div class="g"><div class="bars">{bar(a, c + " all") if a else ""}{bar(k, c + " key")}</div><p>{t}</p></div>'
+          'Breadcrumbs test: 12% and 16%. With Next: 15% and 24%. Final release: 27% and 43%.">'
+          + ''.join(f'<div class="g"><div class="bars">{bar(a, c + " all")}{bar(k, c + " key")}</div><p>{t}</p></div>'
                     for a, k, c, t in RUNGS)
           + '</div><p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
@@ -156,25 +165,33 @@ body += kit.section(
               'Support tickets about getting stuck fell, mirroring the rise in success.'),
     kit.panel(growth))
 
-# ---------------------------------------------------------------- 7. the coda: white-label and Subscriptions, + the live prototype
+# ---------------------------------------------------------------- 7. v5, wallet first: never shipped in the checkout
+body += kit.section(
+    kit.block('Wallet first wouldn’t have needed a back button.',
+              'The next iteration was the promise for when success had earned a backend change: start with the wallet, not the '
+              'token. The wallet shows which tokens the buyer holds, so the checkout offers only those, on the right network, '
+              'and fewer payments fail.',
+              'When every guess is right, it is one click: connect, and the most used token with enough to cover the price is '
+              'already loaded. In the checkout, it stayed my concept.'),
+    kit.panel(eq([[('wallet-1', 'Wallet-first checkout: select wallet, MetaMask and Trust Wallet detected',
+                    '<b>Connect.</b> The wallet comes first, with the tokens it holds.'),
+                   ('wallet-2', 'Wallet-first checkout: token and network preloaded, Pay with MetaMask',
+                    '<b>Pay.</b> Token and network already picked. One tap.')]], hmax=560)))
+
+# ---------------------------------------------------------------- 8. Subscriptions, the outcome of v5, + the live prototype
 P = open(f'{D}/proto/proto.html').read()
 body += kit.section(
-    kit.block('Two more things grew out of the checkout: white-label, and a new product.',
-              'With the brand toned down, we could finally offer what clients had long asked for: white-label. A client gives '
-              'one primary colour and an optional accent, and colour maths derives the rest.',
-              'In the checkout, a wallet-first, one-click version stayed my concept. It became Subscriptions: Confirmo’s first '
-              'new product in almost a decade, launched with Circle and Solana, and designed in under a month. I used Claude '
-              'Code to go from the PRD to wireframes, then to high fidelity in days. The time it saved went into a prototype '
-              'real enough that testers went off script, picked a token they had no balance in, and got stuck. Refresh '
-              'balances came from that, before launch.'),
-    kit.panel(eq([[('brand-token', 'Green branded checkout: select token', '<b>White-label.</b> One colour in from the client.'),
-                   ('brand-payment', 'Green branded checkout: payment', '<b>White-label.</b> The rest derived by colour maths.')],
-                  [('wf-1', 'Subscriptions wireframe: select payment', '<b>Subscriptions.</b> The wireframe, from the PRD with Claude Code.'),
+    kit.block('It became Subscriptions, Confirmo’s first new product in almost a decade.',
+              'Subscriptions launched on wallet first, with Circle and Solana, and was designed in under a month. I used Claude '
+              'Code to go from the PRD to wireframes, then to high fidelity in days.',
+              'The time it saved went into a prototype real enough that testers went off script: they picked a token they had '
+              'no balance in, and got stuck. Refresh balances came from that, before launch.'),
+    kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment', '<b>Wireframe.</b> From the PRD, with Claude Code.'),
                    ('subs-hifi', 'Subscriptions, high fidelity: choose a token, with Refresh balances',
-                    '<b>Subscriptions.</b> High fidelity: Refresh balances, found by testers.')]], hmax=520)),
+                    '<b>High fidelity.</b> Refresh balances shows when a pick falls short, found by testers.')]], hmax=600)),
     kit.panel('<div class="protoband cf-proto">' + P + '</div>', cls='cf-protopanel'))
 
-# ---------------------------------------------------------------- 8. the close: no numbers
+# ---------------------------------------------------------------- 9. the close: no numbers
 body += kit.section(
     '<h2 class="cf-end">The back button never shipped.<br>The fix did.</h2>'
     + '<p class="cf-recap">Users never needed to go back. They needed not to be pushed. I gave them that in the front end, on '
@@ -207,7 +224,7 @@ CSS = """
 @media (max-width:600px){.cf-craft{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.cf-craft figcaption{font-size:12px}
   .cf-craft .o1{order:1}.cf-craft .o2{order:2}.cf-craft .o3{order:3}.cf-craft .o4{order:4}.cf-craft .o5{order:5}.cf-craft .o6{order:6}}
 /* the 8 button states, a crop of the design system board: a card of its own, wide enough to read */
-.cf-ds{max-width:880px;margin-inline:auto}
+.cf-ds{max-width:680px;margin-inline:auto}
 .cf-ds img{border-radius:clamp(8px,1.2vw,14px)}
 .cf-ds figcaption{max-width:60ch}
 /* the growth chart, as on the live page: pairs of bars on a baseline, numbers in a mono */
