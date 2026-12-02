@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Confirmo, cxg v7.2 (v4 as 3 panels: button stack + screen, timers + desktop, white-label + design system; Subscriptions 2 + 2). v7: the back button as the thread, one release per section (spine: _work/spine.md). v6 working tree at _work/v6wt-build.py. Earlier: v5 at _work/v5-build.py (v4 + white-label in the craft step, v5 wallet first linking to Subscriptions; v4 kept at _work/v4/build-v4.py; v3 at _work/v3/build-v3.py) (Clarus case design, his "I" voice). v2 is kept at _work/v3/build-v2.py.
+"""Confirmo, cxg v7.3 (v5 opens Subscriptions: v5 + subs wallets + ready; wireframe + subs design system; prototype). v7.2 (v4 as 3 panels: button stack + screen, timers + desktop, white-label + design system; Subscriptions 2 + 2). v7: the back button as the thread, one release per section (spine: _work/spine.md). v6 working tree at _work/v6wt-build.py. Earlier: v5 at _work/v5-build.py (v4 + white-label in the craft step, v5 wallet first linking to Subscriptions; v4 kept at _work/v4/build-v4.py; v3 at _work/v3/build-v3.py) (Clarus case design, his "I" voice). v2 is kept at _work/v3/build-v2.py.
 v3 brief: BRIEF-v3-confirmo.md. Titles + screens tell the story alone; every row of screens shares one height (a desktop
 screen keeps it and is wider); source screens only, fresh 3x captures of the live cxd page's HTML screens
 (_work/v3/make_img.py); the log section cut; the craft test (v3 vs v4) added; the page ends on a recap.
@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v7.2'
+K.VERSION = 'v7.3'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -152,36 +152,29 @@ body += kit.section(
                     '<b>Design system.</b> The button’s 8 states, from first tap to paid, and the parts around it.')]],
                  hmax=560)))
 
-# ---------------------------------------------------------------- 6. v5: wallet first, needed the backend
-body += kit.section(
-    kit.block('Wallet first wouldn’t have needed a back button. It needed the backend.',
-              'v5 was the version to come once success had earned a backend change: start with the wallet, not the token. The '
-              'wallet shows which tokens the buyer holds, so the checkout offers only those, on the right network, and fewer '
-              'payments fail.',
-              'When every guess is right, it is one click: connect, and the most used token with enough to cover the price is '
-              'already loaded. 4 steps become 2, with nothing to go back to. It needed the backend, so in the checkout it '
-              'stayed my concept. It became the foundation of Subscriptions.'),
-    kit.panel(eq([[('wallet-1', 'v5, wallet first: select wallet, MetaMask and Trust Wallet detected',
-                    '<b>Connect.</b> The wallet comes first, with the tokens it holds.'),
-                   ('wallet-2', 'v5, wallet first: token and network preloaded, Pay with MetaMask',
-                    '<b>Pay.</b> Token and network already picked. One tap.')]], hmax=560)))
-
-# ---------------------------------------------------------------- 7. Subscriptions: shipped on the checkout's work, + the live prototype
+# ---------------------------------------------------------------- 6. Subscriptions, opening on v5: the head start, + the live prototype
 P = open(f'{D}/proto/proto.html').read()
 body += kit.section(
-    kit.block('Subscriptions shipped wallet first, on everything the checkout had learned.',
-              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It starts '
-              'with the wallet and reads its balances, on the checkout’s button, design system and white-label.',
+    kit.block('Subscriptions had a head start: the ideal checkout, wallet first.',
+              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It started '
+              'from v5, the checkout I couldn’t ship: connect the wallet first, and the most used token with enough to cover '
+              'the price is already loaded. 4 steps become 2, with nothing to go back to. In the checkout it needed the '
+              'backend, so it stayed my concept. Subscriptions was built on it from day one.',
               'I designed it in under a month. I used Claude Code to go from the PRD to wireframes, then to high fidelity in '
               'days. The time it saved went into a prototype real enough that testers went off script: internal users and a '
               'merchant picked a token they had no balance in, and got stuck. Refresh balances came from that, before launch.'),
+    kit.panel(eq([[('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
+                    '<b>v5, the checkout.</b> Wallet connected, token and network already picked. One tap.')],
+                  [('subs-wallets', 'Subscriptions: pay using a wallet, MetaMask detected in this browser',
+                    '<b>Subscriptions.</b> The wallet comes first.'),
+                   ('subs-ready', 'Subscriptions: USDC on Ethereum set, Confirm in MetaMask',
+                    '<b>Ready.</b> Token and network set from the balances. One signature covers today and every month.')]],
+                 hmax=560)),
     kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment, balances per chain',
-                    '<b>Wireframe.</b> Select payment, from the PRD with Claude Code.'),
-                   ('wf-3', 'Subscriptions wireframe: subscription activated', '<b>Wireframe.</b> Activated.')],
-                  [('subs-hifi', 'Subscriptions, high fidelity: choose a token, with Refresh balances',
-                    '<b>High fidelity.</b> Refresh balances, found by testers.'),
-                   ('subs-done', 'Subscriptions, high fidelity: Pro Monthly activated, charged in USDC on Ethereum',
-                    '<b>High fidelity.</b> Activated, €29 a month.')]], hmax=520)),
+                    '<b>Wireframe.</b> Select payment, from the PRD with Claude Code.')],
+                  [('subs-ds', 'Subscriptions design system: buttons, status, rows, controls, header and spec cells',
+                    '<b>Design system.</b> Its own set, white-label from the start: buttons, status, rows, controls.')]],
+                 hmax=520)),
     kit.panel('<div class="protoband cf-proto">' + P + '</div>', cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 8. the close: the climb, on one chart
