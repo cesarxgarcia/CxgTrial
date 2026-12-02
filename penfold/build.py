@@ -6,7 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v3'
+K.VERSION = 'v3.1'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -30,10 +30,10 @@ def row(names, cls, alts):
 
 # ---- top
 body = K.top(
-    'Pensions took days.<br>I made ours instant.',
+    'Pensions took days.<br>I made ours instant.<br>Then I found who wanted one.',
     'Penfold is a UK pension you open and manage on your phone or computer. Creating one took 3 partners, each waiting on the '
-    'one before: up to 6 days. I came up with provisional IDs that created it the moment signup ended. They took an afternoon '
-    'to build and launch. As first hire, I spent the year making Penfold fast, then finding who it was for.',
+    'one before: up to 6 days. My provisional IDs created it the moment signup ended. Then I moved our target from people who '
+    'didn’t want a pension to people who already had one, and signups grew from about 100 to 600 a month.',
     [('Role', 'Founding Designer'), ('Years', '2019–20'), ('Product', 'Pension app'),
      ('Market', 'B2C, private pensions'), ('Platform', 'Responsive web')])
 body += kit.panel(row(['hero-1', 'hero-2', 'hero-3'], 'cs-3 pf-hero', [
@@ -54,12 +54,12 @@ def moment(idea, rows, note='', head=('Before', 'After')):
 
 # ---- 1. live in 7 days
 body += kit.section(
-    kit.block('The first version went live in 7 days. Signing up took over 15 minutes.',
+    kit.block('The first version went live in 7 days, ugly on purpose.',
               'Penfold had a proof of concept and no customers. I joined as first hire, 7 days before a funding round that needed a live '
               'product with real customers, and I knew nothing about pensions. Day 1, I read the proof of concept’s code and sketched. '
               'Day 4, it went to our developer, with 3 days to ship.',
-              'It shipped as the week allowed: 10 pages, 33 steps, over 15 minutes. The code depended on the order of the questions, so I kept '
-              'the flow as close to the proof of concept as I could, rather than hand engineering a rewrite on their own deadline. '
+              'The code depended on the order of its questions, so I kept the flow as it was, rather than hand engineering a rewrite on '
+              'the same deadline. It shipped at 10 pages and 33 steps, over 15 minutes to sign up. With more time, I’d have made it shorter. '
               'A dozen customers signed up that week, and the round closed.'),
     kit.panel(kit.fig([
         (duo('sketches', 'Day-one sketches: notes, a 3D pot, dashboard layouts, the donut and the transaction rows'),
@@ -71,13 +71,13 @@ body += kit.section(
 
 # ---- 2. modules
 body += kit.section(
-    kit.block('Around 80% dropped off. I&nbsp;broke onboarding into modules.',
-              'Around 80% of the people our website sent never finished. Every morning I watched where they stopped, in FullStory session '
-              'replays. Nothing was saved until the very end: creating the account and creating the pension were the same event, so leaving '
-              'halfway meant coming back to nothing, and most never came back.',
-              'I worked with our developer to split them: an account on just email and password, and the rest in modules you could finish '
-              'in your own time. The new onboarding had half the screens, in a logical order: how much to save, then how to invest it, '
-              'and only once you’d committed, your personal details.'),
+    kit.block('Around 80% dropped off. The account was the pension, so I&nbsp;split them.',
+              'Around 80% of the people our website sent never finished signing up. Every morning I watched where they stopped, in FullStory '
+              'session replays. Nothing was saved until the very end: creating the account and creating the pension were the same event, so '
+              'leaving halfway meant coming back to nothing. Most never came back.',
+              'I worked with our developer to split them: an account on just an email and password, and the rest in modules you could finish '
+              'whenever it suited you. The new flow had half the screens, in the order people think: how much to save, then how to invest it, '
+              'and your personal details only once you’d committed.'),
     kit.panel(kit.fig([
         (s('steps-33', 'The first onboarding’s 33 steps, page by page, in coloured groups: the 3 things to know, sign-up, '
            'the savings calculator, monthly payment, choosing a fund, documents, the sign-up form, and the standing order'),
@@ -89,12 +89,11 @@ body += kit.section(
 # ---- 3. mobile feeds desktop
 body += kit.section(
     kit.block('I argued for desktop. The live data disagreed.',
-              'One developer meant one platform. I argued for desktop: a pension that worked on a phone but not on a computer would look '
-              'less serious, and with money, trust is everything. The live data quickly disagreed: not having mobile was our biggest cause '
-              'of drop-off.',
-              'Building the mobile views from the desktop ones, I found most components only needed new spacing, a new size, or a part '
-              'shown or hidden. So I made mobile the source that fed desktop: one set of components, built once. It halved the engineering '
-              'load and let us ship daily, at the cost of a few desktop screens that didn’t look or work as well as they could. '
+              'One developer meant one platform. I argued for desktop: a pension that only worked on a phone would look less serious, and '
+              'with money, trust is everything. The live data quickly disagreed: not having mobile was our biggest cause of drop-off.',
+              'Drawing the mobile views, I found most components were the same as on desktop, give or take spacing, size, or a part shown '
+              'or hidden. So I made mobile the source that fed desktop: one set of components, built once. It halved the engineering load '
+              'and let us ship daily, at the cost of a few desktop screens that weren’t as good as they could be. '
               'Mobile and modules together tripled signups, from about 30 to 100 a month.'),
     kit.panel(kit.fig([
         (pic('components', 'The dashboard on mobile, desktop and mobile, every component outlined by the change it needed: '
@@ -105,19 +104,19 @@ body += kit.section(
 
 # ---- 4. the wait, and moment 1: provisional IDs
 body += kit.section(
-    kit.block('Signup took minutes. The pension took up to 6&nbsp;days.',
-              'Penfold had no licence of its own yet, so every pension went through 3 partners, each waiting on an ID from the one before. '
-              'Until the last one came back, the pension didn’t exist, and nobody could pay in. A wait that bad gets tolerated, where an '
-              'unbearable one gets fixed. That’s the region-beta paradox, and I had to crack it.',
+    kit.block('Signing up took minutes. The pension took 3 partners and up to 6&nbsp;days.',
+              'Penfold had no licence of its own yet, so every pension went through 3 partners in a row, each waiting on an ID from the one '
+              'before. Until the last one came back, the pension didn’t exist, and nobody could pay in.',
               'My first fix was a word: call it a pot until the pension existed. It broke on the first top-up, because the money had nowhere '
-              'to go. So, with a healthy mix of optimism and arrogance, I offered the partners help to speed up. They declined, but in '
-              'explaining why, they told me their ID checks were manual and rare, and a wrong ID was simply replaced with the right one.'),
+              'to go. So, with a healthy mix of optimism and arrogance, I offered the partners help to speed up. They declined, and in '
+              'explaining why, they told me what I needed: their ID checks were manual and rare, and a wrong ID was simply replaced with '
+              'the right one.'),
     moment('The IDs always came back. So&nbsp;we stopped waiting in line.', [
         ('The order', 'One partner after another', 'All 3 partners at once'),
-        ('The wait', 'Up to 24 hours, then 72, then 48', 'The longest one, up to 72 hours'),
+        ('The wait', 'Up to 24 hours, then 72, then 48: bad, then much worse, then no relief', 'The longest one, up to 72 hours'),
         ('The IDs', 'Each partner waits for the last one’s', 'Provisional IDs, each swapped for the real one as it arrives'),
         ('The pension', 'Up to 6 days after signup', 'The moment signup ends'),
-    ], 'The idea was mine. Our engineers built it, and tracked every provisional ID until its real one replaced it.'),
+    ], 'The idea was mine. Our engineers built it in half a day, and tracked every provisional ID until its real one replaced it.'),
     kit.panel(kit.fig(zip([s(f'shipped-{i}', a) for i, a in enumerate([
         'Sign up for free: email and password', 'Welcome: 3 steps, investment fund first, 25% complete',
         'Invest: select risk level, Level 1 selected', 'Welcome: personal information complete, payment details left, 75% complete',
@@ -129,7 +128,7 @@ body += kit.section(
 body += kit.section(
     kit.block('“But what if I die?” Asked in the morning, shipped that afternoon.',
               'Every Friday, Support and I went through the week’s top complaints and requests, sometimes with a user as our guest. '
-              'Joe T. wrapped up one of those sessions with that question, as a joke. None of my flows had ever considered it.',
+              'Joe T. ended one of those sessions with that question, as a joke. None of my flows had ever considered it.',
               'After the meeting, I asked Support to call our partners: nominating a beneficiary was a manual process, and all we needed '
               'were a few inputs. I put up a single screen, built entirely from existing components, and challenged the engineers to ship '
               'it before drinks. We thanked Joe from the pub. Joe was happy. We weren’t.'),
@@ -140,13 +139,13 @@ body += kit.section(
 
 # ---- 6. moment 2: the new target
 body += kit.section(
-    kit.block('Signups stalled at 100 a month, so I&nbsp;proposed a new target: people with a pension.',
+    kit.block('Signups stalled at 100 a month, so I&nbsp;went after people who already had a pension.',
               'For months we tried to teach people without a pension why they needed one, the self-employed in particular: the free money '
-              'from the government, and what a few pounds today grow into. They simply didn’t seem to care, and there were no clear holes '
-              'left in the product to blame.',
+              'from the government, and what a few pounds today grow into. We even brought in a marketing expert. Nothing landed: they simply '
+              'didn’t seem to care, and there were no clear holes left in the product to blame.',
               'So I proposed the opposite: people who already had a pension, often several, left with old employers. They had proven they '
               'cared. Winning them meant beating other providers on product, a fight I’d pick any day, and their friends would follow. '
-              'The product was ready for them: Combine, which moves an old pension into Penfold, had been there from the start.'),
+              'The product was ready for them: Combine, which moves an old pension into Penfold, had been there from the start, barely used.'),
     moment('Stop selling pensions to people who don’t care. Win the ones who&nbsp;do.', [
         ('Who', 'People without a pension, mostly the self-employed', 'People with a pension, often several'),
         ('What we said', 'Free money from the government', 'How simple and fast Penfold is'),
@@ -167,15 +166,15 @@ body += kit.section(
     kit.block('Combine became the flagship overnight, and signups grew 6x.',
               'Most new users now went straight to Combine, so every improvement shipped the moment it was ready, some days more than once. '
               'I hated the first two versions, but each beat what we had, and together they carried hundreds of requests.',
-              'Then the form asked for the old provider’s postal address. Nobody knows that, so we compiled every provider’s address '
+              'The form asked for the old provider’s postal address. Nobody knows that, so we compiled every provider’s address '
               'ourselves, and the question became a dropdown. Signups grew from about 100 to 600 a month, and each one arrived with a pot.'),
     kit.panel(kit.fig(zip([s(f'combine-{i}', a) for i, a in [
+        (1, 'Combine, first version: employer, provider, policy number and amount, all optional'),
         (2, 'Combine: amount, scheme number, provider and the provider’s address, all required'),
-        (3, 'Combine: provider picked from a dropdown, no address'),
-        (6, 'Combine: success, with Combine another')]], [
-        '<b>Address required.</b> With low usage we had filled it in ourselves; now we couldn’t.',
-        '<b>Address gone.</b> Every provider in a dropdown, its address already on file.',
-        '<b>Combine another.</b> The next pot, without starting from scratch.']), 'cs-3')))
+        (3, 'Combine: provider picked from a dropdown, no address')]], [
+        '<b>Bare minimum.</b> There from the start, barely touched for months.',
+        '<b>Address required.</b> With few requests we had filled it in ourselves; now we couldn’t.',
+        '<b>Address gone.</b> Every provider in a dropdown, its address already on file.']), 'cs-3')))
 
 # ---- Year 1: outcome
 QUOTES = [('“Setting up my pension with Penfold took me 5mins.”', 'Bobby, 14 May 2020'),
@@ -208,7 +207,6 @@ body += kit.section(
               'of components, the Friday sessions, was ready when they came.'),
     reviews)
 
-body += '<section class="pf-close"><p>Ship often.<br>Make it fast.<br>Target accordingly.</p></section>\n'
 
 TINT = '#ff5081'      # Penfold's pink: its buttons (Sign up, Save, Combine, Create account) and the yearly-goal ring
 CSS = """
@@ -286,4 +284,4 @@ if(window.IntersectionObserver)new IntersectionObserver(function(es){seen=es[0].
 """
 HEAD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">'
 K.write_case('penfold', 'Penfold · Cesar Garcia', body, tint=TINT, css_extra=CSS, tail_extra=TAIL, head_extra=HEAD,
-             desc='Pensions took days. I made ours instant.')
+             desc='Pensions took days. I made ours instant. Then I found who wanted one.')
