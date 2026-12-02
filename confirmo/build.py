@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v7.3'
+K.VERSION = 'v7.4'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -21,17 +21,24 @@ def s(name, alt, maxw=None):
     w, h = size(name)
     return kit.shot(f'img/{name}.webp', alt, maxw=maxw, w=w, h=h)
 
-def eq(groups, hmax, cls=''):
+def eq(groups, hmax, cls='', spacer=0, match=None):
     """a row of screens of different widths at ONE height: each figure grows in proportion to its aspect ratio, so the
     heights match exactly; hmax caps that height on wide screens. groups = [[(name, alt, caption), ...], ...]: on a
-    phone each group becomes its own line (still one height per line); on wider screens the groups join in one row."""
+    phone each group becomes its own line (still one height per line); on wider screens the groups join in one row.
+    spacer: an empty gap between the groups, in units of height (0.25 = a quarter of the row's height), wider than the
+    gap between screens. match = (groups, hmax) of another row: this row's outer edges line up with that row's."""
     items = [i for g in groups for i in g]
-    total = sum(size(n)[0] / size(n)[1] for n, _, _ in items)
+    ar = lambda gs: sum(size(n)[0] / size(n)[1] for g in gs for n, _, _ in g)
+    total = ar(groups) + spacer
     def f(n, a, c):
         w, h = size(n)
         return f'<figure style="flex:{w / h:.4f} 1 0%">{s(n, a)}<figcaption>{c}</figcaption></figure>'
-    return (f'<div class="cf-eq {cls}" style="--sum:{total:.4f};--gn:{len(items) - 1};--hm:{hmax}px">'
-            + ''.join('<div class="cf-grp">' + ''.join(f(*i) for i in g) + '</div>' for g in groups) + '</div>')
+    gn = len(items) - 1 + (len(groups) - 1 if spacer else 0)   # gaps, the spacer counts as one more item
+    mw = (f';max-width:calc({match[1]}px * {ar(match[0]):.4f} + {sum(len(g) for g in match[0]) - 1} * var(--g))'
+          if match else '')
+    sp = f'<div class="cf-sp" style="flex:{spacer:.4f} 1 0%"></div>' if spacer else ''
+    return (f'<div class="cf-eq {cls}" style="--sum:{total:.4f};--gn:{gn};--hm:{hmax}px{mw}">'
+            + sp.join('<div class="cf-grp">' + ''.join(f(*i) for i in g) + '</div>' for g in groups) + '</div>')
 
 # ---------------------------------------------------------------- top
 body = K.top(
@@ -154,6 +161,10 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 6. Subscriptions, opening on v5: the head start, + the live prototype
 P = open(f'{D}/proto/proto.html').read()
+SUBS2 = [[('wf-1', 'Subscriptions wireframe: select payment, balances per chain',
+                    '<b>Wireframe.</b> Select payment, from the PRD with Claude Code.')],
+                  [('subs-ds', 'Subscriptions design system: buttons, status, rows, controls, header and spec cells',
+                    '<b>Design system.</b> Its own set, white-label from the start: buttons, status, rows, controls.')]]
 body += kit.section(
     kit.block('Subscriptions had a head start: the ideal checkout, wallet first.',
               'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It started '
@@ -169,12 +180,8 @@ body += kit.section(
                     '<b>Subscriptions.</b> The wallet comes first.'),
                    ('subs-ready', 'Subscriptions: USDC on Ethereum set, Confirm in MetaMask',
                     '<b>Ready.</b> Token and network set from the balances. One signature covers today and every month.')]],
-                 hmax=560)),
-    kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment, balances per chain',
-                    '<b>Wireframe.</b> Select payment, from the PRD with Claude Code.')],
-                  [('subs-ds', 'Subscriptions design system: buttons, status, rows, controls, header and spec cells',
-                    '<b>Design system.</b> Its own set, white-label from the start: buttons, status, rows, controls.')]],
-                 hmax=520)),
+                 hmax=560, spacer=0.2328, match=(SUBS2, 520))),
+    kit.panel(eq(SUBS2, hmax=520)),
     kit.panel('<div class="protoband cf-proto">' + P + '</div>', cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 8. the close: the climb, on one chart
@@ -226,7 +233,7 @@ CSS = """
 .cf-eq figure{display:flex;flex-direction:column;min-width:0}
 .cf-eq figcaption{margin-top:16px;font-size:14px;line-height:1.45;color:var(--body);max-width:30ch}
 .cf-eq figcaption b{font-weight:600;color:var(--ink)}
-@media (max-width:600px){.cf-eq{flex-direction:column}.cf-eq .cf-grp{display:flex;gap:12px}.cf-eq figcaption{font-size:12px}}
+@media (max-width:600px){.cf-eq .cf-sp{display:none}.cf-eq{flex-direction:column}.cf-eq .cf-grp{display:flex;gap:12px}.cf-eq figcaption{font-size:12px}}
 /* the craft test: 3 x 2, v3 on top, v4 below, same order; v4 is narrower at the same height (--k4 of v3's width) */
 .cf-craft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(16px,2.4vw,32px);max-width:1020px;margin-inline:auto}
 .cf-craft figure{display:flex;flex-direction:column;min-width:0;justify-self:center;width:100%}
