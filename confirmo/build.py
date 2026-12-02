@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v7.9'
+K.VERSION = 'v7.10'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -251,9 +251,12 @@ CSS = """
   grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,4.5vw,64px);max-width:900px;margin:0 auto}
 .cf-growth::before{content:"";position:absolute;left:-4%;right:-4%;top:28px;height:calc(var(--H) - 28px);box-sizing:border-box;pointer-events:none;
   background:repeating-linear-gradient(to top,transparent 0 calc(var(--step) - 1px),color-mix(in srgb,var(--ink) 9%,transparent) calc(var(--step) - 1px) var(--step));
-  border-bottom:1px solid color-mix(in srgb,var(--ink) 45%,transparent);
   -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
 .cf-growth .g{position:relative;z-index:1;min-width:0}
+/* the baseline, drawn over the bars so they stand on it */
+.cf-growth::after{content:"";position:absolute;z-index:2;left:-4%;right:-4%;top:calc(var(--H) - 1px);height:1px;pointer-events:none;
+  background:color-mix(in srgb,var(--ink) 45%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
 .cf-growth .bars{display:flex;align-items:flex-end;gap:clamp(4px,.7vw,8px);height:var(--H);padding-top:28px}
 .cf-growth .b{position:relative;flex:1;height:calc(var(--v) / 43 * 100%);border-radius:7px 7px 0 0;box-sizing:border-box;border-top:2px solid var(--c);
   background:linear-gradient(to bottom,color-mix(in srgb,var(--c) var(--a1),transparent),color-mix(in srgb,var(--c) var(--a2),transparent)),var(--bg)}   /* the page colour underneath: the bar keeps its fade, the gridlines stop at its edges */
