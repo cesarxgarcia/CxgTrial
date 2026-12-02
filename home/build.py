@@ -31,7 +31,7 @@ def copy(src, dst, maxw=None):
 CASES = [
     ('confirmo', 'Confirmo', 'Crypto payments', '4x payment success. $135M recovered.', 'phone', ('confirmo-2', 'confirmo-1'), '#6030d8'),
     ('penfold', 'Penfold', 'Pensions', 'Pensions took days. I made ours instant. Then I found who wanted one.', 'phone', ('penfold-1', 'penfold-2'), '#e8457a'),
-    ('mara', 'Mara', 'Digital wallet', '7x onboarding completion. 20M users added.', 'phone', ('mara-1', 'mara-2'), '#f07b1d'),
+    ('mara', 'Mara', 'Digital wallet', "Mara's signup let 12% of people in. I moved the checks to the moments they were needed. 88% got in.", 'phone', ('mara-1', 'mara-2'), '#f07b1d'),
     ('cable', 'Cable', 'Financial crime', 'It worked. Nobody used it.', 'desk', P + '/cable/img/paper-trail-3-d.webp', '#2f6fd6'),
     ('starcount', 'Starcount', 'Data intelligence', 'I sold a lie.', 'desk', P + '/home/img/starcount.webp', '#14907e'),
 ]
