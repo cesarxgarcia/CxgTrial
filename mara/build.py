@@ -11,7 +11,7 @@ import re, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 from PIL import Image
 kit = K.kit
-K.VERSION = 'v3'
+K.VERSION = 'v3.1'
 OUT = '/Users/cgair/Claude/CxgCases/mara'
 TINT = '#ff7500'   # Mara's orange: the buttons and accents on every screen (#FF7500 in the screens' code)
 SZ = {}
@@ -72,26 +72,6 @@ body = K.top(
 body += kit.panel(kit.shot('img/hero.webp', 'The Mara wallet home screen on an iPhone and an Android phone beside the Mara logo',
                            w=2400, h=1200), 'mr-hero') + '\n'
 
-# ---- 1. the team's week
-body += kit.section(
-    kit.block("My first fix wasn't a screen. It was the team's week.",
-              'I inherited 4 designers and no fixed way of working. Before touching the product, I built a pipeline: '
-              'business goals agreed with the CPO, the biggest complaints from customer support, and my own audit of '
-              "what was used, what wasn't, and what people tried to use but couldn't.",
-              'The audit became a short and medium-term roadmap, signed off by the CPO and shown to the team, so they '
-              'could see what structured work looked like. I kept about half my time hands-on: my own tickets, and any '
-              'design that fell through.'),
-    moment('Monday to Thursday is for the work. Friday is for the team.', [
-        ('Friday', "The week's work shown and critiqued in the morning, the next week agreed in the afternoon.",
-         'Work was done by Friday, so Monday started with 3 days of ideas behind it.'),
-        ('Tickets', '1 each, 2 at most. The next one only after delivering.',
-         'Nobody could sit on the good work, and delivery sped up.'),
-        ('Review', 'The same day work was submitted.', 'Notes landed while the work was fresh.'),
-        ('Misses', 'Talked through 1:1, never at Friday crit. When time was short, I fixed it and showed how and why.',
-         'Mentoring happened on real work, not in booked meetings.'),
-    ], "Week 1, the team didn't get it. Week 2, it did, with mishaps. Week 3, almost everything agreed was delivered. "
-       'Week 4 was a perfect week.', head=('The rule', 'What it did')))
-
 # ---- 2. the front door
 OLD = ['splash', 'choose a language', 'intro: trade and invest', 'intro: transact money', 'intro: learn for free',
        'enter your email', 'check your email', 'verifying your email', 'email verified', 'country', 'phone number',
@@ -147,7 +127,7 @@ body += kit.section(
               'AML rules require verification before money moves, not at signup: the check could legally wait.',
               'So people got in unverified and could browse the market. The check came once, with their first '
               "transaction. The friction didn't go away: it moved to the moment people had a reason to get through it. "
-              'KYC spend fell by $5.7M a year, at the new user volume.'),
+              'Of the checks Mara paid for, 98% were now on people who went on to transact, up from 15%.'),
     moment('Check people when they move money, not when they arrive.', [
         ('When', 'At signup, before the product', 'At the first transaction, once'),
         ('Billed for', 'Everyone who tried', 'Only people moving money'),
@@ -162,10 +142,10 @@ body += kit.section(
 # ---- 5. the rest of signup
 body += kit.section(
     kit.block('Biometrics waited for the first login. Signup came down to email, details and PIN.',
-              'Email became the one identifier and channel: a magic link replaced the SMS code, and the $100k a month SMS '
-              'bill with it. Personal details became one screen, with Country asked once. Biometrics moved to the first '
+              'Email became the one identifier and channel: a magic link replaced the SMS code, and the SMS bill '
+              'with it. Personal details became one screen, with Country asked once. Biometrics moved to the first '
               'login, offered right after the first PIN, when people know what it protects.',
-              '27 screens became 8. 88% of the people who started got through, up from 12%. With the World Cup push, '
+              '27 screens became 8, and signup now ended before KYC. 88% of the people who started got through, up from 12%. With the World Cup push, '
               'acquisition reached 2.1M new users a month.'),
     kit.panel(
         kit.fig([
@@ -184,11 +164,30 @@ body += kit.section(
              'then biometrics, offered as the faster way in.'),
         ], 'mr-pair'), 'mr-stack'))
 
-# ---- 6. the parts
+# ---- 6. the team's week (the bridge: the redesign waited)
 body += kit.section(
-    kit.block("I didn't redesign on day 1. I started with the parts.",
+    kit.block("The redesign waited. The team's week couldn't.",
               'The new signup shipped onto the old app. Any redesign would have beaten it, but one made before knowing '
-              'the product only makes the old problems look better. So I started with what the screens were made of.',
+              'the product only makes the old problems look better. I had inherited 4 designers '
+              'and no fixed way of working.',
+              'From my first weeks, I built a pipeline: business goals agreed with the CPO, the biggest complaints from '
+              "customer support, and my own audit of what was used, what wasn't, and what people tried to use but couldn't. "
+              'It became a roadmap the team could see. I kept about half my time hands-on: my own tickets, and any design '
+              'that fell through.'),
+    moment('Monday to Thursday is for the work. Friday is for the team.', [
+        ('Friday', "The week's work shown and critiqued in the morning, the next week agreed in the afternoon.",
+         'Work was done by Friday, so Monday started with 3 days of ideas behind it.'),
+        ('Tickets', '1 each, 2 at most. The next one only after delivering.',
+         'Nobody could sit on the good work, and delivery sped up.'),
+        ('Review', 'The same day work was submitted.', 'Notes landed while the work was fresh.'),
+        ('Misses', 'Talked through 1:1, never at Friday crit. When time was short, I fixed it and showed how and why.',
+         'Mentoring happened on real work, not in booked meetings.'),
+    ], "Week 1, the team didn't get it. Week 2, it did, with mishaps. Week 3, almost everything agreed was delivered. "
+       'Week 4 was a perfect week.', head=('The rule', 'What it did')))
+
+# ---- 7. the parts
+body += kit.section(
+    kit.block('Then I rebuilt the parts the screens were made of.',
               'The app ran on an inherited library: a dark mode that never shipped, and many variants of components it '
               'barely used. I unified what was in use: one drawer replaced 8 components, in the design and in the code. '
               'The amount input, built differently in all 6 main flows, became one component. The designers then built '
@@ -200,9 +199,9 @@ body += kit.section(
          '<b>After.</b> One component: currency, amount, balance and fee, always in the same place.'),
     ], 'cs-1 mr-flows')))
 
-# ---- 7. one shape for every flow
+# ---- 8. one shape for every flow
 body += kit.section(
-    kit.block("Then every flow took Send's shape: action, preview, commit, outcome.",
+    kit.block("Every flow took Send's shape: action, preview, commit, outcome.",
               'The 6 main flows came in pairs, Send and Receive, Deposit and Withdraw, Buy and Sell, and each worked a '
               'different way. Send was the most used, so its shape was the one people already knew. I improved it, then '
               'built every other flow the same way.',
@@ -220,7 +219,7 @@ body += kit.section(
           'and the same preview before the Sell tap.')],
     ], 560, spacer=.25)))
 
-# ---- 8. the redesign
+# ---- 9. the redesign
 body += kit.section(
     kit.block('The redesign came last, and took under a month.',
               'By then I knew the app and the people using it. I sketched every flow in 3 to 4 days, drew the 6 main flows '
@@ -228,7 +227,7 @@ body += kit.section(
               'built the first batch.',
               'Home lost its inner tabs and became one view: the balance, then the portfolio. Academy moved to the '
               'navigation bar. Every flow reused the same components, so engineering reused whole flows, not just parts. '
-              'It shipped to 24M users.'),
+              'It shipped to every user.'),
     kit.panel(eq([
         [('home-2', 'The old Home: Portfolio, Referrals and Academy tabs over a price chart',
           '<b>Before.</b> Home split by its own Portfolio, Referrals and Academy tabs.')],
@@ -240,9 +239,10 @@ body += kit.section(
 
 # ---- close
 body += kit.section(
-    kit.block('The fix was the order: the team, the front door, the parts, then the app.',
+    kit.block('The fix was the order: the front door, the team, the parts, then the app.',
               "Most of what Mara's old signup asked for was needed, just not at the door. Moved to the moments they were "
-              'needed, the checks saved $6.9M a year, and with the World Cup push behind it, Mara added 20M users.',
+              'needed, the checks cost $6.9M a year less: $5.7M on KYC and $1.2M on SMS, at the new user volume. Mara '
+              'added 20M users.',
               'The order held for the teams too. Once design ran on its rhythm, I took on engineering as interim lead, '
               'working through the lead developer, and then customer support through its 2 leads. I presented the roadmap '
               'and growth to the investors, led by Coinbase.'),
