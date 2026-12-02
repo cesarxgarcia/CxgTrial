@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v7.5'
+K.VERSION = 'v7.6'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -162,18 +162,19 @@ body += kit.section(
 # ---------------------------------------------------------------- 6. Subscriptions, opening on v5: the head start, + the live prototype
 P = open(f'{D}/proto/proto.html').read()
 SUBS2 = [[('wf-1', 'Subscriptions wireframe: select payment, balances per chain',
-                    '<b>Wireframe.</b> Select payment, from the PRD with Claude Code.')],
+                    '<b>Wireframe.</b> Select payment.')],
                   [('subs-ds', 'Subscriptions design system: buttons, status, rows, controls, header and spec cells',
                     '<b>Design system.</b> Its own set, white-label from the start: buttons, status, rows, controls.')]]
 body += kit.section(
     kit.block('Subscriptions had a head start: the ideal checkout, wallet first.',
-              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It started '
-              'from v5, the checkout I couldn’t ship: connect the wallet first, and the most used token with enough to cover '
-              'the price is already loaded. 4 steps become 2, with nothing to go back to. In the checkout it needed the '
-              'backend, so it stayed my concept. Subscriptions was built on it from day one.',
-              'I designed it in under a month. I used Claude Code to go from the PRD to wireframes, then to high fidelity in '
-              'days. The time it saved went into a prototype real enough that testers went off script: internal users and a '
-              'merchant picked a token they had no balance in, and got stuck. Refresh balances came from that, before launch.'),
+              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana, and it had a '
+              'head start: v5, the checkout I couldn’t ship. Connect the wallet first, and the most used token with enough to '
+              'cover the price is already loaded. 4 steps become 2, with nothing to go back to. The checkout needed the backend '
+              'for it. Subscriptions was built on it from day one.',
+              'I designed it in under a month. AI helped me iterate faster, so more of the time went into transitions and '
+              'animations. Testing with internal users and a merchant added Refresh balances before launch. The prototype '
+              'below runs the whole flow, from choosing a wallet to activated, with the branches for a declined signature and '
+              'for support.'),
     kit.panel(eq([[('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
                     '<b>v5, the checkout.</b> Wallet connected, token and network already picked. One tap.')],
                   [('subs-wallets', 'Subscriptions: pay using a wallet, MetaMask detected in this browser',
