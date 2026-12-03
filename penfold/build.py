@@ -6,7 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v4.1'
+K.VERSION = 'v4.2'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -31,10 +31,10 @@ def row(names, cls, alts):
 # ---- top
 body = K.top(
     'Pensions took days.<br>I made ours instant.<br>Then I found who wanted one.',
-    'Penfold is a UK pension you open and manage on your phone or computer. I joined as first hire and took it live in 7 days. '
-    'A pension still took 3 partners and up to 6 days, so I sent them provisional IDs all at once: it existed the moment signup '
-    'ended, and fewer than 1 in 10 left without paying in. Then I moved our target to people who already had a pension, and '
-    'signups grew from about 100 to 600 a month.',
+    'Penfold is a UK pension you open on your phone or computer. I joined as first hire and took it live in 7 days. Creating '
+    'a pension took 3 partners and up to 6 days, so I sent them provisional IDs all at once: it existed the moment signup ended, '
+    'and fewer than 1 in 10 left without paying in. Then I moved our target to people who already had a pension. Signups grew '
+    'from about 100 to 600 a month, and year one closed at 3,000 savers and £4M under management.',
     [('Role', 'Founding Designer'), ('Years', '2019–20'), ('Product', 'Pension app'),
      ('Market', 'B2C, private pensions'), ('Platform', 'Responsive web')])
 body += kit.panel(row(['hero-1', 'hero-2', 'tx-2'], 'cs-3 pf-hero', [
@@ -135,8 +135,8 @@ body += kit.section(
               'a marketing expert. Nothing landed. They simply didn’t care.',
               'So I proposed the opposite: people who already had a pension, often several, with other providers. They had proven '
               'they cared, and the best way to reach someone without a pension is a friend who has one. Winning them meant beating '
-              'other providers on product, a fight I’d pick any day, and the product was ready: Combine, which moves an old pension '
-              'into Penfold, had been there from the start. We won, easily.'),
+              'other providers on product, and the product was ready: Combine, which moves an old pension into Penfold, had been '
+              'there from the start. Signups grew from about 100 to 600 a month.'),
     moment('People without a pension listen to friends who have one. So we went after the&nbsp;friends.', [
         ('Who', 'People without a pension, mostly the self-employed', 'People with a pension, often several'),
         ('What we said', 'Free money from the government', 'How simple and fast Penfold is'),
@@ -154,12 +154,11 @@ body += kit.section(
 
 # ---- 7. Combine
 body += kit.section(
-    kit.block('Combine became the flagship overnight, and signups grew&nbsp;6x.',
+    kit.block('Combine became the flagship overnight. Every new signup arrived with a&nbsp;pot.',
               'Most new users now went straight to Combine, so the focus moved from onboarding to it. One set of components meant every '
               'change shipped on mobile and desktop at once, the moment it was ready, some days more than once. I hated the first two versions, but each beat what we had, and together they carried '
               'hundreds of requests.',
-              'Then the places that led to it: notifications got Combine actions of their own. Signups grew from about 100 to 600 a '
-              'month, and each one arrived with a pot.'),
+              'Then the places that led to it: notifications got Combine actions of their own.'),
     phones([
         ('combine-1', 'Combine, first version: employer, provider, policy number and amount, all optional',
          '<b>Bare minimum.</b> There from the start, barely touched for months.'),
