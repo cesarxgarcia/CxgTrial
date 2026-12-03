@@ -6,7 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v4.2'
+K.VERSION = 'v4.3'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -93,7 +93,9 @@ body += kit.section(
               'More people started, more finished, and more came back to finish. Mobile came next, with one developer. Drawing the '
               'mobile views, I found most components were the same as on desktop, give or take spacing, size, or a part shown or '
               'hidden. So I made mobile the source that fed desktop: one set of components, built once. It halved the engineering load '
-              'and let us ship daily. Modules and mobile together tripled signups, from about 30 to 100 a month.',
+              'and let us ship daily. Then I suggested we become an app too, because people see an app very differently from a '
+              'website. We wrapped the site and published it, and by April 2020 Penfold was in both app stores, still one set of '
+              'components. Modules and mobile together tripled signups, from about 30 to 100 a month.',
               'An account that started with an email also meant we could reach the people who stopped. We wrote to them with a referral '
               'bonus waiting if they finished, and invited them to paid interviews that doubled as sales calls. Each one cost about what '
               'it cost us to win a customer. I asked why they hadn’t finished, and by the end, some agreed to try again, or to come back '
@@ -136,7 +138,7 @@ body += kit.section(
               'So I proposed the opposite: people who already had a pension, often several, with other providers. They had proven '
               'they cared, and the best way to reach someone without a pension is a friend who has one. Winning them meant beating '
               'other providers on product, and the product was ready: Combine, which moves an old pension into Penfold, had been '
-              'there from the start. Signups grew from about 100 to 600 a month.'),
+              'there from the start.'),
     moment('People without a pension listen to friends who have one. So we went after the&nbsp;friends.', [
         ('Who', 'People without a pension, mostly the self-employed', 'People with a pension, often several'),
         ('What we said', 'Free money from the government', 'How simple and fast Penfold is'),
@@ -154,21 +156,28 @@ body += kit.section(
 
 # ---- 7. Combine
 body += kit.section(
-    kit.block('Combine became the flagship overnight. Every new signup arrived with a&nbsp;pot.',
-              'Most new users now went straight to Combine, so the focus moved from onboarding to it. One set of components meant every '
-              'change shipped on mobile and desktop at once, the moment it was ready, some days more than once. I hated the first two versions, but each beat what we had, and together they carried '
-              'hundreds of requests.',
-              'Then the places that led to it: notifications got Combine actions of their own.'),
+    kit.block('Most new users came to move a pension, not start one. Combine became the flagship&nbsp;overnight.',
+              'So the focus moved from onboarding to Combine. One set of components meant every change shipped on mobile and desktop '
+              'at once, the moment it was ready, some days more than once. I hated the first two versions, but each beat what we had, '
+              'and together they carried hundreds of requests.',
+              'The form asked for the old provider’s postal address. Nobody knows that, so we compiled every provider’s address '
+              'ourselves, and the question became a dropdown. Signups grew from about 100 to 600 a month, and each one arrived with '
+              'a pot.'),
     phones([
         ('combine-1', 'Combine, first version: employer, provider, policy number and amount, all optional',
          '<b>Bare minimum.</b> There from the start, barely touched for months.'),
         ('combine-3', 'Combine: provider picked from a dropdown, no address',
-         '<b>Address gone.</b> It was required, and nobody knows it, so we compiled every provider’s. Pick one from a list.'),
+         '<b>Address gone.</b> Pick the provider from a list.'),
         ('combine-5', 'Combine: employer, provider, scheme number and amount, with help buttons',
          '<b>Employer back.</b> People named each pot as they combined several.'),
-        ('tx-4', 'Transactions: a Combine request flagged needs action, with its details open',
-         '<b>Needs action.</b> A Combine request that needs you, and what it needs.'),
-    ], 'cs-4'))
+    ], 'cs-3'),
+    kit.panel(kit.fig([
+        (pic('tx-system', 'The transaction line as one component in Figma: a base with title, status, date and amount, '
+             'contracted and expanded, then a version for paid in, tax bonus, Combine and referral, each completed, expanded, '
+             'expected or processing, with Combine needing action and a referral expired', 'tx-system-sm'),
+         'One transaction line, built once: a base, then a version for each type (paid in, tax bonus, Combine, referral) and each '
+         'state, from expected to needs action. Combine requests showed up in it as they moved.'),
+    ], 'cs-1 pf-wide')))
 
 # ---- the close: the result, and the users' own words
 QUOTES = [('“Setting up my pension with Penfold took me 5mins.”', 'Bobby, 14 May 2020'),
