@@ -146,26 +146,45 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
   .pw-inst{right:-8%;top:-8%}
   .pw-ph figcaption{font-size:12px}
 }
-/* the climb: the Confirmo chart look, one series, gridlines every 100 that fade at the edges */
-.pf-climb{--acc:#ff5081;--H:clamp(190px,26vw,320px);--step:calc((var(--H) - 28px) * 100 / 600);position:relative;display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,4.5vw,64px);max-width:900px;margin:0 auto}
-.pf-climb::before{content:"";position:absolute;left:-4%;right:-4%;top:28px;height:calc(var(--H) - 28px);box-sizing:border-box;pointer-events:none;
-  background:repeating-linear-gradient(to top,transparent 0 calc(var(--step) - 1px),color-mix(in srgb,var(--ink) 9%,transparent) calc(var(--step) - 1px) var(--step));
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
-.pf-climb::after{content:"";position:absolute;z-index:2;left:-9%;right:-9%;top:calc(var(--H) - 1px);height:1px;pointer-events:none;
-  background:color-mix(in srgb,var(--ink) 45%,transparent);
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
-.pf-climb .g{position:relative;z-index:1;min-width:0}
-.pf-climb .bars{display:flex;align-items:flex-end;height:var(--H);padding-top:28px;box-sizing:border-box}
-.pf-climb .b{position:relative;flex:1;max-width:120px;margin:0 auto;height:calc(var(--v) / 600 * 100%);border-radius:7px 7px 0 0;box-sizing:border-box;border-top:2px solid var(--c);
-  background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 100%,transparent),color-mix(in srgb,var(--c) 22%,transparent)),var(--bg)}
-.pf-climb .b span{position:absolute;left:-12px;right:-12px;bottom:100%;padding-bottom:8px;text-align:center;font:600 clamp(12px,1.3vw,15px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
-.pf-climb .base .b{--c:var(--soft)}.pf-climb .step .b,.pf-climb .out .b{--c:var(--acc)}
-.pf-climb p{margin-top:14px;text-align:center;font:500 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
-.pf-climb p b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
-.pf-ckey{text-align:center;margin-top:clamp(24px,3vw,40px);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
+/* the climb, all of year one: the Confirmo chart look on a time axis (gridlines every 100 that fade at the edges, a baseline,
+   quiet mono labels), the moves as dots on the line, year one as the finish */
+.pf-climb{--acc:#ff5081;--H:clamp(230px,30vw,400px);position:relative;max-width:1000px;margin:0 auto;padding-top:clamp(8px,2vw,24px)}
+.pc-plot{position:relative;height:var(--H)}
+.pc-plot::before{content:"";position:absolute;left:-4%;right:-4%;top:0;bottom:0;pointer-events:none;
+  background:repeating-linear-gradient(to top,transparent 0 calc(var(--H) * 100 / 900 - 1px),color-mix(in srgb,var(--ink) 8%,transparent) calc(var(--H) * 100 / 900 - 1px) calc(var(--H) * 100 / 900));
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.pc-plot::after{content:"";position:absolute;left:-7%;right:-7%;bottom:0;height:1px;background:color-mix(in srgb,var(--ink) 45%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.pc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pc-line{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}
+.pc-v{position:absolute;transform:translate(-50%,-10px);font:600 clamp(12px,1.3vw,15px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);white-space:nowrap}
+.pc-m{position:absolute;width:0;height:0;z-index:2}
+.pc-m i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--acc);box-sizing:border-box;font-size:0;font-style:normal}
+.pc-m p{position:absolute;white-space:nowrap;font:500 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+.pc-m p b{display:block;font-weight:600;color:var(--ink)}
+.pc-m p::before{content:"";position:absolute;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.pc-m.u1 p{left:-6px;bottom:22px}.pc-m.u1 p::before{left:5px;top:100%;width:1px;height:14px}
+.pc-m.u2 p{left:-6px;bottom:82px}.pc-m.u2 p::before{left:5px;top:100%;width:1px;height:74px}
+.pc-m.u3 p{left:-6px;bottom:calc(var(--H) * 70 / 900 + 64px)}.pc-m.u3 p::before{left:5px;top:100%;width:1px;height:calc(var(--H) * 70 / 900 + 56px)}
+.pc-leg{display:none}
+.pc-m.l p{right:16px;top:calc(var(--H) * .22);text-align:right}
+.pc-x{position:relative;height:28px;margin-top:10px}
+.pc-x span{position:absolute;transform:translateX(-50%);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft);white-space:nowrap}
+.pc-x span:first-child{transform:none}.pc-x span:last-child{transform:translateX(-100%)}
+.pc-end{text-align:right;margin-bottom:clamp(-60px,-4vw,-24px);position:relative;z-index:3;font:600 clamp(26px,3.6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.pc-end span{display:block;margin-bottom:10px;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;color:var(--soft)}
+.pf-ckey{text-align:center;margin-top:clamp(18px,2.5vw,32px);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
 .cs-panel.pf-bare{background:transparent;padding:clamp(24px,4vw,56px) 0 0}
-@media (max-width:600px){.pf-climb p{font-size:10px}.pf-climb::after{left:-18px;right:-18px}}
+@media (max-width:600px){
+  .pc-x span{font-size:10px}
+  .pc-m p{display:none}
+  .pc-m i{left:-9px;top:-9px;width:18px;height:18px;display:grid;place-items:center;font:600 10px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
+  .pc-leg{display:grid;gap:6px;margin:18px 0 0;padding:0;list-style:none;counter-reset:l;font:500 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+  .pc-leg li{counter-increment:l}.pc-leg li::before{content:counter(l) "  ";font-weight:600;color:var(--acc)}
+  .pc-leg b{color:var(--ink)}
+  .pc-end{font-size:24px;margin-bottom:-8px}
+  .pc-plot::after{left:-18px;right:-18px}
+}
 /* the 2 onboardings as cover flow: one lane plays while the other waits in grey */
 .cs-panel.pf-flow{display:grid;gap:clamp(28px,4vw,56px);padding:clamp(28px,5vw,64px) 0;overflow:hidden}
 .cf-lane{--cw:clamp(150px,22vw,290px);--gap:clamp(18px,2.6vw,34px);transition:opacity .5s,filter .5s}
@@ -222,7 +241,7 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"></head><body>
 <div class="cs">
-<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v4.7 · 3 Dec 13:44</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
+<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v4.8 · 3 Dec 13:54</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
 <main>
 <header class="cs-top">
   <h1>Pensions took days.<br>I made ours instant.<br>Then I found who wanted one.</h1>
@@ -256,8 +275,8 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 <div class="cs-panel "><div class="cs-row cs-4"><figure><img class="cs-shot" src="img/combine-1.webp" alt="Combine, first version: employer, provider, policy number and amount, all optional" loading="lazy" width="780" height="1689"><figcaption><b>Bare minimum.</b> There from the start, barely touched for months.</figcaption></figure><figure><img class="cs-shot" src="img/combine-3.webp" alt="Combine: provider picked from a dropdown, no address" loading="lazy" width="780" height="1689"><figcaption><b>Address gone.</b> Pick the provider from a list.</figcaption></figure><figure><img class="cs-shot" src="img/combine-5.webp" alt="Combine: employer, provider, scheme number and amount, with help buttons" loading="lazy" width="780" height="1689"><figcaption><b>Employer back.</b> People named each pot as they combined several.</figcaption></figure><figure><img class="cs-shot" src="img/wall-06.webp" alt="Combine: success, with Combine another and Dismiss" loading="lazy" width="407" height="882"><figcaption><b>Combine another.</b> The next pot, without starting over.</figcaption></figure></div></div>
 </section>
 <section class="cs-last">
-<div class="cs-text"><h2>We built it for people who didn’t care. The ones who did found it&nbsp;ready.</h2><div><p>A dozen customers in week one became 3,000 savers, and £4M under management, by the end of year one.</p><p>Onboarding you could finish in parts, one set of components, a pension the moment signup ended: all of it was built while few were coming. It was ready when they came, and they brought their pensions with them.</p><p>The moves that mattered most had no pixels: provisional IDs, the new target, one set of components for every platform, the app. Each one was my call.</p></div></div>
-<div class="cs-panel pf-bare"><div class="pf-climb" role="img" aria-label="New signups a month, approximate. Week 1, live: about 30. Week 2, modules and mobile: about 100. Month 2, provisional IDs: about 100. Month 6, the new target and Combine: about 600."><div class="g base"><div class="bars"><div class="b" style="--v:30"><span>~30</span></div></div><p><b>Week 1</b>Live</p></div><div class="g step"><div class="bars"><div class="b" style="--v:100"><span>~100</span></div></div><p><b>Week 2</b>Modules and mobile</p></div><div class="g step"><div class="bars"><div class="b" style="--v:100"><span>~100</span></div></div><p><b>Month 2</b>Provisional IDs</p></div><div class="g out"><div class="bars"><div class="b" style="--v:600"><span>~600</span></div></div><p><b>Month 6</b>The new target, and Combine</p></div></div><p class="pf-ckey">New signups a month, approximate</p></div>
+<div class="cs-text"><h2>We built it for people who didn’t care. The ones who did found it&nbsp;ready.</h2><div><p>Onboarding you could finish in parts, one set of components, a pension the moment signup ended: all of it was built while few were coming. It was ready when they came, and they brought their pensions with them.</p><p>The moves that mattered most had no pixels: provisional IDs, the new target, one set of components for every platform, the app. Each one was my call.</p></div></div>
+<div class="cs-panel pf-bare"><div class="pf-climb" role="img" aria-label="New signups a month, approximate, June 2019 to May 2020. Week 1, live: about 30. Week 2, modules and mobile: about 100. Month 2, provisional IDs: still about 100. Month 6, the new target and Combine: about 600. April 2020: in both app stores. Year one: 3,000 savers and £4M under management."><p class="pc-end"><span>Year one</span>3,000 savers<br>£4M under management</p><div class="pc-plot"><svg class="pc-svg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5081" stop-opacity=".55"/><stop offset="1" stop-color="#ff5081" stop-opacity=".04"/></linearGradient></defs><path class="pc-area" d="M0,580.0H25.0V533.3333333333334H600.0V200.0H1200V600H0Z" fill="url(#pcg)"/><path class="pc-line" d="M0,580.0H25.0V533.3333333333334H600.0V200.0H1200" vector-effect="non-scaling-stroke"/></svg><span class="pc-v" style="left:28.33%;bottom:11.11%">~100</span><span class="pc-v" style="left:66.67%;bottom:66.67%">~600</span><div class="pc-m u3" style="left:0.0%;bottom:3.33%"><i>1</i><p><b>Week 1</b>Live, at ~30</p></div><div class="pc-m u1" style="left:2.08%;bottom:11.11%"><i>2</i><p><b>Week 2</b>Modules and mobile</p></div><div class="pc-m u2" style="left:16.67%;bottom:11.11%"><i>3</i><p><b>Month 2</b>Provisional IDs</p></div><div class="pc-m l" style="left:50.0%;bottom:66.67%"><i>4</i><p><b>Month 6</b>The new target, and Combine</p></div><div class="pc-m u1" style="left:83.33%;bottom:66.67%"><i>5</i><p><b>April 2020</b>In both app stores</p></div></div><div class="pc-x"><span style="left:0.0%">Jun 2019</span><span style="left:25.0%">Sep</span><span style="left:50.0%">Dec</span><span style="left:75.0%">Mar</span><span style="left:100.0%">May 2020</span></div><ol class="pc-leg"><li><b>Week 1</b> Live, at ~30</li><li><b>Week 2</b> Modules and mobile</li><li><b>Month 2</b> Provisional IDs</li><li><b>Month 6</b> The new target, and Combine</li><li><b>April 2020</b> In both app stores</li></ol><p class="pf-ckey">New signups a month, approximate</p></div></div>
 <div class="pf-voices"><p class="pf-qhead">App Store, April to June 2020 · 12 reviews, all five stars</p><div class="pf-qs"><blockquote><p class="pf-q">“Setting up my pension with Penfold took me 5mins.”</p><p class="pf-who">Bobby, 14 May 2020</p></blockquote><blockquote><p class="pf-q">“I’ve put off sorting out my pension for AGES as I always assumed it would be annoying and complicated.”</p><p class="pf-who">Kim, 13 May 2020</p></blockquote><blockquote><p class="pf-q">“I’m a self-employed wedding photographer so I didn’t feel like I fit in properly with other providers.”</p><p class="pf-who">Cara, 14 May 2020</p></blockquote></div></div>
 </section>
 </main>

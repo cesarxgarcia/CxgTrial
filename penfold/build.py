@@ -6,7 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v4.7'
+K.VERSION = 'v4.8'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -235,13 +235,41 @@ body += kit.section(
 
 
 # the climb, the Confirmo way: signups a month at each move (SETTLED: 30 → 100 → 600; timeline SETTLED 2026-09-29)
-RUNGS = ((30, 'base', 'Week 1', 'Live'), (100, 'step', 'Week 2', 'Modules and mobile'),
-         (100, 'step', 'Month 2', 'Provisional IDs'), (600, 'out', 'Month 6', 'The new target, and Combine'))
-CLIMB = ('<div class="pf-climb" role="img" aria-label="New signups a month, approximate. Week 1, live: about 30. Week 2, modules and '
-         'mobile: about 100. Month 2, provisional IDs: about 100. Month 6, the new target and Combine: about 600.">'
-         + ''.join(f'<div class="g {c}"><div class="bars"><div class="b" style="--v:{v}"><span>~{v}</span></div></div>'
-                   f'<p><b>{w}</b>{t}</p></div>' for v, c, w, t in RUNGS) + '</div>'
-         '<p class="pf-ckey">New signups a month, approximate</p>')
+# Time runs from June 2019 (0) to the end of May 2020 (12), in months. Rates are the record's: about 30 a month in week 1, about
+# 100 from week 2 (modules and mobile), about 600 from month 6 (the new target and Combine). Year one: 3,000 savers, £4M.
+VMAX = 900
+def X(m): return round(m / 12 * 100, 2)
+def Y(v): return round(v / VMAX * 100, 2)
+STEP = [(0, 30), (0.25, 100), (6, 600), (12, 600)]
+def sx(m): return m / 12 * 1200
+def sy(v): return 600 - v / VMAX * 600
+_d = f'M0,{sy(30)}H{sx(0.25)}V{sy(100)}H{sx(6)}V{sy(600)}H1200'
+CL_SVG = (f'<svg class="pc-svg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">'
+          f'<defs><linearGradient id="pcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5081" stop-opacity=".55"/>'
+          f'<stop offset="1" stop-color="#ff5081" stop-opacity=".04"/></linearGradient></defs>'
+          f'<path class="pc-area" d="{_d}V600H0Z" fill="url(#pcg)"/><path class="pc-line" d="{_d}" vector-effect="non-scaling-stroke"/></svg>')
+MOVES = [  # (month, value, label line 1, line 2, placement)
+    (0, 30, 'Week 1', 'Live, at ~30', 'u3'),
+    (0.25, 100, 'Week 2', 'Modules and mobile', 'u1'),
+    (2, 100, 'Month 2', 'Provisional IDs', 'u2'),
+    (6, 600, 'Month 6', 'The new target, and Combine', 'l'),
+    (10, 600, 'April 2020', 'In both app stores', 'u1'),
+]
+def mv(n, m, v, a, b, cls):
+    return (f'<div class="pc-m {cls}" style="left:{X(m)}%;bottom:{Y(v)}%"><i>{n}</i>'
+            f'<p><b>{a}</b>{b}</p></div>')
+RATES = [(3.4, 100, '~100'), (8, 600, '~600')]
+TICKS = [(0, 'Jun 2019'), (3, 'Sep'), (6, 'Dec'), (9, 'Mar'), (12, 'May 2020')]
+CLIMB = ('<div class="pf-climb" role="img" aria-label="New signups a month, approximate, June 2019 to May 2020. Week 1, live: about 30. '
+         'Week 2, modules and mobile: about 100. Month 2, provisional IDs: still about 100. Month 6, the new target and Combine: '
+         'about 600. April 2020: in both app stores. Year one: 3,000 savers and £4M under management.">'
+         '<p class="pc-end"><span>Year one</span>3,000 savers<br>£4M under management</p>'
+         '<div class="pc-plot">' + CL_SVG
+         + ''.join(f'<span class="pc-v" style="left:{X(m)}%;bottom:{Y(v)}%">{t}</span>' for m, v, t in RATES)
+         + ''.join(mv(n + 1, *x) for n, x in enumerate(MOVES)) + '</div>'
+         '<div class="pc-x">' + ''.join(f'<span style="left:{X(m)}%">{t}</span>' for m, t in TICKS) + '</div>'
+         '<ol class="pc-leg">' + ''.join(f'<li><b>{a}</b> {b}</li>' for m, v, a, b, c in MOVES) + '</ol>'
+         '<p class="pf-ckey">New signups a month, approximate</p></div>')
 
 # ---- the close: the result, and the users' own words
 QUOTES = [('“Setting up my pension with Penfold took me 5mins.”', 'Bobby, 14 May 2020'),
@@ -251,7 +279,6 @@ reviews = ('<div class="pf-voices"><p class="pf-qhead">App Store, April to June 
            + ''.join(f'<blockquote><p class="pf-q">{q}</p><p class="pf-who">{w}</p></blockquote>' for q, w in QUOTES) + '</div></div>')
 body += kit.section(
     kit.block('We built it for people who didn’t care. The ones who did found it&nbsp;ready.',
-              'A dozen customers in week one became 3,000 savers, and £4M under management, by the end of year one.',
               'Onboarding you could finish in parts, one set of components, a pension the moment signup ended: all of it was built '
               'while few were coming. It was ready when they came, and they brought their pensions with them.',
               'The moves that mattered most had no pixels: provisional IDs, the new target, one set of components for every '
@@ -340,26 +367,45 @@ CSS = """
   .pw-inst{right:-8%;top:-8%}
   .pw-ph figcaption{font-size:12px}
 }
-/* the climb: the Confirmo chart look, one series, gridlines every 100 that fade at the edges */
-.pf-climb{--acc:#ff5081;--H:clamp(190px,26vw,320px);--step:calc((var(--H) - 28px) * 100 / 600);position:relative;display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,4.5vw,64px);max-width:900px;margin:0 auto}
-.pf-climb::before{content:"";position:absolute;left:-4%;right:-4%;top:28px;height:calc(var(--H) - 28px);box-sizing:border-box;pointer-events:none;
-  background:repeating-linear-gradient(to top,transparent 0 calc(var(--step) - 1px),color-mix(in srgb,var(--ink) 9%,transparent) calc(var(--step) - 1px) var(--step));
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
-.pf-climb::after{content:"";position:absolute;z-index:2;left:-9%;right:-9%;top:calc(var(--H) - 1px);height:1px;pointer-events:none;
-  background:color-mix(in srgb,var(--ink) 45%,transparent);
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
-.pf-climb .g{position:relative;z-index:1;min-width:0}
-.pf-climb .bars{display:flex;align-items:flex-end;height:var(--H);padding-top:28px;box-sizing:border-box}
-.pf-climb .b{position:relative;flex:1;max-width:120px;margin:0 auto;height:calc(var(--v) / 600 * 100%);border-radius:7px 7px 0 0;box-sizing:border-box;border-top:2px solid var(--c);
-  background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 100%,transparent),color-mix(in srgb,var(--c) 22%,transparent)),var(--bg)}
-.pf-climb .b span{position:absolute;left:-12px;right:-12px;bottom:100%;padding-bottom:8px;text-align:center;font:600 clamp(12px,1.3vw,15px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
-.pf-climb .base .b{--c:var(--soft)}.pf-climb .step .b,.pf-climb .out .b{--c:var(--acc)}
-.pf-climb p{margin-top:14px;text-align:center;font:500 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
-.pf-climb p b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
-.pf-ckey{text-align:center;margin-top:clamp(24px,3vw,40px);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
+/* the climb, all of year one: the Confirmo chart look on a time axis (gridlines every 100 that fade at the edges, a baseline,
+   quiet mono labels), the moves as dots on the line, year one as the finish */
+.pf-climb{--acc:#ff5081;--H:clamp(230px,30vw,400px);position:relative;max-width:1000px;margin:0 auto;padding-top:clamp(8px,2vw,24px)}
+.pc-plot{position:relative;height:var(--H)}
+.pc-plot::before{content:"";position:absolute;left:-4%;right:-4%;top:0;bottom:0;pointer-events:none;
+  background:repeating-linear-gradient(to top,transparent 0 calc(var(--H) * 100 / 900 - 1px),color-mix(in srgb,var(--ink) 8%,transparent) calc(var(--H) * 100 / 900 - 1px) calc(var(--H) * 100 / 900));
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.pc-plot::after{content:"";position:absolute;left:-7%;right:-7%;bottom:0;height:1px;background:color-mix(in srgb,var(--ink) 45%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.pc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pc-line{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}
+.pc-v{position:absolute;transform:translate(-50%,-10px);font:600 clamp(12px,1.3vw,15px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);white-space:nowrap}
+.pc-m{position:absolute;width:0;height:0;z-index:2}
+.pc-m i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--acc);box-sizing:border-box;font-size:0;font-style:normal}
+.pc-m p{position:absolute;white-space:nowrap;font:500 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+.pc-m p b{display:block;font-weight:600;color:var(--ink)}
+.pc-m p::before{content:"";position:absolute;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.pc-m.u1 p{left:-6px;bottom:22px}.pc-m.u1 p::before{left:5px;top:100%;width:1px;height:14px}
+.pc-m.u2 p{left:-6px;bottom:82px}.pc-m.u2 p::before{left:5px;top:100%;width:1px;height:74px}
+.pc-m.u3 p{left:-6px;bottom:calc(var(--H) * 70 / 900 + 64px)}.pc-m.u3 p::before{left:5px;top:100%;width:1px;height:calc(var(--H) * 70 / 900 + 56px)}
+.pc-leg{display:none}
+.pc-m.l p{right:16px;top:calc(var(--H) * .22);text-align:right}
+.pc-x{position:relative;height:28px;margin-top:10px}
+.pc-x span{position:absolute;transform:translateX(-50%);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft);white-space:nowrap}
+.pc-x span:first-child{transform:none}.pc-x span:last-child{transform:translateX(-100%)}
+.pc-end{text-align:right;margin-bottom:clamp(-60px,-4vw,-24px);position:relative;z-index:3;font:600 clamp(26px,3.6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.pc-end span{display:block;margin-bottom:10px;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;color:var(--soft)}
+.pf-ckey{text-align:center;margin-top:clamp(18px,2.5vw,32px);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
 .cs-panel.pf-bare{background:transparent;padding:clamp(24px,4vw,56px) 0 0}
-@media (max-width:600px){.pf-climb p{font-size:10px}.pf-climb::after{left:-18px;right:-18px}}
+@media (max-width:600px){
+  .pc-x span{font-size:10px}
+  .pc-m p{display:none}
+  .pc-m i{left:-9px;top:-9px;width:18px;height:18px;display:grid;place-items:center;font:600 10px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
+  .pc-leg{display:grid;gap:6px;margin:18px 0 0;padding:0;list-style:none;counter-reset:l;font:500 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+  .pc-leg li{counter-increment:l}.pc-leg li::before{content:counter(l) "  ";font-weight:600;color:var(--acc)}
+  .pc-leg b{color:var(--ink)}
+  .pc-end{font-size:24px;margin-bottom:-8px}
+  .pc-plot::after{left:-18px;right:-18px}
+}
 /* the 2 onboardings as cover flow: one lane plays while the other waits in grey */
 .cs-panel.pf-flow{display:grid;gap:clamp(28px,4vw,56px);padding:clamp(28px,5vw,64px) 0;overflow:hidden}
 .cf-lane{--cw:clamp(150px,22vw,290px);--gap:clamp(18px,2.6vw,34px);transition:opacity .5s,filter .5s}
