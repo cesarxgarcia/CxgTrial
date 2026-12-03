@@ -6,7 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v4.8'
+K.VERSION = 'v4.9'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -105,7 +105,9 @@ def pw_phone(name, alt, cap, extra='', cls=''):
 WAIT = ('<div class="cs-panel pf-wait">'
         '<div class="pw-row"><p class="pw-l">Before</p><div class="pw-flow">'
         + pw_phone('shipped-1', 'Signup: email and password', 'Signup ends')
-        + '<div class="pw-gap"><span class="pw-line"></span>' + CLOUD + '<b class="pw-days">Up to 6 days</b><span class="pw-line"></span></div>'
+        + '<div class="pw-gap"><span class="pw-line"></span></div>'
+        + '<figure class="pw-ph pw-wait">' + CLOUD + '<div class="pw-scr">' + s('complete-3', 'Onboarding complete: your pension is being created, our partners may take up to 6 days') + '</div><figcaption><b class="pw-days">Up to 6 days</b></figcaption></figure>'
+        + '<div class="pw-gap"><span class="pw-line"></span></div>'
         + pw_phone('shipped-5', 'The dashboard: the pension, with the next payment set', 'The pension')
         + '</div></div>'
         '<div class="pw-row"><p class="pw-l">After</p><div class="pw-flow">'
@@ -343,29 +345,31 @@ CSS = """
 .cs-panel.pf-wait{--pw-puff:#fff;display:grid;gap:clamp(40px,6vw,88px);padding:clamp(28px,5vw,72px) clamp(16px,5vw,72px)}
 .pw-row{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:16px}
 .pw-l{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
-.pw-flow{display:grid;grid-template-columns:minmax(0,220px) minmax(120px,1fr) minmax(0,220px);align-items:center;max-width:860px}
+.pw-flow{display:grid;grid-template-columns:minmax(0,200px) minmax(28px,1fr) minmax(0,200px) minmax(28px,1fr) minmax(0,200px);align-items:start;max-width:900px;margin-right:clamp(0px,6vw,90px)}
+.pw-now{grid-column:span 3}
+.pw-flow>.pw-gap{align-self:stretch}
 .pw-ph{position:relative;margin:0}
 .pw-scr{position:relative}
 .pw-ph img{position:relative;z-index:1}
 .pw-ph figcaption{position:relative;z-index:1;margin-top:12px;text-align:center;font-size:14px;color:var(--body)}
-.pw-gap{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:0 8px;min-height:120px}
+.pw-gap{position:relative;min-height:60px}
 .pw-gap .pw-line{position:absolute;top:50%;height:0;border-top:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
-.pw-gap .pw-line:first-child{left:0;right:calc(50% + 70px)}.pw-gap .pw-line:last-child{right:0;left:calc(50% + 70px)}
+.pw-gap .pw-line{left:0;right:0;top:calc(50% - 18px)}
 .pw-now .pw-line{left:0!important;right:0!important;border-top-style:solid;border-color:var(--tint,#ff5081)}
-.pw-cloud{width:clamp(96px,11vw,150px);height:auto;position:relative;z-index:1}
+.pw-cloud{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-46%);width:clamp(96px,11vw,150px);height:auto}
 .pw-cl{fill:var(--pw-puff);opacity:var(--pw-op,1)}
+.pw-wait .pw-cl{fill:color-mix(in srgb,var(--pw-puff) calc(var(--pw-op,1) * 100%),var(--bg));opacity:1}
 .pw-face{fill:var(--bg);stroke:var(--ink);stroke-width:3}
 .pw-hand{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.pw-days{margin-top:8px;font:600 clamp(12px,1.2vw,14px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
+.pw-days{font:600 clamp(12px,1.2vw,14px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
 .pw-smoke{position:absolute;z-index:0;left:-40%;top:-9.26%;width:180%;height:125%;fill:var(--pw-puff);opacity:var(--pw-op,1)}
 .pw-inst{position:absolute;z-index:2;top:-8%;right:-34%;transform:rotate(-8deg);font:400 clamp(26px,3.2vw,44px)/1 "Instrument Serif",Georgia,serif;color:#ff5081}
 @media (max-width:600px){
   .pw-row{grid-template-columns:1fr;gap:12px}
-  .pw-flow{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr)}
-  .pw-gap .pw-line:first-child{right:calc(50% + 40px)}.pw-gap .pw-line:last-child{left:calc(50% + 40px)}
-  .pw-cloud{width:80px}.pw-days{font-size:11px;text-align:center}
+  .pw-flow{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr)}
+  .pw-cloud{width:64px}.pw-days{font-size:11px;text-align:center}
   .pw-inst{right:-8%;top:-8%}
-  .pw-ph figcaption{font-size:12px}
+  .pw-ph figcaption{font-size:11px}
 }
 /* the climb, all of year one: the Confirmo chart look on a time axis (gridlines every 100 that fade at the edges, a baseline,
    quiet mono labels), the moves as dots on the line, year one as the finish */
