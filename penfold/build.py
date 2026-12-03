@@ -6,7 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v4.3'
+K.VERSION = 'v4.4'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -33,8 +33,8 @@ body = K.top(
     'Pensions took days.<br>I made ours instant.<br>Then I found who wanted one.',
     'Penfold is a UK pension you open on your phone or computer. I joined as first hire and took it live in 7 days. Creating '
     'a pension took 3 partners and up to 6 days, so I sent them provisional IDs all at once: it existed the moment signup ended, '
-    'and fewer than 1 in 10 left without paying in. Then I moved our target to people who already had a pension. Signups grew '
-    'from about 100 to 600 a month, and year one closed at 3,000 savers and £4M under management.',
+    'and fewer than 1 in 10 left without paying in. Then I moved our target to people who already had a pension, and rebuilt the '
+    'website and Combine around them. Signups grew from about 100 to 600 a month, and year one closed at 3,000 savers and £4M under management.',
     [('Role', 'Founding Designer'), ('Years', '2019–20'), ('Product', 'Pension app'),
      ('Market', 'B2C, private pensions'), ('Platform', 'Responsive web')])
 body += kit.panel(row(['hero-1', 'hero-2', 'tx-2'], 'cs-3 pf-hero', [
@@ -96,10 +96,9 @@ body += kit.section(
               'and let us ship daily. Then I suggested we become an app too, because people see an app very differently from a '
               'website. We wrapped the site and published it, and by April 2020 Penfold was in both app stores, still one set of '
               'components. Modules and mobile together tripled signups, from about 30 to 100 a month.',
-              'An account that started with an email also meant we could reach the people who stopped. We wrote to them with a referral '
-              'bonus waiting if they finished, and invited them to paid interviews that doubled as sales calls. Each one cost about what '
-              'it cost us to win a customer. I asked why they hadn’t finished, and by the end, some agreed to try again, or to come back '
-              'once we’d fixed what put them off.'),
+              'An account that started with an email also meant I could reach the people who stopped: a referral bonus waiting if '
+              'they finished, and paid interviews to ask why they hadn’t. They told me 2 things. Onboarding had to be done in one go: '
+              'leave, and you started over. And finishing didn’t give you a pension: that took days. Modules had fixed the first.'),
     kit.panel(kit.fig([
         (pic('components', 'The dashboard on mobile, desktop and mobile, every component outlined by the change it needed: '
              'green for none, blue for spacing, yellow for size, red for shown or hidden and size', 'components-sm'),
@@ -113,9 +112,8 @@ body += kit.section(
 # ---- 4. the wait, and moment 1: provisional IDs
 body += kit.section(
     kit.block('The biggest lever: the pension still took up to 6 days, and the moment to pay&nbsp;in&nbsp;passed.',
-              'The interviews and the funnel gave me a few levers. None compared to this one. Once someone had done their part, the '
-              'pension took up to 6 days to exist, and nobody could pay into it until it did. Most people wanted to pay in right as they '
-              'finished. 6 days later, many had forgotten about it.',
+              'Once someone had done their part, nobody could pay in until the pension existed. Most people wanted to pay in right as '
+              'they finished. 6 days later, many had forgotten about it.',
               'I tried every way around it: calling it a pot, not a pension, to get compliance to sign off; taking the money and '
               'holding it ourselves, which the rules didn’t allow; a ledger of whose money was whose. None held. So I went to where '
               'the wait was: 3 partners in a row, each waiting on an ID from the one before. Then I asked what an engineer asks: what '
@@ -144,7 +142,7 @@ body += kit.section(
         ('What we said', 'Free money from the government', 'How simple and fast Penfold is'),
         ('The fight', 'Educating every signup first', 'Product merit, against other providers'),
         ('The way in', 'A new, empty pension', 'Combine, with a pot from day one'),
-    ], 'We were already redesigning the website, so I rewrote it around Combine, and the ads followed.'),
+    ], 'We were already redesigning the website, so I rewrote it, and the ads, around Combine.'),
     kit.panel(kit.fig([
         (pic('web-before', 'The Penfold website before: hero “Create a new pension in minutes”, the page as a minimap with '
            'Find and combine marked 9th from the top, and the Find and combine section', 'web-before-sm'),
@@ -157,11 +155,11 @@ body += kit.section(
 # ---- 7. Combine
 body += kit.section(
     kit.block('Most new users came to move a pension, not start one. Combine became the flagship&nbsp;overnight.',
-              'So the focus moved from onboarding to Combine. One set of components meant every change shipped on mobile and desktop '
-              'at once, the moment it was ready, some days more than once. I hated the first two versions, but each beat what we had, '
+              'So I moved the focus from onboarding to Combine, and every change shipped the moment it was ready, some days more '
+              'than once. I hated the first two versions, but each beat what we had, '
               'and together they carried hundreds of requests.',
-              'The form asked for the old provider’s postal address. Nobody knows that, so we compiled every provider’s address '
-              'ourselves, and the question became a dropdown. Signups grew from about 100 to 600 a month, and each one arrived with '
+              'The form asked for the old provider’s postal address. Nobody knows that, so I compiled every provider’s address '
+              'myself, and the question became a dropdown. Signups grew from about 100 to 600 a month, and each one arrived with '
               'a pot.'),
     phones([
         ('combine-1', 'Combine, first version: employer, provider, policy number and amount, all optional',
@@ -170,14 +168,7 @@ body += kit.section(
          '<b>Address gone.</b> Pick the provider from a list.'),
         ('combine-5', 'Combine: employer, provider, scheme number and amount, with help buttons',
          '<b>Employer back.</b> People named each pot as they combined several.'),
-    ], 'cs-3'),
-    kit.panel(kit.fig([
-        (pic('tx-system', 'The transaction line as one component in Figma: a base with title, status, date and amount, '
-             'contracted and expanded, then a version for paid in, tax bonus, Combine and referral, each completed, expanded, '
-             'expected or processing, with Combine needing action and a referral expired', 'tx-system-sm'),
-         'One transaction line, built once: a base, then a version for each type (paid in, tax bonus, Combine, referral) and each '
-         'state, from expected to needs action. Combine requests showed up in it as they moved.'),
-    ], 'cs-1 pf-wide')))
+    ], 'cs-3'))
 
 # ---- the close: the result, and the users' own words
 QUOTES = [('“Setting up my pension with Penfold took me 5mins.”', 'Bobby, 14 May 2020'),
@@ -189,7 +180,9 @@ body += kit.section(
     kit.block('We built it for people who didn’t care. The ones who did found it&nbsp;ready.',
               'A dozen customers in week one became 3,000 savers, and £4M under management, by the end of year one.',
               'Onboarding you could finish in parts, one set of components, a pension the moment signup ended: all of it was built '
-              'while few were coming. It was ready when they came, and they brought their pensions with them.'),
+              'while few were coming. It was ready when they came, and they brought their pensions with them.',
+              'The moves that mattered most had no pixels: provisional IDs, the new target, one set of components for every '
+              'platform, the app. Each one was my call.'),
     reviews, cls='cs-last')
 
 
