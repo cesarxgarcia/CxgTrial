@@ -6,7 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v4.4'
+K.VERSION = 'v4.5'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -54,6 +54,40 @@ def moment(idea, rows, note='', head=('Before', 'After')):
             + (f'<p class="mo-note">{note}</p>' if note else '') + '</div>')
 def phones(items, cls='cs-3'):
     return kit.panel(kit.fig([(s(n, a), c) for n, a, c in items], cls))
+
+# ---- the design system: a sample board of the real components, exported from the Penfold Figma file (_work/ds/prep_ds.py)
+def dsi(i, alt, k=1.4):
+    """one component at k times its size in the product (the export is 3 to 6 times that)"""
+    w, h, sc = SZ[f'ds-{i:02d}']
+    return (f'<img class="ds-i" src="img/ds-{i:02d}.webp" alt="{kit.esc(alt)}" loading="lazy" width="{w}" height="{h}" '
+            f'style="width:{round(w / sc * k)}px">')
+def dsg(label, *items, cls=''):
+    return f'<div class="ds-g {cls}"><p class="ds-l">{label}</p><div class="ds-row">' + ''.join(items) + '</div></div>'
+DS = ('<div class="cs-panel ds">'
+      + dsg('Buttons', dsi(0, 'Primary button: Nominate'), dsi(2, 'Secondary button: Level 1'), dsi(1, 'Disabled button: Combine'),
+            dsi(3, 'Disabled button: Request'), dsi(4, 'Module button with its label: Growth profile, Basic 1'),
+            dsi(5, 'Round module button with a shadow', 1.0), dsi(12, 'Round help button', 1.0), dsi(6, 'Menu button'), dsi(7, 'Back button'), cls='ds-btn')
+      + dsg('Fields and controls', dsi(8, 'Dropdown field: Legal guardian'), dsi(9, 'Text field, filled: John Smith'),
+            dsi(10, 'Text field, empty, with a placeholder'), dsi(13, 'Checkbox, ticked'), dsi(14, 'Info icon'), dsi(15, 'Success tick'))
+      + dsg('Icons: actions, and transaction types on and off', *[dsi(i, a, 1.0) for i, a in [
+            (16, 'Combine'), (17, 'Top up'), (18, 'Share')]], *[dsi(i, a) for i, a in [
+            (19, 'Paid in'), (20, 'Tax bonus'), (21, 'Combine'), (22, 'Referral'),
+            (23, 'Paid in, off'), (24, 'Tax bonus, off'), (25, 'Combine, off'), (26, 'Referral, off')]])
+      + '<div class="ds-split">'
+      + dsg('Transaction line: 4 types, a total and a filter', *[dsi(i, a, 1.2) for i, a in [
+            (28, 'Paid in, completed, £2,001'), (29, 'Tax bonus, completed, £46'), (30, 'Combine from Funding Circle, completed, £5,123'),
+            (31, 'Referral from John Smith, completed, £30'), (32, 'Total, yearly, £23,392'), (33, 'Filter row: the 4 types, off')]], cls='ds-col')
+      + dsg('Goal ring', dsi(27, 'Donut: paid in £1,350 of a yearly goal of £1,600, Jul 2019 to Apr 2020', 1.2), cls='ds-col')
+      + '</div>'
+      + dsg('Transaction line: states, and opened', *[dsi(i, a, 1.1) for i, a in [
+            (34, 'Paid in, expected 01-02-2020'), (35, 'Combine, needs action'), (37, 'Combine, processing'), (36, 'Referral, expired')]],
+            '<span class="ds-br"></span>', *[dsi(i, a, 1.2) for i, a in [
+            (38, 'Paid in, opened: payment details and fund'), (39, 'Combine, opened: request details'),
+            (40, 'Referral, opened and expired, with Refer again')]], cls='ds-top')
+      + dsg('One header, mobile and desktop', dsi(41, 'Module header on mobile: Back, Beneficiary', 1.0),
+            dsi(42, 'The same module header on desktop: logo, Beneficiary, Back', 1.0), cls='ds-wide')
+      + dsg('Navigation', dsi(43, 'Mobile dashboard bar: pot, gain or loss, menu', 1.0), dsi(44, 'Menu row: Transactions', 1.4))
+      + '</div>')
 
 # ---- 1. live in 7 days
 body += kit.section(
@@ -104,6 +138,7 @@ body += kit.section(
              'green for none, blue for spacing, yellow for size, red for shown or hidden and size', 'components-sm'),
          'The dashboard from one set of components. Green: no change. Blue: spacing. Yellow: size. Red: shown or hidden, and size.'),
     ], 'cs-1 pf-wide')),
+    DS,
     phones([('shipped-1', 'Sign up for free: email and password', '<b>Sign up.</b> An email and a password, nothing else.'),
             ('shipped-2', 'Welcome: 3 steps, investment fund first, 25% complete', '<b>Welcome.</b> 3 modules, 25% done.'),
             ('shipped-4', 'Welcome: personal information complete, payment details left, 75% complete',
@@ -219,6 +254,22 @@ CSS = """
   .mo-r{grid-template-columns:1fr 1fr}
   .mo-r .mo-k{grid-column:1/-1}
   .mo-r.mo-h span:first-child{display:none}
+}
+/* the design-system board: real components on the product's white, in light and dark */
+.cs-panel.ds{background:#fff;color:#1d3557;padding:clamp(24px,4.5vw,64px);display:grid;gap:clamp(28px,3.5vw,48px)}
+.ds-l{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:#7a8597;margin:0 0 14px}
+.ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.ds-i{display:block;height:auto;max-width:100%;filter:none;box-shadow:none}
+.ds-split{display:grid;grid-template-columns:auto auto;gap:clamp(28px,4vw,64px);justify-content:start}
+.ds-col .ds-row{flex-direction:column;align-items:flex-start;gap:10px}
+.ds-wide .ds-row{flex-direction:column;align-items:flex-start}
+.ds-top .ds-row{align-items:flex-start}
+.ds-br{flex-basis:100%;height:0}
+@media (max-width:760px){.ds-split{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .ds-row{gap:12px 14px}
+  .ds-btn .ds-i{max-width:44%}
+  .ds-top .ds-i:nth-child(n+6):not(:last-child){display:none}
 }
 /* the closing line */
 .pf-close p{font:600 clamp(38px,6.4vw,88px)/1.03 "Inter Tight",Inter,sans-serif;letter-spacing:-.022em;color:var(--ink)}
