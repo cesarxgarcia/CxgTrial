@@ -116,37 +116,20 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
   .ds-btn .ds-i{max-width:44%}
   .ds-top .ds-i:nth-child(n+6):not(:last-child){display:none}
 }
-/* the wait, drawn: 2 rows of the same 2 screens */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pf-wait{--pw-puff:#fff;--pw-op:.13}}
-:root[data-theme="dark"] .pf-wait{--pw-puff:#fff;--pw-op:.13}
-.cs-panel.pf-wait{--pw-puff:#fff;display:grid;gap:clamp(40px,6vw,88px);padding:clamp(28px,5vw,72px) clamp(16px,5vw,72px)}
-.pw-row{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:16px}
-.pw-l{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
-.pw-flow{display:grid;grid-template-columns:minmax(0,200px) minmax(28px,1fr) minmax(0,200px) minmax(28px,1fr) minmax(0,200px);align-items:start;max-width:900px;margin-right:clamp(0px,6vw,90px)}
-.pw-now{grid-column:span 3}
-.pw-flow>.pw-gap{align-self:stretch}
+/* the wait, drawn: the same screens, two rows, one hairline each */
+.cs-panel.pf-wait{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(40px,6vw,80px) clamp(16px,4vw,56px);padding:clamp(28px,5vw,72px) clamp(16px,5vw,72px)}
+.pw-l{margin:0;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
+.pw-flow{display:grid;grid-template-columns:minmax(0,180px) minmax(24px,1fr) minmax(0,180px) minmax(24px,1fr) minmax(0,180px);align-items:center;max-width:820px}
 .pw-ph{position:relative;margin:0}
-.pw-scr{position:relative}
-.pw-ph img{position:relative;z-index:1}
-.pw-ph figcaption{position:relative;z-index:1;margin-top:12px;text-align:center;font-size:14px;color:var(--body)}
-.pw-gap{position:relative;min-height:60px}
-.pw-gap .pw-line{position:absolute;top:50%;height:0;border-top:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
-.pw-gap .pw-line{left:0;right:0;top:calc(50% - 18px)}
-.pw-now .pw-line{left:0!important;right:0!important;border-top-style:solid;border-color:var(--tint,#ff5081)}
-.pw-cloud{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-46%);width:clamp(96px,11vw,150px);height:auto}
-.pw-cl{fill:var(--pw-puff);opacity:var(--pw-op,1)}
-.pw-wait .pw-cl{fill:color-mix(in srgb,var(--pw-puff) calc(var(--pw-op,1) * 100%),var(--bg));opacity:1}
-.pw-face{fill:var(--bg);stroke:var(--ink);stroke-width:3}
-.pw-hand{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.pw-days{font:600 clamp(12px,1.2vw,14px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
-.pw-smoke{position:absolute;z-index:0;left:-40%;top:-9.26%;width:180%;height:125%;fill:var(--pw-puff);opacity:var(--pw-op,1)}
-.pw-inst{position:absolute;z-index:2;top:-8%;right:-34%;transform:rotate(-8deg);font:400 clamp(26px,3.2vw,44px)/1 "Instrument Serif",Georgia,serif;color:#ff5081}
+.pw-ph figcaption{position:absolute;left:0;right:0;top:calc(100% + 14px);text-align:center;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
+.pw-gap{position:relative;height:1px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.pw-now{grid-column:span 3;background:var(--tint,#ff5081);display:flex;justify-content:center}
+.pw-now b{position:absolute;top:14px;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--tint,#ff5081)}
 @media (max-width:600px){
-  .pw-row{grid-template-columns:1fr;gap:12px}
-  .pw-flow{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr)}
-  .pw-cloud{width:64px}.pw-days{font-size:11px;text-align:center}
-  .pw-inst{right:-8%;top:-8%}
-  .pw-ph figcaption{font-size:11px}
+  .cs-panel.pf-wait{grid-template-columns:1fr;gap:12px;row-gap:12px}
+  .pw-l:not(:first-child){margin-top:36px}
+  .pw-flow{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr)}
+  .pw-ph figcaption,.pw-now b{font-size:11px}
 }
 /* the climb, all of year one: the Confirmo chart look on a time axis (gridlines every 100 that fade at the edges, a baseline,
    quiet mono labels), the moves as dots on the line, year one as the finish */
@@ -243,7 +226,7 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"></head><body>
 <div class="cs">
-<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v4.9 · 3 Dec 14:26</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
+<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v4.10 · 3 Dec 14:30</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
 <main>
 <header class="cs-top">
   <h1>Pensions took days.<br>I made ours instant.<br>Then I found who wanted one.</h1>
@@ -266,7 +249,7 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 <section class="">
 <div class="cs-text"><h2>The biggest lever: the pension still took up to 6 days, and the moment to pay&nbsp;in&nbsp;passed.</h2><div><p>Once someone had done their part, nobody could pay in until the pension existed. Most people wanted to pay in right as they finished. 6 days later, many had forgotten about it.</p><p>I tried every way around it: calling it a pot, not a pension, to get compliance to sign off; taking the money and holding it ourselves, which the rules didn’t allow; a ledger of whose money was whose. None held. So I went to where the wait was: 3 partners in a row, each waiting on an ID from the one before. Then I asked what an engineer asks: what happens if an ID is wrong? The answer: nothing, as long as it’s right before the saver retires.</p></div></div>
 <div class="cs-panel mo"><p class="mo-idea">A wrong ID cost nothing until retirement. So&nbsp;we sent them early.</p><div class="mo-t" role="table" aria-label="Before and After"><div class="mo-r mo-h" role="row"><span role="columnheader"></span><span role="columnheader">Before</span><span role="columnheader">After</span></div><div class="mo-r" role="row"><span class="mo-k" role="rowheader">The order</span><span class="mo-b" role="cell">One partner after another</span><span class="mo-a" role="cell">All 3 partners at once</span></div><div class="mo-r" role="row"><span class="mo-k" role="rowheader">The IDs</span><span class="mo-b" role="cell">Each partner waits for the last one’s</span><span class="mo-a" role="cell">Provisional IDs, each swapped for the real one as it arrives</span></div><div class="mo-r" role="row"><span class="mo-k" role="rowheader">The wait</span><span class="mo-b" role="cell">Up to 24 hours, then 72, then 48: 144 in all</span><span class="mo-a" role="cell">Only the slowest counts: up to 72 hours</span></div><div class="mo-r" role="row"><span class="mo-k" role="rowheader">The pension</span><span class="mo-b" role="cell">Up to 6 days after signup</span><span class="mo-a" role="cell">The moment signup ends</span></div><div class="mo-r" role="row"><span class="mo-k" role="rowheader">Paying in</span><span class="mo-b" role="cell">6 days later, if they still remembered</span><span class="mo-a" role="cell">At signup: fewer than 1 in 10 left without paying in</span></div></div><p class="mo-note">The idea was mine. Our engineers built it in half a day, and tracked every provisional ID until its real one replaced it. The fund took 5 business days to invest a first payment, so the money waited for the real IDs, not the saver.</p></div>
-<div class="cs-panel pf-wait"><div class="pw-row"><p class="pw-l">Before</p><div class="pw-flow"><figure class="pw-ph "><div class="pw-scr"><img class="cs-shot" src="img/shipped-1.webp" alt="Signup: email and password" loading="lazy" width="498" height="1076"></div><figcaption>Signup ends</figcaption></figure><div class="pw-gap"><span class="pw-line"></span></div><figure class="pw-ph pw-wait"><svg class="pw-cloud" viewBox="0 0 220 130" aria-hidden="true"><g class="pw-cl"><circle cx="62" cy="78" r="38"/><circle cx="108" cy="52" r="46"/><circle cx="158" cy="76" r="38"/><rect x="62" y="70" width="96" height="46" rx="10"/></g><circle class="pw-face" cx="110" cy="80" r="24"/><path class="pw-hand" d="M110 66v14l10 7"/></svg><div class="pw-scr"><img class="cs-shot" src="img/complete-3.webp" alt="Onboarding complete: your pension is being created, our partners may take up to 6 days" loading="lazy" width="750" height="1624"></div><figcaption><b class="pw-days">Up to 6 days</b></figcaption></figure><div class="pw-gap"><span class="pw-line"></span></div><figure class="pw-ph "><div class="pw-scr"><img class="cs-shot" src="img/shipped-5.webp" alt="The dashboard: the pension, with the next payment set" loading="lazy" width="498" height="1076"></div><figcaption>The pension</figcaption></figure></div></div><div class="pw-row"><p class="pw-l">After</p><div class="pw-flow"><figure class="pw-ph "><div class="pw-scr"><img class="cs-shot" src="img/shipped-1.webp" alt="Signup: email and password" loading="lazy" width="498" height="1076"></div><figcaption>Signup ends</figcaption></figure><div class="pw-gap pw-now"><span class="pw-line"></span></div><figure class="pw-ph pw-puff"><div class="pw-scr"><svg class="pw-smoke" viewBox="-40 -20 180 270" preserveAspectRatio="none" aria-hidden="true"><circle cx="-14" cy="212" r="22"/><circle cx="8" cy="226" r="26"/><circle cx="36" cy="232" r="24"/><circle cx="64" cy="232" r="25"/><circle cx="92" cy="226" r="26"/><circle cx="114" cy="210" r="22"/><circle cx="-20" cy="182" r="18"/><circle cx="120" cy="180" r="18"/><circle cx="-16" cy="148" r="14"/><circle cx="118" cy="144" r="14"/><circle cx="-12" cy="112" r="10"/><circle cx="114" cy="108" r="10"/><circle cx="-10" cy="74" r="7"/><circle cx="112" cy="70" r="7"/><circle cx="-16" cy="40" r="5"/><circle cx="118" cy="36" r="5"/><circle cx="-20" cy="14" r="3"/><circle cx="122" cy="10" r="3"/></svg><b class="pw-inst">Instant!</b><img class="cs-shot" src="img/shipped-5.webp" alt="The dashboard: the pension, there at once" loading="lazy" width="498" height="1076"></div><figcaption>The pension</figcaption></figure></div></div></div>
+<div class="cs-panel pf-wait"><p class="pw-l">Before</p><div class="pw-flow"><figure class="pw-ph"><img class="cs-shot" src="img/shipped-1.webp" alt="Signup: email and password" loading="lazy" width="498" height="1076"></figure><span class="pw-gap"></span><figure class="pw-ph"><img class="cs-shot" src="img/complete-3.webp" alt="Onboarding complete: your pension is being created, our partners may take up to 6 days" loading="lazy" width="750" height="1624"><figcaption>Up to 6 days</figcaption></figure><span class="pw-gap"></span><figure class="pw-ph"><img class="cs-shot" src="img/shipped-5.webp" alt="The dashboard: the pension, with the next payment set" loading="lazy" width="498" height="1076"></figure></div><p class="pw-l">After</p><div class="pw-flow"><figure class="pw-ph"><img class="cs-shot" src="img/shipped-1.webp" alt="Signup: email and password" loading="lazy" width="498" height="1076"></figure><span class="pw-gap pw-now"><b>Instant</b></span><figure class="pw-ph"><img class="cs-shot" src="img/shipped-5.webp" alt="The dashboard: the pension, there at once" loading="lazy" width="498" height="1076"></figure></div></div>
 </section>
 <section class="">
 <div class="cs-text"><h2>Signups stalled at 100 a month, so I&nbsp;went after people who already had a pension.</h2><div><p>People who signed up were paying in. Not enough people were signing up. For months we tried to teach people without a pension why they needed one: the free money from the government, and what a few pounds today grow into. We brought in a marketing expert. Nothing landed. They simply didn’t care.</p><p>So I proposed the opposite: people who already had a pension, often several, with other providers. They had proven they cared, and the best way to reach someone without a pension is a friend who has one. Winning them meant beating other providers on product, and the product was ready: Combine, which moves an old pension into Penfold, had been there from the start.</p></div></div>

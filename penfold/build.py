@@ -6,7 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v4.9'
+K.VERSION = 'v4.10'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -90,31 +90,23 @@ DS = ('<div class="cs-panel ds">'
       + '</div>')
 
 
-# ---- the wait, drawn (his idea, 2026-12-03): the same 2 screens. Before, a clock cloud sits between signup and home for up
-# to 6 days. After, home arrives at once, in a puff of smoke.
-CLOUD = ('<svg class="pw-cloud" viewBox="0 0 220 130" aria-hidden="true"><g class="pw-cl">'
-         '<circle cx="62" cy="78" r="38"/><circle cx="108" cy="52" r="46"/><circle cx="158" cy="76" r="38"/>'
-         '<rect x="62" y="70" width="96" height="46" rx="10"/></g>'
-         '<circle class="pw-face" cx="110" cy="80" r="24"/><path class="pw-hand" d="M110 66v14l10 7"/></svg>')
-PUFFS = [(-14,212,22),(8,226,26),(36,232,24),(64,232,25),(92,226,26),(114,210,22),(-20,182,18),(120,180,18),
-         (-16,148,14),(118,144,14),(-12,112,10),(114,108,10),(-10,74,7),(112,70,7),(-16,40,5),(118,36,5),(-20,14,3),(122,10,3)]
-SMOKE = ('<svg class="pw-smoke" viewBox="-40 -20 180 270" preserveAspectRatio="none" aria-hidden="true">'
-         + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in PUFFS) + '</svg>')
-def pw_phone(name, alt, cap, extra='', cls=''):
-    return f'<figure class="pw-ph {cls}"><div class="pw-scr">{extra}{s(name, alt)}</div><figcaption>{cap}</figcaption></figure>'
+# ---- the wait, drawn (his idea, 2026-12-03; minimal from v4.10): the same screens, nothing else. Before, signup waits on
+# "your pension is being created" for up to 6 days. After, signup goes straight to the pension. (Cloud + smoke: v4.9-penfold.)
+def pw_phone(name, alt):
+    return f'<figure class="pw-ph">{s(name, alt)}</figure>'
 WAIT = ('<div class="cs-panel pf-wait">'
-        '<div class="pw-row"><p class="pw-l">Before</p><div class="pw-flow">'
-        + pw_phone('shipped-1', 'Signup: email and password', 'Signup ends')
-        + '<div class="pw-gap"><span class="pw-line"></span></div>'
-        + '<figure class="pw-ph pw-wait">' + CLOUD + '<div class="pw-scr">' + s('complete-3', 'Onboarding complete: your pension is being created, our partners may take up to 6 days') + '</div><figcaption><b class="pw-days">Up to 6 days</b></figcaption></figure>'
-        + '<div class="pw-gap"><span class="pw-line"></span></div>'
-        + pw_phone('shipped-5', 'The dashboard: the pension, with the next payment set', 'The pension')
-        + '</div></div>'
-        '<div class="pw-row"><p class="pw-l">After</p><div class="pw-flow">'
-        + pw_phone('shipped-1', 'Signup: email and password', 'Signup ends')
-        + '<div class="pw-gap pw-now"><span class="pw-line"></span></div>'
-        + pw_phone('shipped-5', 'The dashboard: the pension, there at once', 'The pension', SMOKE + '<b class="pw-inst">Instant!</b>', 'pw-puff')
-        + '</div></div></div>')
+        '<p class="pw-l">Before</p><div class="pw-flow">'
+        + pw_phone('shipped-1', 'Signup: email and password')
+        + '<span class="pw-gap"></span>'
+        + '<figure class="pw-ph">' + s('complete-3', 'Onboarding complete: your pension is being created, our partners may take up to 6 days') + '<figcaption>Up to 6 days</figcaption></figure>'
+        + '<span class="pw-gap"></span>'
+        + pw_phone('shipped-5', 'The dashboard: the pension, with the next payment set')
+        + '</div>'
+        '<p class="pw-l">After</p><div class="pw-flow">'
+        + pw_phone('shipped-1', 'Signup: email and password')
+        + '<span class="pw-gap pw-now"><b>Instant</b></span>'
+        + pw_phone('shipped-5', 'The dashboard: the pension, there at once')
+        + '</div></div>')
 
 # ---- 1. live in 7 days
 body += kit.section(
@@ -339,37 +331,20 @@ CSS = """
   .ds-btn .ds-i{max-width:44%}
   .ds-top .ds-i:nth-child(n+6):not(:last-child){display:none}
 }
-/* the wait, drawn: 2 rows of the same 2 screens */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pf-wait{--pw-puff:#fff;--pw-op:.13}}
-:root[data-theme="dark"] .pf-wait{--pw-puff:#fff;--pw-op:.13}
-.cs-panel.pf-wait{--pw-puff:#fff;display:grid;gap:clamp(40px,6vw,88px);padding:clamp(28px,5vw,72px) clamp(16px,5vw,72px)}
-.pw-row{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:16px}
-.pw-l{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
-.pw-flow{display:grid;grid-template-columns:minmax(0,200px) minmax(28px,1fr) minmax(0,200px) minmax(28px,1fr) minmax(0,200px);align-items:start;max-width:900px;margin-right:clamp(0px,6vw,90px)}
-.pw-now{grid-column:span 3}
-.pw-flow>.pw-gap{align-self:stretch}
+/* the wait, drawn: the same screens, two rows, one hairline each */
+.cs-panel.pf-wait{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(40px,6vw,80px) clamp(16px,4vw,56px);padding:clamp(28px,5vw,72px) clamp(16px,5vw,72px)}
+.pw-l{margin:0;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
+.pw-flow{display:grid;grid-template-columns:minmax(0,180px) minmax(24px,1fr) minmax(0,180px) minmax(24px,1fr) minmax(0,180px);align-items:center;max-width:820px}
 .pw-ph{position:relative;margin:0}
-.pw-scr{position:relative}
-.pw-ph img{position:relative;z-index:1}
-.pw-ph figcaption{position:relative;z-index:1;margin-top:12px;text-align:center;font-size:14px;color:var(--body)}
-.pw-gap{position:relative;min-height:60px}
-.pw-gap .pw-line{position:absolute;top:50%;height:0;border-top:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
-.pw-gap .pw-line{left:0;right:0;top:calc(50% - 18px)}
-.pw-now .pw-line{left:0!important;right:0!important;border-top-style:solid;border-color:var(--tint,#ff5081)}
-.pw-cloud{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-46%);width:clamp(96px,11vw,150px);height:auto}
-.pw-cl{fill:var(--pw-puff);opacity:var(--pw-op,1)}
-.pw-wait .pw-cl{fill:color-mix(in srgb,var(--pw-puff) calc(var(--pw-op,1) * 100%),var(--bg));opacity:1}
-.pw-face{fill:var(--bg);stroke:var(--ink);stroke-width:3}
-.pw-hand{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.pw-days{font:600 clamp(12px,1.2vw,14px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
-.pw-smoke{position:absolute;z-index:0;left:-40%;top:-9.26%;width:180%;height:125%;fill:var(--pw-puff);opacity:var(--pw-op,1)}
-.pw-inst{position:absolute;z-index:2;top:-8%;right:-34%;transform:rotate(-8deg);font:400 clamp(26px,3.2vw,44px)/1 "Instrument Serif",Georgia,serif;color:#ff5081}
+.pw-ph figcaption{position:absolute;left:0;right:0;top:calc(100% + 14px);text-align:center;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
+.pw-gap{position:relative;height:1px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.pw-now{grid-column:span 3;background:var(--tint,#ff5081);display:flex;justify-content:center}
+.pw-now b{position:absolute;top:14px;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--tint,#ff5081)}
 @media (max-width:600px){
-  .pw-row{grid-template-columns:1fr;gap:12px}
-  .pw-flow{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr)}
-  .pw-cloud{width:64px}.pw-days{font-size:11px;text-align:center}
-  .pw-inst{right:-8%;top:-8%}
-  .pw-ph figcaption{font-size:11px}
+  .cs-panel.pf-wait{grid-template-columns:1fr;gap:12px;row-gap:12px}
+  .pw-l:not(:first-child){margin-top:36px}
+  .pw-flow{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr)}
+  .pw-ph figcaption,.pw-now b{font-size:11px}
 }
 /* the climb, all of year one: the Confirmo chart look on a time axis (gridlines every 100 that fade at the edges, a baseline,
    quiet mono labels), the moves as dots on the line, year one as the finish */
