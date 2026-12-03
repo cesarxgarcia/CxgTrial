@@ -6,7 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v4.6'
+K.VERSION = 'v4.7'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -117,34 +117,43 @@ WAIT = ('<div class="cs-panel pf-wait">'
 # ---- 1. live in 7 days
 body += kit.section(
     kit.block('The first version had 7 days and one bar: shippable.',
-              'Penfold set out to give a pension to the people who had none, the self-employed above all. I joined as first hire. '
-              'They had a proof of concept, no customers, and a funding round that needed a live product in 7 days. I knew nothing '
-              'about pensions. Day 1, I read the proof of concept’s code and sketched. Day 4, it went to our developer.',
-              'The code depended on the order of its questions, so I kept that order rather than ask for a rewrite on the same deadline. '
-              'It shipped clunky: 10 pages, 33 steps, over 15 minutes to sign up. It was enough. A slow drip of customers proved '
-              'the model, and the round closed.'),
-    kit.panel(kit.fig([
-        (duo('sketches', 'Day-one sketches: notes, a 3D pot, dashboard layouts, the donut and the transaction rows'),
-         'Day 1: notes and sketches for the pot, the donut and the transaction view.'),
-        (s('first-onboarding', 'The first onboarding, all 10 pages: the 3 things to know, sign-up, savings path and calculator, '
-           'plan selection, the full sign-up form, documents, monthly payment, standing order and confirmation'),
-         'The first onboarding, all 10 pages. Personal details were split over 2 of them, far apart: the 2nd and the 6th.'),
-    ], 'cs-1 pf-wide')))
+              'Penfold set out to give a pension to people who had none, the self-employed above all. I joined as first hire: a '
+              'proof of concept, no customers, and a funding round that needed a live product in 7 days.',
+              'I knew nothing about pensions, so the proof of concept taught me. Day 1, I read its code. Day 4, it went to our '
+              'developer. Day 7, we were live, and the first customers came that week.',
+              'The code depended on the order of its questions, so I kept that order. It shipped clunky: 10 pages, 33 steps, over '
+              '15 minutes. It was enough. A slow drip of customers proved the model, and the round closed.'))
+
+# ---- the 2 onboardings, as cover flow: the same time for each, so the modular one flips slower and counts lower
+A_STEPS = [6, 2, 1, 7, 5, 4, 4, 2, 1, 1]      # steps per page of the first flow (the live page's data-steps): 33 in all
+A_ALT = ['The 3 things to know about pensions', 'Sign up: name, phone, email and password', 'Know the amount, or get help',
+         'The savings calculator', 'Plan, risk level and risks', 'The full sign-up form', 'Documents to agree to',
+         'Monthly payment: amount and day', 'Standing order details', 'Done']
+B_ALT = ['Module 1: how much to save', 'Module 2: how to invest it', 'Module 3: personal details', 'Module 4: the Direct Debit', 'Done']
+def flow_lane(key, label, n, alts, steps=None):
+    cards = ''.join(f'<figure class="cf-card"><img src="img/onb-{key}-{i+1:02d}.webp" alt="{kit.esc(a)}" loading="lazy" '
+                    f'width="{SZ[f"onb-{key}-{i+1:02d}"][0]}" height="{SZ[f"onb-{key}-{i+1:02d}"][1]}"></figure>'
+                    for i, a in enumerate(alts))
+    cum = ','.join(str(sum(steps[:i + 1])) for i in range(n)) if steps else ''
+    cnt = (f'<span><b class="cf-n" data-of="{n}">01</b> of {n} pages</span>'
+           + (f'<span><b class="cf-s" data-cum="{cum}">{steps[0]:02d}</b> of {sum(steps)} steps</span>' if steps else ''))
+    return (f'<div class="cf-lane" data-n="{n}"><p class="cf-l">{label}</p><div class="cf-stage">{cards}</div>'
+            f'<p class="cf-count">{cnt}</p></div>')
+FLOW = ('<div class="cs-panel pf-flow" aria-label="The first onboarding, 10 pages and 33 steps, against the modular one, 5 pages">'
+        + flow_lane('a', 'The first version', 10, A_ALT, A_STEPS) + flow_lane('b', 'Modules', 5, B_ALT) + '</div>')
 
 # ---- 2. all or nothing
 body += kit.section(
     kit.block('Onboarding was all or nothing, so I split the account from the&nbsp;pension.',
-              'First I cut steps and put related questions together: your name with your address, the amount with the account it came '
-              'from. A small gain. The bigger leak was the shape. We asked for things people didn’t have on them, so they left, and most '
-              'never came back. Those who did wouldn’t start again from step 1.',
+              'Then I cut steps and put related questions together: your name with your address, the amount with the account it '
+              'came from. A small gain.',
+              'The bigger leak was the shape. We asked for things people didn’t have on them, so they left. Most never came back, '
+              'and those who did wouldn’t start again from step 1.',
               'Modules were the fix, but onboarding had to end in a pension, and a pension needed every answer. So I worked with our '
-              'developer to split the two. An account now needed only an email and a password, and the rest came in modules you could '
-              'finish whenever it suited you: how much to save, then how to invest it, then your personal details. Finish them, and you '
-              'had a pension. Almost.'),
-    kit.panel(kit.fig([
-        (s('modular-onboarding', 'The modular onboarding: contribution, investment risk level, personal info, Direct Debit, and done'),
-         'The modular onboarding: how much to save, how to invest it, then personal details and the Direct Debit.'),
-    ], 'cs-1 pf-wide')))
+              'developer to split the two. An email and a password opened the account, and the rest came in modules you could '
+              'finish whenever it suited you: how much to save, how to invest it, then your personal details. 10 pages became 5. '
+              'Finish them, and you had a pension. Almost.'),
+    FLOW)
 
 # ---- 3. the email
 body += kit.section(
@@ -160,10 +169,10 @@ body += kit.section(
               'they finished, and paid interviews to ask why they hadn’t. They told me 2 things. Onboarding had to be done in one go: '
               'leave, and you started over. And finishing didn’t give you a pension: that took days. Modules had fixed the first.'),
     kit.panel(kit.fig([
-        (pic('components', 'The dashboard on mobile, desktop and mobile, every component outlined by the change it needed: '
-             'green for none, blue for spacing, yellow for size, red for shown or hidden and size', 'components-sm'),
-         'The dashboard from one set of components. Green: no change. Blue: spacing. Yellow: size. Red: shown or hidden, and size.'),
-    ], 'cs-1 pf-wide')),
+        (s('duo-dashboard', 'The Penfold dashboard on desktop and on mobile: the yearly goal ring, fund, next payment, Combine, '
+           'Top up and Referral'),
+         '<b>One set of components.</b> The same dashboard on desktop and on mobile.'),
+    ], 'cs-1 pf-duo')),
     phones([('shipped-1', 'Sign up for free: email and password', '<b>Sign up.</b> An email and a password, nothing else.'),
             ('shipped-2', 'Welcome: 3 steps, investment fund first, 25% complete', '<b>Welcome.</b> 3 modules, 25% done.'),
             ('shipped-4', 'Welcome: personal information complete, payment details left, 75% complete',
@@ -203,15 +212,7 @@ body += kit.section(
         ('What we said', 'Free money from the government', 'How simple and fast Penfold is'),
         ('The fight', 'Educating every signup first', 'Product merit, against other providers'),
         ('The way in', 'A new, empty pension', 'Combine, with a pot from day one'),
-    ], 'We were already redesigning the website, so I rewrote it, and the ads, around Combine.'),
-    kit.panel(kit.fig([
-        (pic('web-before', 'The Penfold website before: hero “Create a new pension in minutes”, the page as a minimap with '
-           'Find and combine marked 9th from the top, and the Find and combine section', 'web-before-sm'),
-         '<b>Before.</b> “Create a new pension in minutes.” Find and combine, 9th from the top.'),
-        (pic('web-after', 'The Penfold website redesigned: hero “Create a new pension, or Combine existing ones”, the page as a '
-           'minimap with Combine old pensions marked 3rd from the top, and the Combine section', 'web-after-sm'),
-         '<b>After.</b> “Create a new pension, or Combine existing ones.” Combine, 3rd from the top.'),
-    ], 'cs-1 pf-wide')))
+    ], 'We were already redesigning the website, so I rewrote it, and the ads, around Combine.'))
 
 # ---- 7. Combine
 body += kit.section(
@@ -229,7 +230,8 @@ body += kit.section(
          '<b>Address gone.</b> Pick the provider from a list.'),
         ('combine-5', 'Combine: employer, provider, scheme number and amount, with help buttons',
          '<b>Employer back.</b> People named each pot as they combined several.'),
-    ], 'cs-3'))
+        ('wall-06', 'Combine: success, with Combine another and Dismiss', '<b>Combine another.</b> The next pot, without starting over.'),
+    ], 'cs-4'))
 
 
 # the climb, the Confirmo way: signups a month at each move (SETTLED: 30 → 100 → 600; timeline SETTLED 2026-09-29)
@@ -358,6 +360,18 @@ CSS = """
 .pf-ckey{text-align:center;margin-top:clamp(24px,3vw,40px);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
 .cs-panel.pf-bare{background:transparent;padding:clamp(24px,4vw,56px) 0 0}
 @media (max-width:600px){.pf-climb p{font-size:10px}.pf-climb::after{left:-18px;right:-18px}}
+/* the 2 onboardings as cover flow: one lane plays while the other waits in grey */
+.cs-panel.pf-flow{display:grid;gap:clamp(28px,4vw,56px);padding:clamp(28px,5vw,64px) 0;overflow:hidden}
+.cf-lane{--cw:clamp(150px,22vw,290px);--gap:clamp(18px,2.6vw,34px);transition:opacity .5s,filter .5s}
+.cf-lane.wait{opacity:.32;filter:grayscale(1)}
+.cf-l{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft);text-align:center;margin-bottom:clamp(14px,2vw,24px)}
+.cf-stage{position:relative;height:calc(var(--cw) * 1.12);perspective:1100px;transform-style:preserve-3d}
+.cf-card{position:absolute;left:50%;top:0;width:var(--cw);aspect-ratio:1/1.12;margin:0 0 0 calc(var(--cw) / -2);border-radius:10px;overflow:hidden;
+  background:#fff;box-shadow:0 1px 2px rgba(16,21,25,.08),0 8px 24px rgba(16,21,25,.08);transition:transform .7s cubic-bezier(.3,.7,.2,1);backface-visibility:hidden}
+.cf-card img{display:block;width:100%;height:auto}
+.cf-count{display:flex;justify-content:center;gap:clamp(18px,3vw,40px);margin-top:clamp(16px,2.2vw,28px);font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+.cf-count b{font:600 clamp(22px,2.4vw,32px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.pf-duo figure{max-width:900px;margin-inline:auto}
 /* the closing line */
 .pf-close p{font:600 clamp(38px,6.4vw,88px)/1.03 "Inter Tight",Inter,sans-serif;letter-spacing:-.022em;color:var(--ink)}
 @media (max-width:860px){
@@ -371,7 +385,35 @@ CSS = """
   .cs-2{grid-template-columns:1fr}
 }
 """
-TAIL = ''
+TAIL = """<script>
+(function(){
+  var lanes=[].slice.call(document.querySelectorAll('.pf-flow .cf-lane')); if(!lanes.length) return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, T=8000, HOLD=1800;
+  function pad(n){return (n<10?'0':'')+n}
+  function show(l,i){
+    var cards=l.querySelectorAll('.cf-card'), cw=cards[0].offsetWidth, g=parseFloat(getComputedStyle(l).getPropertyValue('--gap'))||24;
+    for(var k=0;k<cards.length;k++){var d=k-i, a=Math.abs(d), x=d===0?0:Math.sign(d)*(cw*.62+(a-1)*g);
+      cards[k].style.transform=d===0?'translateZ(0)':'translateX('+x+'px) translateZ('+(-cw*.55)+'px) rotateY('+(-Math.sign(d)*58)+'deg)';
+      cards[k].style.zIndex=100-a}
+    var n=l.querySelector('.cf-n'); if(n) n.textContent=pad(i+1);
+    var s=l.querySelector('.cf-s'); if(s) s.textContent=pad(+s.dataset.cum.split(',')[i]);
+  }
+  lanes.forEach(function(l){show(l,0)});
+  if(still){lanes.forEach(function(l){show(l,+l.dataset.n-1)}); return}
+  var cur=0, timer=null, on=false;
+  function play(li){
+    var l=lanes[li], n=+l.dataset.n, i=0, dt=T/n;
+    lanes.forEach(function(o,j){o.classList.toggle('wait',j!==li)}); show(l,0);
+    l.querySelectorAll('.cf-card').forEach(function(c){c.style.transitionDuration=Math.min(1.2,dt/1000*.75)+'s'});
+    timer=setInterval(function(){ i++; if(i<n){show(l,i);return}
+      clearInterval(timer); timer=setTimeout(function(){play((li+1)%lanes.length)},HOLD)},dt);
+  }
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!on){on=true;play(cur)}
+  })},{threshold:.35}).observe(document.querySelector('.pf-flow'));
+  addEventListener('resize',function(){lanes.forEach(function(l){var n=l.querySelector('.cf-n');show(l,n?+n.textContent-1:0)})});
+})();
+</script>"""
 HEAD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">'
 K.write_case('penfold', 'Penfold · Cesar Garcia', body, tint=TINT, css_extra=CSS, tail_extra=TAIL, head_extra=HEAD,
              desc='Pensions took days. I made ours instant. Then I found who wanted one.')
