@@ -6,7 +6,7 @@ carousel are live HTML.
 Run: python3 penfold/build.py"""
 import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
 kit = K.kit
-K.VERSION = 'v4'
+K.VERSION = 'v4.1'
 SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
 
 def s(name, alt, maxw=None):
@@ -83,22 +83,26 @@ body += kit.section(
               'finish whenever it suited you: how much to save, then how to invest it, then your personal details. Finish them, and you '
               'had a pension. Almost.'),
     kit.panel(kit.fig([
-        (s('steps-33', 'The first onboarding’s 33 steps, page by page, in coloured groups: the 3 things to know, sign-up, '
-           'the savings calculator, monthly payment, choosing a fund, documents, the sign-up form, and the standing order'),
-         'The 33 steps of the first flow, in the groups that became modules.'),
         (s('modular-onboarding', 'The modular onboarding: contribution, investment risk level, personal info, Direct Debit, and done'),
          'The modular onboarding: how much to save, how to invest it, then personal details and the Direct Debit.'),
     ], 'cs-1 pf-wide')))
 
 # ---- 3. the email
 body += kit.section(
-    kit.block('Modules brought people back. Their email let me ask the rest&nbsp;why.',
-              'More people started, more finished, and more came back to finish. Together with a mobile version built from the same '
-              'components, the modules tripled signups, from about 30 to 100 a month.',
+    kit.block('Modules and mobile tripled signups. Their email let me ask the rest&nbsp;why.',
+              'More people started, more finished, and more came back to finish. Mobile came next, with one developer. Drawing the '
+              'mobile views, I found most components were the same as on desktop, give or take spacing, size, or a part shown or '
+              'hidden. So I made mobile the source that fed desktop: one set of components, built once. It halved the engineering load '
+              'and let us ship daily. Modules and mobile together tripled signups, from about 30 to 100 a month.',
               'An account that started with an email also meant we could reach the people who stopped. We wrote to them with a referral '
               'bonus waiting if they finished, and invited them to paid interviews that doubled as sales calls. Each one cost about what '
               'it cost us to win a customer. I asked why they hadn’t finished, and by the end, some agreed to try again, or to come back '
               'once we’d fixed what put them off.'),
+    kit.panel(kit.fig([
+        (pic('components', 'The dashboard on mobile, desktop and mobile, every component outlined by the change it needed: '
+             'green for none, blue for spacing, yellow for size, red for shown or hidden and size', 'components-sm'),
+         'The dashboard from one set of components. Green: no change. Blue: spacing. Yellow: size. Red: shown or hidden, and size.'),
+    ], 'cs-1 pf-wide')),
     phones([('shipped-1', 'Sign up for free: email and password', '<b>Sign up.</b> An email and a password, nothing else.'),
             ('shipped-2', 'Welcome: 3 steps, investment fund first, 25% complete', '<b>Welcome.</b> 3 modules, 25% done.'),
             ('shipped-4', 'Welcome: personal information complete, payment details left, 75% complete',
@@ -119,19 +123,9 @@ body += kit.section(
         ('The IDs', 'Each partner waits for the last one’s', 'Provisional IDs, each swapped for the real one as it arrives'),
         ('The wait', 'Up to 24 hours, then 72, then 48: 144 in all', 'Only the slowest counts: up to 72 hours'),
         ('The pension', 'Up to 6 days after signup', 'The moment signup ends'),
-    ], 'The idea was mine. Our engineers built it in half a day, and tracked every provisional ID until its real one replaced it.'))
-
-# ---- 5. the money, and the first boom
-body += kit.section(
-    kit.block('The fund gave the money 5 days to wait. Fewer than 1 in 10 left without paying&nbsp;in.',
-              'An instant pension brought back the old problem: an instant top-up. Every pound was invested, so it went to the fund '
-              'that managed it, and the fund needed the real IDs, because its transactions are audited. But it only executed an order '
-              'on the 5th business day. The real IDs were in within 3 days at worst, which left 2 to spare.',
-              'Pensions were instant, and people could pay in at the moment they most wanted to. Most topped up and set a monthly '
-              'payment, or set the monthly payment alone. Fewer than 10% did neither.'),
-    phones([('shipped-3', 'Invest: select risk level, Level 1 selected', '<b>Invest.</b> Every pound goes into a fund.'),
-            ('shipped-5', 'Dashboard: investment fund, next payment and the yearly goal',
-             '<b>Dashboard.</b> The pension, there at once, with the next payment set.')], 'cs-3 pf-two'))
+        ('Paying in', '6 days later, if they still remembered', 'At signup: fewer than 1 in 10 left without paying in'),
+    ], 'The idea was mine. Our engineers built it in half a day, and tracked every provisional ID until its real one replaced it. '
+       'The fund took 5 business days to invest a first payment, so the money waited for the real IDs, not the saver.'))
 
 # ---- 6. moment 2: the new target
 body += kit.section(
@@ -139,15 +133,16 @@ body += kit.section(
               'People who signed up were paying in. Not enough people were signing up. For months we tried to teach people without a '
               'pension why they needed one: the free money from the government, and what a few pounds today grow into. We brought in '
               'a marketing expert. Nothing landed. They simply didn’t care.',
-              'My years in advertising said change the tune, not the volume. The best way to reach someone without a pension is a '
-              'friend who has one. So we aimed the ad budget at people who already had a pension, with other providers, and fought '
-              'for them on product. We won, easily.'),
+              'So I proposed the opposite: people who already had a pension, often several, with other providers. They had proven '
+              'they cared, and the best way to reach someone without a pension is a friend who has one. Winning them meant beating '
+              'other providers on product, a fight I’d pick any day, and the product was ready: Combine, which moves an old pension '
+              'into Penfold, had been there from the start. We won, easily.'),
     moment('People without a pension listen to friends who have one. So we went after the&nbsp;friends.', [
         ('Who', 'People without a pension, mostly the self-employed', 'People with a pension, often several'),
         ('What we said', 'Free money from the government', 'How simple and fast Penfold is'),
         ('The fight', 'Educating every signup first', 'Product merit, against other providers'),
         ('The way in', 'A new, empty pension', 'Combine, with a pot from day one'),
-    ], 'We were already redesigning the website, so the new message went straight onto it.'),
+    ], 'We were already redesigning the website, so I rewrote it around Combine, and the ads followed.'),
     kit.panel(kit.fig([
         (pic('web-before', 'The Penfold website before: hero “Create a new pension in minutes”, the page as a minimap with '
            'Find and combine marked 9th from the top, and the Find and combine section', 'web-before-sm'),
@@ -160,60 +155,34 @@ body += kit.section(
 # ---- 7. Combine
 body += kit.section(
     kit.block('Combine became the flagship overnight, and signups grew&nbsp;6x.',
-              'Combine moves a pension from another provider into Penfold. It had been there from the start, barely used. Now most new '
-              'users went straight to it, so the focus moved from onboarding to Combine, and every change shipped the moment it was '
-              'ready, some days more than once. I hated the first two versions, but each beat what we had, and together they carried '
+              'Most new users now went straight to Combine, so the focus moved from onboarding to it. One set of components meant every '
+              'change shipped on mobile and desktop at once, the moment it was ready, some days more than once. I hated the first two versions, but each beat what we had, and together they carried '
               'hundreds of requests.',
               'Then the places that led to it: notifications got Combine actions of their own. Signups grew from about 100 to 600 a '
               'month, and each one arrived with a pot.'),
     phones([
         ('combine-1', 'Combine, first version: employer, provider, policy number and amount, all optional',
          '<b>Bare minimum.</b> There from the start, barely touched for months.'),
-        ('combine-2', 'Combine: amount, scheme number, provider and the provider’s address, all required',
-         '<b>Address required.</b> With few requests we had filled it in ourselves. Now we couldn’t.'),
         ('combine-3', 'Combine: provider picked from a dropdown, no address',
-         '<b>Address gone.</b> Nobody knows it, so we compiled every provider’s. Pick one from a list.'),
-        ('combine-4', 'Combine: a pop-up explaining the approximate pension amount, with Dismiss',
-         '<b>Pop-up help.</b> Easier to dismiss than a full page and a Back button.'),
+         '<b>Address gone.</b> It was required, and nobody knows it, so we compiled every provider’s. Pick one from a list.'),
         ('combine-5', 'Combine: employer, provider, scheme number and amount, with help buttons',
          '<b>Employer back.</b> People named each pot as they combined several.'),
-        ('combine-6', 'Combine: success, with Combine another and Dismiss',
-         '<b>Combine another.</b> The next pot, without starting over.'),
-        ('tx-3', 'Transactions: a type filter bar, the notifications bell, and yearly and lifetime totals',
-         '<b>In the list.</b> Combined pots show up as they move.'),
         ('tx-4', 'Transactions: a Combine request flagged needs action, with its details open',
          '<b>Needs action.</b> A Combine request that needs you, and what it needs.'),
     ], 'cs-4'))
 
-# ---- Year 1: outcome
+# ---- the close: the result, and the users' own words
 QUOTES = [('“Setting up my pension with Penfold took me 5mins.”', 'Bobby, 14 May 2020'),
           ('“I’ve put off sorting out my pension for AGES as I always assumed it would be annoying and complicated.”', 'Kim, 13 May 2020'),
-          ('“I’m a self-employed wedding photographer so I didn’t feel like I fit in properly with other providers.”', 'Cara, 14 May 2020'),
-          ('“…customer service was not patronising just helpful”', 'Michelle, 18 May 2020'),
-          ('“Having been trying to set up a pension for ages. This was really easy!”', 'Bennew05, 22 April 2020'),
-          ('“Super simple and easy to set up”', 'Caroline, 22 April 2020'),
-          ('“Great App!”', 'Daniela, 24 April 2020'),
-          ('“Great app, simple, clean and no jargon, easy to understand and says what it does on the tin!”', 'LMKeys, 24 April 2020'),
-          ('“Super helpful with deciding the right amount to submit monthly”', 'Kanisha, 1 May 2020'),
-          ('“Great easy to use app, fantastic service”', 'Ed, 19 May 2020'),
-          ('“So simple”', 'BPHollins, 4 June 2020'),
-          ('“I’ve never set up a pension before, and this made it a breeze I had my account set up in 5 mins.”', 'TamIyn, 25 June 2020')]
-reviews = ('<div class="pf-voices"><div class="pf-qhead"><span>App Store, April to June 2020 · 12 reviews, all five stars</span>'
-           '<div class="pf-dots" id="pf-dots" aria-label="Reviews"></div></div>'
-           '<div class="pf-qs" id="pf-qs" role="region" aria-roledescription="carousel" aria-label="App Store reviews" tabindex="0">'
-           '<div class="pf-quote" aria-live="off">'
-           + ''.join(f'<blockquote role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(QUOTES)}"{" hidden" if i else ""}>'
-                     f'<p class="pf-q">{q}</p><p class="pf-who">{w}</p></blockquote>' for i, (q, w) in enumerate(QUOTES))
-           + '</div><div class="pf-nav">'
-           '<button type="button" data-d="-1" aria-label="Previous review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>'
-           '<button type="button" data-d="1" aria-label="Next review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>'
-           '</div></div></div>')
+          ('“I’m a self-employed wedding photographer so I didn’t feel like I fit in properly with other providers.”', 'Cara, 14 May 2020')]
+reviews = ('<div class="pf-voices"><p class="pf-qhead">App Store, April to June 2020 · 12 reviews, all five stars</p><div class="pf-qs">'
+           + ''.join(f'<blockquote><p class="pf-q">{q}</p><p class="pf-who">{w}</p></blockquote>' for q, w in QUOTES) + '</div></div>')
 body += kit.section(
-    kit.block('From 0 to 3,000 savers, and £4M under management, in year one.',
-              'Onboarding you could finish in parts. A pension the moment it ended, with money in it. The people who already cared, '
-              'and Combine, made for the way they arrived. Those 4, and every small change in between, took a dozen customers in week '
-              'one to 3,000 savers by the end of the year.'),
-    reviews)
+    kit.block('We built it for people who didn’t care. The ones who did found it&nbsp;ready.',
+              'A dozen customers in week one became 3,000 savers, and £4M under management, by the end of year one.',
+              'Onboarding you could finish in parts, one set of components, a pension the moment signup ended: all of it was built '
+              'while few were coming. It was ready when they came, and they brought their pensions with them.'),
+    reviews, cls='cs-last')
 
 
 TINT = '#ff5081'      # Penfold's pink: its buttons (Sign up, Save, Combine, Create account) and the yearly-goal ring
@@ -228,25 +197,13 @@ CSS = """
 /* paper pictures (sketches, the Estimate montage): no shadow; white paper sinks into the panel in light, black in dark */
 .cs-shot.pf-flat{filter:none;mix-blend-mode:multiply}
 @media (prefers-color-scheme:dark){.cs-shot.pf-flat{mix-blend-mode:screen}}
-/* App Store reviews, live: they cycle every 6s while on screen; hover or focus holds one; arrows and dots step */
-.pf-voices{margin-top:clamp(48px,6vw,88px);border-top:1px solid var(--rule);padding-top:20px}
-.pf-qhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
-.pf-dots{display:flex;gap:2px}
-.pf-dots button{width:16px;height:16px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
-.pf-dots button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--soft);opacity:.4}
-.pf-dots button[aria-current="true"]::before{background:var(--ink);opacity:1}
-.pf-qs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:clamp(24px,3vw,40px);outline:none}
-.pf-quote{display:grid}
-.pf-quote blockquote{grid-area:1/1;transition:opacity .4s ease}
-.pf-quote blockquote[hidden]{display:block;opacity:0;visibility:hidden}
-.pf-q{font:600 clamp(24px,3vw,40px)/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.015em;color:var(--ink);max-width:28ch;text-wrap:balance}
-.pf-who{margin-top:14px;font-size:15px;color:var(--body)}
-.pf-nav{display:flex;gap:8px}
-.pf-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
-.pf-nav button:hover{border-color:var(--soft)}
-.pf-nav svg{width:16px;height:16px}
-.pf-qs:focus-visible,.pf-nav button:focus-visible,.pf-dots button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.pf-quote blockquote{transition:none}}
+/* App Store reviews: 3, static */
+.pf-voices{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--rule);padding-top:20px}
+.pf-qhead{font-size:14px;color:var(--soft)}
+.pf-qs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(20px,2.5vw,32px)}
+.pf-q{font:600 clamp(20px,1.9vw,26px)/1.25 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.pf-who{margin-top:12px;font-size:15px;color:var(--body)}
+@media (max-width:760px){.pf-qs{grid-template-columns:1fr}}
 /* the moment: a decision with no screen. The idea in the page's only serif, then before and after, row by row */
 .cs-panel.mo{padding:clamp(36px,6.5vw,96px) clamp(20px,6vw,88px)}
 .mo-idea{font:400 clamp(34px,4.9vw,66px)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;color:var(--ink);max-width:19ch;text-wrap:balance}
@@ -272,25 +229,10 @@ CSS = """
   .cs-4 figcaption{font-size:13px}
   .pf-combine{grid-template-columns:repeat(2,1fr)}
   .cs-5 figcaption{font-size:12px}
-  .pf-qs{grid-template-columns:1fr}
   .cs-2{grid-template-columns:1fr}
 }
 """
-TAIL = """<script>
-(function(){var r=document.getElementById('pf-qs'),q=r.querySelectorAll('blockquote'),live=r.querySelector('.pf-quote'),dots=document.getElementById('pf-dots'),i=0,held=false,seen=false,timer;
-var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function go(n){i=(n+q.length)%q.length;q.forEach(function(e,j){e.hidden=j!==i});dots.querySelectorAll('button').forEach(function(d,j){d.setAttribute('aria-current',j===i)})}
-function tick(){clearTimeout(timer);if(still||held||!seen||document.hidden)return;timer=setTimeout(function(){go(i+1);tick()},6000)}
-function step(d){live.setAttribute('aria-live','polite');go(i+d);tick()}
-q.forEach(function(e,j){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Review '+(j+1)+' of '+q.length);d.addEventListener('click',function(){step(j-i)});dots.appendChild(d)});
-r.querySelectorAll('.pf-nav button').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.d)})});
-r.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();step(d)}});
-[r,dots].forEach(function(el){el.addEventListener('mouseenter',function(){held=true;tick()});el.addEventListener('mouseleave',function(){held=false;tick()})});
-r.addEventListener('focusin',function(){held=true;tick()});r.addEventListener('focusout',function(){held=false;live.setAttribute('aria-live','off');tick()});
-document.addEventListener('visibilitychange',tick);
-if(window.IntersectionObserver)new IntersectionObserver(function(es){seen=es[0].isIntersecting;tick()},{threshold:.5}).observe(r);go(0)})();
-</script>
-"""
+TAIL = ''
 HEAD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">'
 K.write_case('penfold', 'Penfold · Cesar Garcia', body, tint=TINT, css_extra=CSS, tail_extra=TAIL, head_extra=HEAD,
              desc='Pensions took days. I made ours instant. Then I found who wanted one.')
