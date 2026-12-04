@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = None   # indy4 (indy2 lede back, no crit run); indy3: stamp hidden on this page, his call 2-12-04 (16 crit flags)
+K.VERSION = None   # indy5; indy4 (indy2 lede back, no crit run); indy3: stamp hidden on this page, his call 2-12-04 (16 crit flags)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -47,8 +47,7 @@ body = K.top(
     'on a backend nobody could touch. One tap locked buyers in, with no way back. I designed a layer in the front end that '
     'let them choose when to go on, and a checkout around one button. Payment success, the share of payments that '
     'reached the checkout and went through, rose 4x in key markets, from 11% to 43%, and 3x overall, from 9% to 27%: '
-    'from $68M to $203M a year. The ideal order, wallet first, needed the backend, so it became the base of Confirmo’s '
-    'next product, Subscriptions.',
+    'from $68M to $203M a year.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 hero = (eq([[('desktop', 'Final checkout on desktop: the payment screen, wider, with the details on a tinted panel',
@@ -101,12 +100,6 @@ body += kit.section(
               'the backend sees the flow it always had. My concept, built by our 3 front-end engineers. Around it, one button '
               'came to carry the whole checkout.',
               'Every release climbed, on a backend that never changed.'),
-    kit.panel(kit.fig(zip([s('v4-token', 'Final checkout: select token, the button asks for a token'),
-                           s('v4-network', 'Final checkout: select network, the button shows the converted price'),
-                           s('v4-payment', 'Final checkout: payment screen, the total held in the button')], [
-        '<b>Token.</b> The button says what to pick.',
-        '<b>Network.</b> A tap only selects. The button holds it, with the price.',
-        '<b>Payment.</b> The total stays in the button, to the end.']), 'cs-3')),
     kit.panel(growth, cls='cf-bare'))
 
 # ---------------------------------------------------------------- 3. the bets on a way back: v1 refused, v2 failed, v3 forward
@@ -115,11 +108,11 @@ body += kit.section(
               'v1 was a wireframe, painted yellow so it could never ship, with each of 59 fixes tied to a problem from the '
               'audit. Most passed. The ones that touched the backend failed, and the back button was one of them.',
               'v2 shipped everything that passed, to our 2 key markets first. At 9%, moving the needle mattered more than '
-              'knowing what moved it. Success rose to 12%. In place of the back button, I tried breadcrumbs. They failed: '
+              'knowing what moved it. Success rose from 9% to 12%. In place of the back button, I tried breadcrumbs. They failed: '
               'users got a new target to rage click, and crumb 2 was the favourite. My mistake, and the clue: going back '
               'wasn’t the problem. Being pushed onto the payment screen was.',
               'So v3, the layer’s first release, dropped the way back and added Next. A network tap only selects, and the '
-              'buyer moves on when ready. Success rose to 15%.'),
+              'buyer moves on when ready. Success rose from 12% to 15%.'),
     kit.panel(eq([[('y-back', 'v1, the yellow wireframe: payment details, with a back arrow top left',
                     '<b>v1 · Refused.</b> A back arrow. By this screen, the invoice existed.'),
                    ('bc-wallet', 'v2, breadcrumbs: pay from wallet, steps 1 and 2 ticked',
@@ -144,42 +137,49 @@ def stackrow():
 
 body += kit.section(
     kit.block('The forward button took on 3 jobs, and carried the whole checkout.',
-              'In v4 the button took on 3 jobs. It guided the first picks, absorbed the push, and kept amount and token in '
-              'sight to the end, because buyers had been sending wrong amounts and wrong tokens. It costs one more tap, and '
+              'In v4 the button took on 3 jobs. It guided the first picks, held the network tap until the buyer chose to go '
+              'on, and kept amount and token in sight to the end, because buyers had been sending wrong amounts and wrong tokens. It costs one more tap, and '
               'traps fewer. First-time buyers got stuck less, and repeat buyers learned the move.',
               'v3’s test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
               'came back, the new mechanics stayed. That split the mechanics from the look, so in v4 the look could change on '
               'its own. The purple and yellow frame gave way to a white ground, colour held back except for the timers, and '
               'the button became the core of Confirmo’s first design system. Working isn’t enough for a payment. It has to look '
-              'like a solid business stands behind it. Within days of v4, success rose from 15% to 27%.'),
+              'like a solid business stands behind it. Within days of v4, success rose from 15% to 27%, and to 43% in key markets.'),
     kit.panel(stackrow()),
     kit.panel(eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
                     '<b>Timers.</b> The one place colour shouts. I traded restraint for assurance.')],
-                  [('ds-states', 'Design system: the Confirmo button in its 8 states, from select token to done',
-                    '<b>Design system.</b> The button’s 8 states, from the first pick to paid.')]],
+                  [('brand-payment', 'White-label checkout in green: the payment screen',
+                    '<b>White-label.</b> A client gives one colour; colour maths derives the rest.')]],
                  hmax=560)))
 
-# ---------------------------------------------------------------- 5. the wrap-up: wallet first, Subscriptions, AI, the prototype
+# ---------------------------------------------------------------- 5. the closer: the fix that couldn't ship, Subscriptions' head start, AI, the prototype
 body += kit.section(
-    kit.block('The real answer to the order was wallet first. It gave Subscriptions a head start.',
-              'v5 put the last pick first. Connect the wallet, and the most used token with enough to cover the price is '
-              'already loaded, with its network. Nothing to pick, nothing to go back to. The checkout needed the '
-              'backend for it, so it never shipped there.',
-              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana, and built '
-              'wallet first from day one. I designed it in under a month, with Claude Code from the PRD to the first '
-              'wireframes. Its first AI screens went straight to high fidelity and looked finished, but I couldn’t vouch for '
-              'them, so I stepped back: AI laid the PRD’s pieces out as a wireframe, and I built the flow from there. I prompted '
-              'the prototype too, and the time AI saved went into making it real enough that testers went off script: '
-              'internal users and a merchant picked a token they had no balance in, and got stuck. Refresh balances came '
-              'from that, before launch.',
-              'The prototype below runs the whole flow, from choosing a wallet to activated.'),
-    kit.panel(eq([[('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
-                    '<b>v5, the checkout.</b> Wallet connected, token and network already picked. Never shipped.')],
-                  [('wf-1', 'Subscriptions wireframe from the PRD: select payment, balances per chain',
-                    '<b>Wireframe.</b> AI laid out the PRD’s pieces. I built the flow from there.'),
-                   ('subs-ready', 'Subscriptions: USDC on Ethereum set, Confirm in MetaMask',
-                    '<b>Shipped.</b> Token and network set from the balances.')]],
+    kit.block('The right order, wallet first, never shipped on the checkout. It gave Subscriptions a head start.',
+              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It started '
+              'where the checkout couldn’t go: v5, wallet first. Connect the wallet, and the token with enough to cover the '
+              'price is already picked, with its network. Nothing to pick, nothing to go back to. The checkout needed the '
+              'backend for it. Subscriptions was built on it from day one.',
+              'The head start bought time, and AI bought more. I designed it in under a month, with Claude Code from the PRD '
+              'to the first wireframes. Its first AI screens went straight to high fidelity and looked finished, but I '
+              'couldn’t vouch for them, so I stepped back: AI laid the PRD’s pieces out as a wireframe, and I built the flow '
+              'from there.',
+              'I prompted the prototype too, and the time saved went into making it real enough that testers went off '
+              'script: internal users and a merchant picked a token they had no balance in, and got stuck. Refresh balances '
+              'came from that, before launch. Subscriptions shipped on everything the checkout had learned.'),
+    kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment, token and chain from the wallet’s balances',
+                    '<b>Wireframe.</b> Token and chain, from the PRD.'),
+                   ('wf-3', 'Subscriptions wireframe: subscription activated, with the summary',
+                    '<b>Wireframe.</b> Activated.')],
+                  [('subs-hifi', 'Subscriptions as shipped: choose a token and network, with Refresh balances',
+                    '<b>Shipped.</b> Refresh balances, from testing.'),
+                   ('subs-done', 'Subscriptions as shipped: subscription activated, charged in USDC on Ethereum',
+                    '<b>Shipped.</b> Activated.')]],
                  hmax=560, spacer=0.2328)),
+    kit.panel(eq([[('wallet-1', 'v5, the wallet-first checkout: select a wallet first, MetaMask and Trust Wallet detected',
+                    '<b>v5.</b> The wallet comes first.'),
+                   ('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
+                    '<b>v5.</b> Token and network already picked. Never shipped on the checkout.')]],
+                 hmax=560)),
     kit.panel('<div class="protoband cf-proto">' + open(f'{D}/proto/proto.html').read() + '</div>', cls='cf-protopanel'),
     cls='cs-last')
 
