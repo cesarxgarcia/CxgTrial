@@ -13,7 +13,7 @@
     ['Preview and confirm','A calm beat to check, then commit. Trust, before speed.',[4],4],
     ['Confirming, then paid','The wallet signs, and the buyer goes back to the merchant.',[5,6],5],
     ['Failed','Try again loads the same selection, and retries it.',[7],7],
-    ['Support','Tap Email. AI bought me the time to make it fly.',[8],8]
+    ['Support','Tap Email.',[8],8]
   ];
   var box=document.createElement('div'); box.className='cf-pl';
   var list=document.createElement('div'); list.className='cf-pl-list'; box.appendChild(list);

@@ -5,7 +5,7 @@ screen keeps it and is wider); source screens only, fresh 3x captures of the liv
 (_work/v3/make_img.py); the log section cut; the craft test (v3 vs v4) added; the page ends on a recap.
 The Subscriptions prototype is lifted live from the cxd page (proto/, by _work/lift/lift.py) and stays interactive.
 Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
-import os, sys
+import os, re, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
 K.VERSION = 'v8.4.2'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
@@ -52,8 +52,8 @@ RINGS = {'v1-wf': (125, 230), 'bc-wallet': (1160, 1332), 'hold-next': (1017, 124
 # ---------------------------------------------------------------- top: the synopsis, v4 in all its glory
 body = K.top(
     '4x payment success.<br>$135M recovered.',
-    'Confirmo processes crypto payments for merchants, and 9 in 10 failed at checkout. I redesigned it around one button. '
-    'Success rose 4x in key markets, from 11% to 43%, and 3x overall: $135M more a year.',
+    'Confirmo processes crypto payments, and 9 in 10 failed at checkout. I redesigned it around one button. Success rose '
+    '4x in key markets, from 11% to 43%, and 3x overall, from 9% to 27%: $135M more a year, on the same $750M.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 hero = (eq([[('hero-network', 'Final checkout: Select network, the token held in the button until the buyer goes on',
@@ -114,8 +114,8 @@ def stackrow():
     return ('<div class="cf-btn"><div class="cf-lcol">' + left + '</div>'
             f'<div class="cf-stack">{mid}</div>'
             '<figure class="cf-scr">' + s('v4-breakdown', 'Payment screen with the full price breakdown open above the button')
-            + '<figcaption><b>Drawer control.</b> Opens the full breakdown.</figcaption></figure>'
-            '<div class="cf-rcol">' + lab('Drawer control', 'Opens the full breakdown.', 'r') + '</div></div>')
+            + '<figcaption><b>Post selection.</b> Shows breakdown detail.</figcaption></figure>'
+            '<div class="cf-rcol">' + lab('Post selection', 'Shows breakdown detail.', 'r') + '</div></div>')
 
 body += kit.section(
     kit.block('The forward button took on 3 jobs, and carried the whole checkout.',
@@ -137,7 +137,7 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 5. wallet first: the fix that couldn't ship, Subscriptions' head start
 body += kit.section(
-    kit.block('Wallet first needed the backend. Subscriptions had it from day one.',
+    kit.block('Wallet first wouldn’t have needed a back button. It needed the backend.',
               'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It started '
               'from v5, the checkout I couldn’t ship: connect the wallet first, and the token and network are already picked. '
               'Nothing to pick, nothing to go back to.'),
@@ -156,11 +156,15 @@ body += kit.section(
               'I prompted the prototype too. Testers went off script, picked a token they had no balance in, and got stuck. '
               'Refresh balances came from that, before launch.'),
     kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment, token and chain from the wallet’s balances',
-                    '<b>Wireframe.</b> From the PRD.')],
+                    '<b>Wireframe.</b> From the PRD.'),
+                   ('wf-3', 'Subscriptions wireframe: subscription activated, with the summary',
+                    '<b>Wireframe.</b> Activated.')],
                   [('subs-hifi', 'Subscriptions as shipped: choose a token and network, with Refresh balances',
-                    '<b>Shipped.</b> Refresh balances, from testing.')]],
-                 hmax=560, spacer=0.2328)),
-    kit.panel('<div class="protoband cf-proto">' + open(f'{D}/proto/proto.html').read() + '</div>', cls='cf-protopanel'))
+                    '<b>Shipped.</b> Refresh balances, from testing.'),
+                   ('subs-done', 'Subscriptions as shipped: subscription activated, charged in USDC on Ethereum',
+                    '<b>Shipped.</b> Activated.')]],
+                 hmax=560, spacer=0.2328)),   # 2 wireframes, 2 shipped (indy5's row)
+    kit.panel('<div class="protoband cf-proto">' + re.sub(r'<p class="hint">.*?</p>|<div class="ctl">.*?</div>', '', open(f'{D}/proto/proto.html').read(), flags=re.S) + '</div>', cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 7. the recap: the climb, on one chart
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
