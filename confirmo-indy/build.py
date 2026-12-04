@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v8.3'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+K.VERSION = 'v8.4'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -34,9 +34,9 @@ def eq(groups, hmax, cls='', spacer=0, match=None):
         w, h = size(n)
         img = s(n, a)
         if n in RINGS:
-            y0, y1 = RINGS[n]
-            img = (f'<div class="cf-rw">{img}<span class="cring" style="top:{y0 * 100:.1f}%;'
-                   f'height:{(y1 - y0) * 100:.1f}%"></span></div>')
+            y0, y1 = (v / h for v in RINGS[n])
+            img = (f'<div class="cf-rw">{img}<span class="cring" style="top:calc({y0 * 100:.2f}% - var(--rp));'
+                   f'height:calc({(y1 - y0) * 100:.2f}% + 2 * var(--rp))"></span></div>')
         return f'<figure style="flex:{w / h:.4f} 1 0%">{img}<figcaption>{c}</figcaption></figure>'
     gn = len(items) - 1 + (len(groups) - 1 if spacer else 0)   # gaps, the spacer counts as one more item
     mw = (f';max-width:calc({match[1]}px * {ar(match[0]):.4f} + {sum(len(g) for g in match[0]) - 1} * var(--g))'
@@ -45,21 +45,21 @@ def eq(groups, hmax, cls='', spacer=0, match=None):
     return (f'<div class="cf-eq {cls}" style="--sum:{total:.4f};--gn:{gn};--hm:{hmax}px{mw}">'
             + sp.join('<div class="cf-grp">' + ''.join(f(*i) for i in g) + '</div>' for g in groups) + '</div>')
 
-# the live ring's stroke, drawn edge to edge around the whole component, with room: (top, bottom) as a share of height
-RINGS = {'y-back': (0.054, 0.136), 'bc-wallet': (0.658, 0.766), 'hold-next': (0.786, 0.942)}
+# the live ring's stroke, edge to edge around the whole component: (top, bottom) of the component in source pixels,
+# measured; one padding (--rp) out from the screen's sides and from the component's top and bottom
+RINGS = {'v1-wf': (125, 230), 'bc-wallet': (1160, 1332), 'hold-next': (1017, 1241)}   # 2 and 3: 30 source px more air top and bottom (his call)
 
 # ---------------------------------------------------------------- top: the synopsis, v4 in all its glory
 body = K.top(
     '4x payment success.<br>$135M recovered.',
-    'Confirmo processes crypto payments for merchants. 9 in 10 failed at its checkout, on a backend nobody could touch. '
-    'I designed a layer in the front end that let buyers choose when to go on, and a checkout around one button. Success '
-    'rose 4x in key markets, from 11% to 43%, and 3x overall, from 9% to 27%: $135M more a year, on the same $750M.',
+    'Confirmo processes crypto payments for merchants, and 9 in 10 failed at checkout. I redesigned it around one button. '
+    'Success rose 4x in key markets, from 11% to 43%, and 3x overall: $135M more a year.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 hero = (eq([[('hero-network', 'Final checkout: Select network, the token held in the button until the buyer goes on',
                '<b>Network.</b> The pick waits in the button.'),
-              ('hero-manual', 'Final checkout: Manual Payment, the amount, address and price breakdown above the button',
-               '<b>Payment.</b> Address and total, together.'),
+              ('hero-wallet', 'Final checkout: Wallet Connect, Trust Wallet connected, the button ready to pay',
+               '<b>Payment.</b> The wallet connected, one tap to pay.'),
               ('hero-paid', 'Final checkout: Paid, with the payment history', '<b>Paid.</b> Safe to close.')]],
            hmax=560, cls='cf-hero2')
         + '<p class="cf-cap">The checkout as it shipped. <a href="https://confirmo.com/resources/demo">Live demo at '
@@ -83,24 +83,19 @@ body += kit.section(
                            s('v0-network', 'Original checkout: select network to send USD Coin'),
                            s('v0-payment', 'Original checkout: payment screen with the total, a QR code, the address and Pay from wallet, all on one screen')], [
         '<b>Token.</b> One tap moves on.',
-        '<b>Network.</b> One tap fires all 6 events.',
+        '<b>Network.</b> A single tap triggers 6 events.',
         '<b>Payment.</b> No way back. Of the 9 in 10 payments lost, 8 were lost here.']), 'cs-3 cf-v0')))
 
-# ---------------------------------------------------------------- 2. the answer, up front: the layer (a text-led moment)
-body += kit.section(
-    kit.block('I left the backend alone, and designed a layer on top of it.',
-              'The layer holds the buyer’s tap in the front end, and sends it on only when they choose to go on. The backend '
-              'sees the flow it always had. My concept, built by our 3 front-end engineers.'))
-
-# ---------------------------------------------------------------- 3. the bets on a way back: v1 refused, v2 failed, v3 forward
+# ---------------------------------------------------------------- 2. the layer, then the bets on a way back: v1 refused, v2 failed, v3 forward
 body += kit.section(
     kit.block('I couldn’t give users a back button, so I gave them a forward button.',
-              'v1 was a yellow wireframe of 59 fixes. Most were approved. The back button wasn’t: it needed the backend.',
-              'v2 shipped the rest, and success rose from 9% to 12%. In place of the back button, I tried breadcrumbs. They '
-              'failed: users got a new target to rage click, and crumb 2 was the favourite. My mistake, and the clue: going '
-              'back wasn’t the problem. Being pushed was.',
-              'So v3 added Next. A network tap only selects, and the buyer moves on when ready. Success rose to 15%.'),
-    kit.panel(eq([[('y-back', 'v1, the yellow wireframe: payment details, with a back arrow top left',
+              'I left the backend alone, and designed a layer on top of it. It holds the buyer’s tap, and its 6 events, '
+              'until they choose to go on.',
+              'v1 was a wireframe of 59 fixes. Most were approved, but not the back button: it needed the backend. v2 shipped '
+              'the rest, and success rose from 9% to 12%.',
+              'For a way back, I tried breadcrumbs. They failed: users got a new target to rage click. The clue: '
+              'going back wasn’t the problem. Being pushed was. So v3 added Next, and success rose to 15%.'),
+    kit.panel(eq([[('v1-wf', 'v1, the wireframe: payment details, with a back arrow top left',
                     '<b>v1 · Refused.</b> A back arrow, after the invoice existed.'),
                    ('bc-wallet', 'v2, breadcrumbs: pay from wallet, steps 1 and 2 ticked',
                     '<b>v2 · Failed.</b> Buyers kept tapping crumb 2 to go back.'),
@@ -132,11 +127,11 @@ body += kit.section(
               'the timers, and Confirmo’s first design system. Working isn’t enough for a payment. It has to look like a solid '
               'business stands behind it.'),
     kit.panel(stackrow()),
-    kit.panel(eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
-                    '<b>Timers.</b> The one place colour shouts.'),
-                   ('brand-payment', 'White-label checkout in green: the payment screen',
-                    '<b>White-label.</b> One colour in, colour maths for the rest.')],
-                  [('ds-board2', 'Design system board: the Confirmo button in 8 states, buttons, line items and payment details',
+    kit.panel(eq([[('mp-green', 'White-label checkout in green: Manual Payment, the amount, address and price breakdown',
+                    '<b>White-label.</b> All hues derived from a single client primary input.'),
+                   ('mp-purple', 'Confirmo checkout: Manual Payment, the amount, address and price breakdown',
+                    '<b>Confirmo.</b> The same screen, in the house colours.')],
+                  [('ds-board3', 'Design system board: the Confirmo button in 8 states, buttons, line items, dialogs, price breakdown and history, payment details, controls',
                     '<b>Design system.</b> The button, its states, and the parts around it.')]],
                  hmax=560)))
 
@@ -267,20 +262,84 @@ CSS = """
 @media (min-width:901px){.cs .cs-facts{grid-template-columns:repeat(var(--nf),auto);justify-content:space-between}}
 /* the live page's annotation rings, on the bets row */
 .cf-rw{position:relative}
-.cring{position:absolute;left:-4%;right:-4%;box-sizing:border-box;border-radius:14px;z-index:6;pointer-events:none;color:rgb(209,37,37);border:2px solid currentColor;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 22%,transparent),inset 0 0 0 1px color-mix(in srgb,currentColor 22%,transparent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cring{color:#FF7A7A}}
-:root[data-theme="dark"] .cring{color:#FF7A7A}
+.cf-rw{--rp:10px}@media (max-width:600px){.cf-rw{--rp:5px}}
+.cring{position:absolute;left:calc(-1 * var(--rp));right:calc(-1 * var(--rp));box-sizing:border-box;border-radius:8px;z-index:6;pointer-events:none;
+  /* a very thin glass slab over the component: clear (no frost), a slight purple tint, a hairline edge that catches the light */
+  background:rgba(96,48,216,.07);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
+.cring::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(115deg,rgba(96,48,216,.42) 0%,rgba(255,255,255,.9) 14%,rgba(96,48,216,.32) 30%,rgba(96,48,216,.28) 70%,rgba(255,255,255,.8) 86%,rgba(96,48,216,.42) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cring{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
+:root[data-theme="dark"] .cring{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
 /* the recap */
 .cf-close .cf-end{font-size:clamp(34px,5vw,68px);line-height:1.05;letter-spacing:-.022em;max-width:20ch}
 .cf-close .cx-stats{--ns:4}
 @media (max-width:860px){.cf-close .cx-stats{grid-template-columns:1fr 1fr}}
 .cf-recap{margin-top:clamp(32px,4vw,56px);max-width:52ch;font-size:clamp(18px,1.6vw,20px);line-height:1.5;color:var(--ink)}
+
+/* v8 prototype: the loop's states beside the one big screen (proto-loop.js), Failed and Support under a divider; no strip, no R and F */
+@media (min-width:761px){
+  .cf-proto .pr.stp .pinfo,.cf-proto .pr.stp .steps,.cf-proto .pr.stp .pbtns{display:none!important}
+  .cf-proto .pr.stp{align-items:center}
+  .cf-pl{grid-column:2;grid-row:1;align-self:center;justify-self:start;max-width:440px;display:flex;flex-direction:column;gap:32px}}
+@media (max-width:760px){
+  .cf-proto .pr.stp .pinfo,.cf-proto .pr.stp .steps{display:none!important}
+  .cf-pl{display:flex;flex-direction:column;gap:24px;padding:32px var(--mb,22px) 0}}
+.cf-pl-list{position:relative;display:flex;flex-direction:column}
+/* the highlight: one soft block that travels to the state in play, as the selected step on Penfold */
+.cf-pl-hl{position:absolute;left:16px;right:0;top:0;height:0;opacity:0;border-radius:14px;pointer-events:none;
+  background:color-mix(in srgb,var(--accent) 7%,transparent);
+  transition:top .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+:root[data-theme="dark"] .cf-pl-hl{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.cf-pl-row{position:relative;z-index:1}
+.cf-pl-row:not(.br)+.cf-pl-row.br{margin-top:33px}   /* the air the divider had, without the divider */
+.cf-pl-row{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:16px 22px 16px 40px;cursor:pointer;
+  border-left:2px solid var(--rule);transition:border-color .36s cubic-bezier(.2,.7,.2,1)}
+.cf-pl-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cf-pl-t{font:600 18px/1.3 Inter,sans-serif;letter-spacing:-.01em;color:var(--soft);transition:color .36s cubic-bezier(.2,.7,.2,1)}
+.cf-pl-b{font:400 15px/1.45 Inter,sans-serif;color:var(--soft);opacity:.8;transition:opacity .36s cubic-bezier(.2,.7,.2,1)}
+.cf-pl-row:hover .cf-pl-t{color:var(--ink)}
+.cf-pl-row.on{border-left-color:var(--accent)}.cf-pl-row.on .cf-pl-t{color:var(--ink)}.cf-pl-row.on .cf-pl-b{opacity:1}
+.cf-pl-div{border:0;border-top:1px solid var(--rule);margin:16px 0 16px 16px}
+.cf-proto .stage{position:relative}
+.cf-proto .pr.stp{position:relative}
+.cf-pl-sb{all:unset;box-sizing:border-box;position:absolute;top:0;right:0;z-index:5;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;
+  border-radius:999px;font:500 13px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;
+  /* purple glass: a see-through accent tint, blurred behind, a light rim */
+  border:1px solid rgba(96,48,216,.22);background:rgba(96,48,216,.08);color:#4a22b8;
+  -webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);transition:background .3s,border-color .3s}
+:root[data-theme="dark"] .cf-pl-sb{background:rgba(192,171,245,.1);border-color:rgba(192,171,245,.28);color:#d6c9fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.cf-pl-sb:hover{background:rgba(96,48,216,.13);border-color:rgba(96,48,216,.32)}
+.cf-pl-sb svg{fill:currentColor;flex:none}.cf-pl-sb svg[fill="none"]{fill:none}
+.cf-pl-sb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cf-sb-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:cfsb 1.6s ease-in-out infinite}
+@keyframes cfsb{50%{opacity:.35}}
+@media (max-width:760px){.cf-pl-sb{position:static;align-self:flex-start}}
+@media (hover:hover){.cf-proto .stage{cursor:none}}
+.cf-idle{position:absolute;z-index:59;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;opacity:0;transition:opacity .5s}
+.cf-idle.on{opacity:1}
+/* ripples on a pond: a ring leaves the centre, widens and fades; the next follows */
+.cf-idle::before,.cf-idle::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;transform:scale(.3);
+  border:1.5px solid rgba(96,48,216,.26);background:rgba(96,48,216,.06)}
+.cf-idle.on::before{animation:cfrip 4.7s infinite,cfripo 4.7s infinite}   /* one ring at a time: 3.6s out, then a 1.1s beat of nothing */
+@keyframes cfrip{0%{transform:scale(.35);animation-timing-function:cubic-bezier(.33,0,.25,1)}75.86%,100%{transform:scale(1.35)}}
+@keyframes cfripo{0%{opacity:0;animation-timing-function:cubic-bezier(.33,0,.25,1)}22.76%{opacity:.5;animation-timing-function:cubic-bezier(.33,0,.25,1)}75.86%,100%{opacity:0}}
+.cf-cur{position:absolute;left:0;top:0;z-index:61;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;opacity:0;
+  background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26);transition:opacity .2s}
+.cf-cur.on{opacity:1}
+.cf-cur.press::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(96,48,216,.3);animation:cfpress .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes cfpress{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.cf-tap{position:absolute;left:0;top:0;z-index:60;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;
+  background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26);will-change:transform,opacity}
 /* the live prototype: the variables its lifted rules read, on the case's palette */
 .cf-proto{--accent:#6030d8;--line:var(--rule);--mut:var(--soft);--h-sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;--h-mono:"IBM Plex Mono",ui-monospace,monospace;--h-key:12px;--h-textW:820px;--paper:#fff}
 :root[data-theme="dark"] .cf-proto{--accent:#c0abf5}
 .cf-proto.protoband .protobox{padding:0!important}
 .cf-protopanel{padding:clamp(24px,6vw,88px) clamp(24px,6vw,88px) clamp(32px,5vw,72px);--sad:#fff;--stp:48%;
-  background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--sad) var(--stp),transparent) 0 2.5px,transparent 2.5px 10px),var(--panel)}
+  background:var(--panel)}
+.cf-proto .tryrow,:root[data-theme="dark"] .cf-proto .tryrow{background:transparent}
 :root[data-theme="dark"] .cf-protopanel{--sad:#7C8188;--stp:10%}
 .cf-proto .tryrow{margin-top:0}
 @media (max-width:760px){.cf-protopanel{padding:24px 0 32px}.cf-proto .protobox{padding:0}
@@ -299,4 +358,4 @@ K.ORDER = [('confirmo-indy' if a == 'confirmo' else a, n) for a, n in K.ORDER]
 K.write_case('confirmo-indy', 'Confirmo · Cesar Garcia', body, tint='#6030d8',
              desc='4x payment success. $135M recovered.',
              css_extra=open(f'{D}/proto/proto.css').read() + CSS, head_extra=HEAD,
-             tail_extra=open(f'{D}/proto/proto.js.html').read())
+             tail_extra=open(f'{D}/proto/proto.js.html').read() + '<script>' + open(f'{D}/proto-loop.js').read() + '</script>')
