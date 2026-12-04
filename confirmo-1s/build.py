@@ -87,11 +87,30 @@ body += kit.section(
         '<b>Network.</b> A single tap triggers 6 events.',
         '<b>Payment.</b> No way back. Of the 9 in 10 payments lost, 8 were lost here.']), 'cs-3 cf-v0')))
 
-# ---------------------------------------------------------------- 2. the answer, up front: the layer (a text-led moment)
+# ---------------------------------------------------------------- the v4 button panel (shown with the layer, section 2)
+def stackrow():
+    """the cxd v4 layout: the button's 3 states stacked beside the screen it lives on, labels on leader lines"""
+    st = (('dock-asleep', 'The button asleep: select token', 'Asleep', 'Says what to pick.'),
+          ('dock-waking', 'The button waking: the converted price, select network', 'Waking', 'Shows the converted price.'),
+          ('dock-live', 'The button live: amount, token and network', 'Live', 'Amount, token and network, in one line.'))
+    lab = lambda h, c, cls='': f'<div class="cf-lab {cls}"><b>{h}</b><span>{c}</span></div>'
+    left = ''.join('<div class="cf-lrow"></div>' for _ in st)   # one caption under the panel now, no leader labels
+    mid = ''.join(f'<figure>{s(n, a)}</figure>' for n, a, h, c in st)
+    return ('<div class="cf-btn"><div class="cf-lcol">' + left + '</div>'
+            f'<div class="cf-stack">{mid}</div>'
+            '<figure class="cf-scr">' + s('v4-breakdown', 'Payment screen with the full price breakdown open above the button')
+            + '</figure><div class="cf-rcol"></div></div>')
+
+# ---------------------------------------------------------------- 2. the answer, up front: the layer, and the v4 button it shows as
 body += kit.section(
     kit.block('I left the backend alone, and designed a layer on top of it.',
-              'The layer holds the buyer’s tap in the front end, and sends it on only when they choose to go on. The backend '
-              'sees the flow it always had.'))
+              'The layer holds the buyer’s tap, and its 6 events, in the front end, and sends it on only when they choose to go '
+              'on. The backend sees the flow it always had.',
+              'The buyer sees one button. Asleep, it says what to pick. Waking, it shows the converted price. Live, it holds '
+              'amount, token and network in one line, in sight to the end, because buyers had been sending wrong amounts and '
+              'wrong tokens.'),
+    kit.panel(stackrow() + '<p class="cf-cap"><b>v4.</b> The button in its 3 states, and the breakdown it opens once the '
+              'buyer has picked.</p>'))
 
 # ---------------------------------------------------------------- 3. the bets on a way back: v1 refused, v2 failed, v3 forward
 body += kit.section(
@@ -109,58 +128,20 @@ body += kit.section(
                    ('hold-next', 'v3: network picked, the token held in the button, Next lit',
                     '<b>v3 · Shipped.</b> Next waits until the buyer goes.')]], hmax=640)))
 
-# ---------------------------------------------------------------- 4. v4: the button, the extra tap, the finished look
-def stackrow():
-    """the cxd v4 layout: the button's 3 states stacked beside the screen it lives on, labels on leader lines"""
-    st = (('dock-asleep', 'The button asleep: select token', 'Asleep', 'Says what to pick.'),
-          ('dock-waking', 'The button waking: the converted price, select network', 'Waking', 'Shows the converted price.'),
-          ('dock-live', 'The button live: amount, token and network', 'Live', 'Amount, token and network, in one line.'))
-    lab = lambda h, c, cls='': f'<div class="cf-lab {cls}"><b>{h}</b><span>{c}</span></div>'
-    left = ''.join('<div class="cf-lrow"></div>' for _ in st)   # one caption under the panel now, no leader labels
-    mid = ''.join(f'<figure>{s(n, a)}</figure>' for n, a, h, c in st)
-    return ('<div class="cf-btn"><div class="cf-lcol">' + left + '</div>'
-            f'<div class="cf-stack">{mid}</div>'
-            '<figure class="cf-scr">' + s('v4-breakdown', 'Payment screen with the full price breakdown open above the button')
-            + '</figure><div class="cf-rcol"></div></div>')
-
 body += kit.section(
     kit.block('v4 kept v3’s flow, and gave it a finished look.',
-              'v4 kept every step and tap of v3, and refined each detail the earlier versions had introduced. The button guided '
-              'the first picks, held the network tap until the buyer chose to go on, and kept amount and token in sight to the '
-              'end, because buyers had been sending wrong amounts and wrong tokens.',
+              'v4 kept every step and tap of v3, and refined each detail the earlier versions had introduced.',
               'v3’s test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
               'came back, the new mechanics stayed. That split the mechanics from the look, so in v4 the look could change on '
               'its own. The purple and yellow frame gave way to a white ground, colour held back except for the timers, and '
-              'the button became the core of Confirmo’s first design system. Working isn’t enough for a payment. It has to look '
-              'like a solid business stands behind it. Within days of v4, success rose from 15% to 27%, and to 43% in key markets.'),
-    kit.panel(stackrow() + '<p class="cf-cap"><b>The button.</b> 3 states while the buyer picks: asleep, waking, live. '
-              'Once they have, it opens the full breakdown.</p>'),
+              'the button became the core of Confirmo’s first design system.'),
     kit.panel(eq([[('mp-green', 'White-label checkout in green: Manual Payment, the amount, address and price breakdown',
                     '<b>White-label.</b> All hues derived from a single client primary input.')],
                   [('ds-live', 'Design system board: the Confirmo button in 8 states, buttons, line items, price breakdown and history, payment details, text, dialogs, controls',
                     '<b>Design system.</b> The button, its states, and the parts around it.')]],
                  hmax=640)))
 
-# ---------------------------------------------------------------- 5. v8.4.1: wallet first and Subscriptions as ONE section (v5 + 2 Subscriptions screens + the prototype)
-body += kit.section(
-    kit.block('Wallet first wouldn’t have needed a back button. It needed the backend.',
-              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It started '
-              'from v5, the checkout I couldn’t ship: connect the wallet, and the token and network are already picked.',
-              'I designed it in under a month with Claude Code. The first AI screens looked finished, but I couldn’t vouch for '
-              'them, so I stepped back to a wireframe. Testers got stuck on a token they had no balance in: Refresh balances '
-              'came from that.'),
-    kit.panel(eq([[('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
-                    '<b>v5.</b> Token and network, already picked.')],
-                  [('wf-2', 'Subscriptions wireframe: confirm the spending limit, with the connection and the plan summary',
-                    '<b>Wireframe.</b> Back from AI, to what I could vouch for.')],
-                  [('subs-wallets', 'Subscriptions: pay using a wallet, MetaMask detected in this browser',
-                    '<b>Subscriptions.</b> The wallet comes first.'),
-                   ('subs-ready', 'Subscriptions: USDC on Ethereum set, Confirm in MetaMask',
-                    '<b>Ready.</b> Token and network set from the balances. One signature covers today and every month.')]],
-                 hmax=560, spacer=0.2328)),   # the air between v5 and Subscriptions, as v7 had it
-    kit.panel('<div class="protoband cf-proto">' + re.sub(r'<p class="hint">.*?</p>|<div class="ctl">.*?</div>', '', open(f'{D}/proto/proto.html').read(), flags=re.S) + '</div>', cls='cf-protopanel'))
-
-# ---------------------------------------------------------------- 7. the recap: the climb, on one chart
+# ---------------------------------------------------------------- 5. the result: v4's rise, and the climb on one chart
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
 RUNGS = ((9, 11, 'base', 'v0 · When I arrived'), (12, 16, 'step', 'v2 · Breadcrumbs'), (15, 24, 'step', 'v3 · Next'),
          (27, 43, 'out', 'v4 · Final look'))
@@ -170,11 +151,36 @@ growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by
                     for a, k, c, t in RUNGS) + '</div>'
           '<p class="cf-key"><span><i class="all"></i>Globally</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
-    kit.block('The back button never shipped. The fix did.',
+    kit.block('Within days of v4, success rose to 27%, and to 43% in key markets.',
+              'Working isn’t enough for a payment. It has to look like a solid business stands behind it.',
               'Success is the share of payments that reached the checkout and went through. It climbed with every release, on '
-              'a backend that never changed.',
-              'Users never needed to go back. They needed not to be pushed.'),
-    kit.panel(growth, cls='cf-bare'), cls='cs-last')
+              'a backend that never changed.'),
+    kit.panel(growth, cls='cf-bare'))
+
+# ---------------------------------------------------------------- 6. wallet first and Subscriptions, ONE section (v5 + 2 Subscriptions screens + the prototype)
+body += kit.section(
+    kit.block('Wallet first wouldn’t have needed a back button. It needed the backend.',
+              'That left the order: how to pay still came last. v5 put it first: connect the wallet, and the token and network '
+              'are already picked. It never shipped, but Subscriptions, Confirmo’s first new product in almost a decade, '
+              'launched with Circle and Solana, started from it.',
+              'I designed it in under a month with Claude Code. The first AI screens looked finished, but I couldn’t vouch for '
+              'them, so I stepped back to a wireframe. Testers got stuck on a token they had no balance in: Refresh balances '
+              'came from that.'),
+    kit.panel(eq([[('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
+                    '<b>v5.</b> Token and network, already picked.')],
+                  [('subs-wallets', 'Subscriptions: pay using a wallet, MetaMask detected in this browser',
+                    '<b>Subscriptions.</b> The wallet comes first.'),
+                   ('subs-ready', 'Subscriptions: USDC on Ethereum set, Confirm in MetaMask',
+                    '<b>Ready.</b> Token and network set from the balances. One signature covers today and every month.')]],
+                 hmax=560, spacer=0.2328)),   # the air between v5 and Subscriptions, as v7 had it
+    kit.panel('<div class="protoband cf-proto">' + re.sub(r'<p class="hint">.*?</p>|<div class="ctl">.*?</div>', '', open(f'{D}/proto/proto.html').read(), flags=re.S) + '</div>', cls='cf-protopanel'))
+
+# ---------------------------------------------------------------- 7. the close: a recap, type-led
+body += kit.section(
+    kit.block('The back button never shipped. The fix did.',
+              'A layer the backend never saw. A button that waited for the buyer. A finished look that made it safe to pay. '
+              'Each release built on the last, and Subscriptions started from v5, the one I couldn’t ship.',
+              'Users never needed to go back. They needed not to be pushed.'), cls='cs-last')
 
 # ---------------------------------------------------------------- styles and scripts
 CSS = """
