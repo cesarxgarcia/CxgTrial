@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v8.1'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+K.VERSION = 'v8.2'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -34,9 +34,9 @@ def eq(groups, hmax, cls='', spacer=0, match=None):
         w, h = size(n)
         img = s(n, a)
         if n in RINGS:
-            x, y, d = RINGS[n]
-            img = (f'<div class="cf-rw">{img}<span class="cring" style="left:{x * 100:.1f}%;top:{y * 100:.1f}%;'
-                   f'width:{d * 100:.1f}%"></span></div>')
+            y0, y1 = RINGS[n]
+            img = (f'<div class="cf-rw">{img}<span class="cring" style="top:{y0 * 100:.1f}%;'
+                   f'height:{(y1 - y0) * 100:.1f}%"></span></div>')
         return f'<figure style="flex:{w / h:.4f} 1 0%">{img}<figcaption>{c}</figcaption></figure>'
     gn = len(items) - 1 + (len(groups) - 1 if spacer else 0)   # gaps, the spacer counts as one more item
     mw = (f';max-width:calc({match[1]}px * {ar(match[0]):.4f} + {sum(len(g) for g in match[0]) - 1} * var(--g))'
@@ -45,7 +45,8 @@ def eq(groups, hmax, cls='', spacer=0, match=None):
     return (f'<div class="cf-eq {cls}" style="--sum:{total:.4f};--gn:{gn};--hm:{hmax}px{mw}">'
             + sp.join('<div class="cf-grp">' + ''.join(f(*i) for i in g) + '</div>' for g in groups) + '</div>')
 
-RINGS = {'y-back': (0.062, 0.095, 0.17), 'bc-wallet': (0.386, 0.711, 0.19), 'hold-next': (0.85, 0.864, 0.22)}
+# the live ring's stroke, drawn edge to edge around the whole component, with room: (top, bottom) as a share of height
+RINGS = {'y-back': (0.054, 0.136), 'bc-wallet': (0.658, 0.766), 'hold-next': (0.786, 0.942)}
 
 # ---------------------------------------------------------------- top: the synopsis, v4 in all its glory
 body = K.top(
@@ -266,7 +267,7 @@ CSS = """
 @media (min-width:901px){.cs .cs-facts{grid-template-columns:repeat(var(--nf),auto);justify-content:space-between}}
 /* the live page's annotation rings, on the bets row */
 .cf-rw{position:relative}
-.cring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);box-sizing:border-box;border-radius:50%;z-index:6;pointer-events:none;color:rgb(209,37,37);border:2px solid currentColor;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 22%,transparent),inset 0 0 0 1px color-mix(in srgb,currentColor 22%,transparent)}
+.cring{position:absolute;left:-4%;right:-4%;box-sizing:border-box;border-radius:14px;z-index:6;pointer-events:none;color:rgb(209,37,37);border:2px solid currentColor;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 22%,transparent),inset 0 0 0 1px color-mix(in srgb,currentColor 22%,transparent)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cring{color:#FF7A7A}}
 :root[data-theme="dark"] .cring{color:#FF7A7A}
 /* the recap */
