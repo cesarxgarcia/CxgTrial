@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = None   # indy3: stamp hidden on this page, his call 2-12-04 (16 crit flags)
+K.VERSION = None   # indy4 (indy2 lede back, no crit run); indy3: stamp hidden on this page, his call 2-12-04 (16 crit flags)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -45,8 +45,10 @@ body = K.top(
     '4x payment success.<br>$135M recovered.',
     'Confirmo processes crypto payments for merchants. $750M a year reached its checkout, and 9 in 10 payments failed, '
     'on a backend nobody could touch. One tap locked buyers in, with no way back. I designed a layer in the front end that '
-    'let them choose when to go on, and a checkout around one button. Payment success rose 4x in key markets and 3x '
-    'overall: $135M more a year. The ideal order, wallet first, became Confirmo’s next product, Subscriptions.',
+    'let them choose when to go on, and a checkout around one button. Payment success, the share of payments that '
+    'reached the checkout and went through, rose 4x in key markets, from 11% to 43%, and 3x overall, from 9% to 27%: '
+    'from $68M to $203M a year. The ideal order, wallet first, needed the backend, so it became the base of Confirmo’s '
+    'next product, Subscriptions.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 hero = (eq([[('desktop', 'Final checkout on desktop: the payment screen, wider, with the details on a tinted panel',
@@ -98,8 +100,7 @@ body += kit.section(
               'The layer lives in the front end. It holds the buyer’s tap, and sends it on only when they choose to go on, so '
               'the backend sees the flow it always had. My concept, built by our 3 front-end engineers. Around it, one button '
               'came to carry the whole checkout.',
-              'Payment success, the share of payments that reached the checkout and went through, climbed with every release, on '
-              'a backend that never changed: from 9% to 27% globally, and from 11% to 43% in our 2 key markets.'),
+              'Every release climbed, on a backend that never changed.'),
     kit.panel(kit.fig(zip([s('v4-token', 'Final checkout: select token, the button asks for a token'),
                            s('v4-network', 'Final checkout: select network, the button shows the converted price'),
                            s('v4-payment', 'Final checkout: payment screen, the total held in the button')], [
