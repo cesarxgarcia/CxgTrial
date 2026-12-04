@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = '3p2'
+K.VERSION = '3p3'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -44,7 +44,7 @@ def eq(groups, hmax, cls='', spacer=0, match=None):
 body = K.top(
     '4x payment success.<br>$135M recovered.',
     'Confirmo processes crypto payments for merchants. $750M a year reached its checkout, on a backend nobody could touch. '
-    'I redesigned the flow on top of it. Payment success rose 4x in key markets, from 11% to 43%, and 3x overall, '
+    'I redesigned the flow on top of it. Payment success, the share of payments that reached the checkout and went through, rose 4x in key markets, from 11% to 43%, and 3x overall, '
     'from 9% to 27%: successful payments grew from $68M to $203M a year.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
@@ -77,8 +77,8 @@ body += kit.section(
     kit.block('One tap fired 6 events, and none could be undone.',
               'The flow had 3 steps: pick a token and a network, pay, see the result. Nothing in it looked wrong enough to '
               'explain the numbers. Of the payments that reached the checkout, 9 in 10 failed: $682M of $750M a year.',
-              'The trouble was the network tap. It locked the rate, made the invoice, linked an address and pushed the buyer '
-              'on to pay. Problems stacked from there: stuck with a wrong pick, or stuck paying in a way they didn’t want, '
+              'The trouble was the network tap. It saved the token and network, locked the rate, made the invoice, linked an '
+              'address to it, pushed the buyer on to pay and showed them the address. Problems stacked from there: stuck with a wrong pick, or stuck paying in a way they didn’t want, '
               'or couldn’t. Some paid anyway, with the wrong token or the wrong amount. Most left.'),
     kit.panel(kit.fig(zip([s('v0-token', 'Original checkout: Pay with, a list of tokens'),
                            s('v0-network', 'Original checkout: select network to send USD Coin'),
@@ -141,7 +141,8 @@ body += kit.section(
               'I held colour back, except for the timers: an expired rate meant a lost payment. The brand’s purple and yellow '
               'frame gave way to a white ground, and the button became the core of Confirmo’s first design system: 20+ '
               'screens, kept small by reusing first. That release took success from 15% to 27%, and from 24% to 43% in key '
-              'markets.'),
+              'markets. It all shipped as one release, so I can’t split the jump between its parts. At those rates, moving the '
+              'needle mattered more than knowing what moved it.'),
     kit.panel(stackrow()),
     kit.panel(eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
                     '<b>Timers.</b> The one place colour shouts: a warning on top, red under the button. I traded '
@@ -164,8 +165,7 @@ growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by
           '<p class="cf-key"><span><i class="all"></i>Globally</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
     kit.block('The backend never changed. Success tripled anyway.',
-              'Success is the share of payments that reached the checkout and went through. Across 3 releases, the first '
-              'fixes, the forward button and the checkout built around it, it rose from 9% to 27% globally, and from 11% '
+              'Across 3 releases, the first fixes, the forward button and the checkout built around it, success rose from 9% to 27% globally, and from 11% '
               'to 43% in our 2 key markets.',
               'On the same $750M a year, completed payments grew from $68M to $203M: $135M more.'),
     kit.panel(growth, cls='cf-bare'), cls='cs-last')
