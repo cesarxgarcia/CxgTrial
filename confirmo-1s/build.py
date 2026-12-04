@@ -124,20 +124,22 @@ def stackrow():
             + '</figure><div class="cf-rcol"></div></div>')
 
 body += kit.section(
-    kit.block('v4 gave the flow a finished look. In payments, polish is trust.',
+    kit.block('v4 kept v3’s flow, and gave it a finished look.',
+              'v4 kept every step and tap of v3, and refined each detail the earlier versions had introduced. The button guided '
+              'the first picks, held the network tap until the buyer chose to go on, and kept amount and token in sight to the '
+              'end, because buyers had been sending wrong amounts and wrong tokens.',
               'v3’s test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
-              'came back, the new mechanics stayed. Working isn’t enough for a payment. It has to look like a solid business '
-              'stands behind it.',
-              'So v4 finished every detail the earlier versions had started: a white ground, colour only for the timers, a '
-              'button that says what to pick and keeps the amount in sight, and Confirmo’s first design system. Within days, '
-              'success rose from 15% to 27%, and to 43% in key markets.'),
+              'came back, the new mechanics stayed. That split the mechanics from the look, so in v4 the look could change on '
+              'its own. The purple and yellow frame gave way to a white ground, colour held back except for the timers, and '
+              'the button became the core of Confirmo’s first design system. Working isn’t enough for a payment. It has to look '
+              'like a solid business stands behind it. Within days of v4, success rose from 15% to 27%, and to 43% in key markets.'),
     kit.panel(stackrow() + '<p class="cf-cap"><b>The button.</b> 3 states while the buyer picks: asleep, waking, live. '
               'Once they have, it opens the full breakdown.</p>'),
     kit.panel(eq([[('mp-green', 'White-label checkout in green: Manual Payment, the amount, address and price breakdown',
                     '<b>White-label.</b> All hues derived from a single client primary input.')],
-                  [('ds-board3', 'Design system board: the Confirmo button in 8 states, buttons, line items, dialogs, price breakdown and history, payment details, controls',
+                  [('ds-live', 'Design system board: the Confirmo button in 8 states, buttons, line items, price breakdown and history, payment details, text, dialogs, controls',
                     '<b>Design system.</b> The button, its states, and the parts around it.')]],
-                 hmax=800)))
+                 hmax=640)))
 
 # ---------------------------------------------------------------- 5. v8.4.1: wallet first and Subscriptions as ONE section (v5 + 2 Subscriptions screens + the prototype)
 body += kit.section(
