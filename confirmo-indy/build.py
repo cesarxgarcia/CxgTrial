@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v8.2'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+K.VERSION = 'v8.3'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -56,11 +56,11 @@ body = K.top(
     'rose 4x in key markets, from 11% to 43%, and 3x overall, from 9% to 27%: $135M more a year, on the same $750M.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
-hero = (eq([[('desktop', 'Final checkout on desktop: the payment screen, wider, with the details on a tinted panel',
-              '<b>Desktop.</b> The payment, wider.')],
-            [('v4-processing', 'Final checkout: processing, the payment history live under the button',
-              '<b>Processing.</b> Every step in sight.'),
-             ('v4-paid', 'Final checkout: Paid, with the payment history', '<b>Paid.</b> Safe to close.')]],
+hero = (eq([[('hero-network', 'Final checkout: Select network, the token held in the button until the buyer goes on',
+               '<b>Network.</b> The pick waits in the button.'),
+              ('hero-manual', 'Final checkout: Manual Payment, the amount, address and price breakdown above the button',
+               '<b>Payment.</b> Address and total, together.'),
+              ('hero-paid', 'Final checkout: Paid, with the payment history', '<b>Paid.</b> Safe to close.')]],
            hmax=560, cls='cf-hero2')
         + '<p class="cf-cap">The checkout as it shipped. <a href="https://confirmo.com/resources/demo">Live demo at '
           'confirmo.com</a></p>')
