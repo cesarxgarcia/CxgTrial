@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'indy1'
+K.VERSION = 'indy2'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -43,9 +43,9 @@ def eq(groups, hmax, cls='', spacer=0, match=None):
 # ---------------------------------------------------------------- top: the synopsis, v4 in all its glory
 body = K.top(
     '4x payment success.<br>$135M recovered.',
-    'Confirmo processes crypto payments for merchants. $750M a year reached its checkout, on a backend nobody could touch, '
-    'and 9 in 10 payments failed. I built a layer in the front end that held the buyer’s tap until they chose to go on, '
-    'and a checkout around one button. Payment success, the share of payments that reached the checkout and went through, '
+    'Confirmo processes crypto payments for merchants. $750M a year reached its checkout, and 9 in 10 payments failed, '
+    'on a backend nobody could touch. One tap locked buyers in, with no way back. I designed a layer in the front end that '
+    'let them choose when to go on, and a checkout around one button. Payment success, the share of payments that reached the checkout and went through, '
     'rose 4x in key markets, from 11% to 43%, and 3x overall, from 9% to 27%: from $68M to $203M a year. The ideal order, '
     'wallet first, needed the backend, so it became the base of Confirmo’s next product, Subscriptions.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
@@ -83,7 +83,7 @@ body += kit.section(
                            s('v0-payment', 'Original checkout: payment screen with the total, a QR code, the address and Pay from wallet, all on one screen')], [
         '<b>Token.</b> One tap moves on.',
         '<b>Network.</b> One tap fires all 6 events.',
-        '<b>Payment.</b> No way back. 8 in 10 payments were lost here.']), 'cs-3 cf-v0')))
+        '<b>Payment.</b> No way back. Of the 9 in 10 payments lost, 8 were lost here.']), 'cs-3 cf-v0')))
 
 # ---------------------------------------------------------------- 2. the answer: the layer, v4, before and after, the chart
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
@@ -95,12 +95,11 @@ growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by
                     for a, k, c, t in RUNGS) + '</div>'
           '<p class="cf-key"><span><i class="all"></i>Globally</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
-    kit.block('I couldn’t touch the backend, so I built a layer on top of it.',
+    kit.block('I couldn’t touch the backend, so I designed a layer on top of it.',
               'The layer lives in the front end. It holds the buyer’s tap, and sends it on only when they choose to go on, so '
               'the backend sees the flow it always had. My concept, built by our 3 front-end engineers. Around it, one button '
               'came to carry the whole checkout.',
-              'Release by release, success rose from 9% to 27% globally, and from 11% to 43% in our 2 key markets. On the same '
-              '$750M a year, completed payments grew from $68M to $203M: $135M more.'),
+              'Every release climbed, on a backend that never changed.'),
     kit.panel(kit.fig(zip([s('v4-token', 'Final checkout: select token, the button asks for a token'),
                            s('v4-network', 'Final checkout: select network, the button shows the converted price'),
                            s('v4-payment', 'Final checkout: payment screen, the total held in the button')], [
@@ -143,15 +142,15 @@ def stackrow():
             '<div class="cf-rcol">' + lab('Drawer control', 'Opens the full breakdown.', 'r') + '</div></div>')
 
 body += kit.section(
-    kit.block('The forward button grew to carry the whole checkout, in a finished look.',
+    kit.block('The forward button took on 3 jobs, and carried the whole checkout.',
               'In v4 the button took on 3 jobs. It guided the first picks, absorbed the push, and kept amount and token in '
               'sight to the end, because buyers had been sending wrong amounts and wrong tokens. It costs one more tap, and '
               'traps fewer. First-time buyers got stuck less, and repeat buyers learned the move.',
               'v3’s test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
               'came back, the new mechanics stayed. That split the mechanics from the look, so in v4 the look could change on '
               'its own. The purple and yellow frame gave way to a white ground, colour held back except for the timers, and '
-              'the button became the core of Confirmo’s first design system. Within days, success rose from 15% to 27%. '
-              'Working isn’t enough for a payment. It has to look like a solid business stands behind it.'),
+              'the button became the core of Confirmo’s first design system. Working isn’t enough for a payment. It has to look '
+              'like a solid business stands behind it. Within days of v4, success rose from 15% to 27%.'),
     kit.panel(stackrow()),
     kit.panel(eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
                     '<b>Timers.</b> The one place colour shouts. I traded restraint for assurance.')],
@@ -163,7 +162,7 @@ body += kit.section(
 body += kit.section(
     kit.block('The real answer to the order was wallet first. It gave Subscriptions a head start.',
               'v5 put the last pick first. Connect the wallet, and the most used token with enough to cover the price is '
-              'already loaded, with its network. 4 steps become 2, with nothing to go back to. The checkout needed the '
+              'already loaded, with its network. Nothing to pick, nothing to go back to. The checkout needed the '
               'backend for it, so it never shipped there.',
               'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana, and built '
               'wallet first from day one. I designed it in under a month, with Claude Code from the PRD to the first '
