@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = '3p3'
+K.VERSION = '3p4'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -141,8 +141,7 @@ body += kit.section(
               'I held colour back, except for the timers: an expired rate meant a lost payment. The brand’s purple and yellow '
               'frame gave way to a white ground, and the button became the core of Confirmo’s first design system: 20+ '
               'screens, kept small by reusing first. That release took success from 15% to 27%, and from 24% to 43% in key '
-              'markets. It all shipped as one release, so I can’t split the jump between its parts. At those rates, moving the '
-              'needle mattered more than knowing what moved it.'),
+              'markets.'),
     kit.panel(stackrow()),
     kit.panel(eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
                     '<b>Timers.</b> The one place colour shouts: a warning on top, red under the button. I traded '
