@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = None   # indy5; indy4 (indy2 lede back, no crit run); indy3: stamp hidden on this page, his call 2-12-04 (16 crit flags)
+K.VERSION = None   # indy6; indy5; indy4 (indy2 lede back, no crit run); indy3: stamp hidden on this page, his call 2-12-04 (16 crit flags)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -139,12 +139,13 @@ body += kit.section(
     kit.block('The forward button took on 3 jobs, and carried the whole checkout.',
               'In v4 the button took on 3 jobs. It guided the first picks, held the network tap until the buyer chose to go '
               'on, and kept amount and token in sight to the end, because buyers had been sending wrong amounts and wrong tokens. It costs one more tap, and '
-              'traps fewer. First-time buyers got stuck less, and repeat buyers learned the move.',
+              'traps fewer. First-time buyers got stuck less, and repeat buyers learned the move. '
+              'Within days of v4, success rose from 15% to 27%, and to 43% in key markets.',
               'v3’s test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
               'came back, the new mechanics stayed. That split the mechanics from the look, so in v4 the look could change on '
               'its own. The purple and yellow frame gave way to a white ground, colour held back except for the timers, and '
               'the button became the core of Confirmo’s first design system. Working isn’t enough for a payment. It has to look '
-              'like a solid business stands behind it. Within days of v4, success rose from 15% to 27%, and to 43% in key markets.'),
+              'like a solid business stands behind it.'),
     kit.panel(stackrow()),
     kit.panel(eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
                     '<b>Timers.</b> The one place colour shouts. I traded restraint for assurance.')],
@@ -167,13 +168,9 @@ body += kit.section(
               'script: internal users and a merchant picked a token they had no balance in, and got stuck. Refresh balances '
               'came from that, before launch. Subscriptions shipped on everything the checkout had learned.'),
     kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment, token and chain from the wallet’s balances',
-                    '<b>Wireframe.</b> Token and chain, from the PRD.'),
-                   ('wf-3', 'Subscriptions wireframe: subscription activated, with the summary',
-                    '<b>Wireframe.</b> Activated.')],
+                    '<b>Wireframe.</b> Token and chain, from the PRD.')],
                   [('subs-hifi', 'Subscriptions as shipped: choose a token and network, with Refresh balances',
-                    '<b>Shipped.</b> Refresh balances, from testing.'),
-                   ('subs-done', 'Subscriptions as shipped: subscription activated, charged in USDC on Ethereum',
-                    '<b>Shipped.</b> Activated.')]],
+                    '<b>Shipped.</b> Refresh balances, from testing.')]],
                  hmax=560, spacer=0.2328)),
     kit.panel(eq([[('wallet-1', 'v5, the wallet-first checkout: select a wallet first, MetaMask and Trust Wallet detected',
                     '<b>v5.</b> The wallet comes first.'),
