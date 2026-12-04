@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'pf1'
+K.VERSION = 'pf2'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -77,7 +77,7 @@ body += kit.section(
     kit.block('I found 78 problems. None was bigger than a missing back button.',
               'In week 1 I audited the checkout’s 20+ screens and its analytics. In week 2 I ran workshops with Sales, '
               'Engineering, Product and Support, and went through the support tickets with the Support team.',
-              'The flow had 3 steps: pick a token and network, pay, see the outcome. One network tap fired 6 events, and none '
+              'The flow went token, network, payment. One network tap fired 6 events, and none '
               'could be undone: it locked the pick and pushed the buyer on to pay. No do-overs. Being pushed felt like a scam, '
               'and a wrong pick left two choices: pay in a token you didn’t want, or leave. Some paid anyway, with the wrong '
               'token or the wrong amount.'),
@@ -90,10 +90,13 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 3. no back button; breadcrumbs fail
 body += kit.section(
-    kit.block('A back button needed the backend. Breadcrumbs made it worse.',
-              'By the payment screen, the backend had already made the invoice, so going back was out. In its place I tried '
-              'breadcrumbs: the steps ahead, on screen, so moving on would feel deliberate. It made things worse. The step '
-              'buyers wanted to return to was now right there, and it became the favourite target for rage clicks.'),
+    kit.block('A back button needed the backend. Breadcrumbs failed in its place.',
+              'By the payment screen, the backend had already made the invoice, so going back was out. My first release '
+              'shipped the audit fixes that stayed in the front end, and every release went to our 2 key markets first. '
+              'Success rose from 9% to 12%.',
+              'In place of the back button, that release tried breadcrumbs: the steps ahead, on screen, so moving on would '
+              'feel deliberate. They failed. The step buyers wanted to return to was now right there, and it became the '
+              'favourite target for rage clicks. Going back wasn’t the problem. Being pushed was.'),
     kit.panel(kit.fig(zip([s('bc-token', 'Breadcrumbs version: select token, steps 1 to 3 at the bottom'),
                            s('bc-network', 'Breadcrumbs version: select network, step 1 ticked'),
                            s('bc-wallet', 'Breadcrumbs version: pay from wallet, steps 1 and 2 ticked')], [
@@ -117,46 +120,55 @@ def stackrow():
             '<div class="cf-rcol">' + lab('Drawer control', 'Opens the full breakdown.', 'r') + '</div></div>')
 
 body += kit.section(
-    kit.block('So I built a forward button. It holds the pick until the buyer commits.',
+    kit.block('So I designed a forward button. It holds the pick until the buyer commits.',
               'A network tap now only selects. The button holds the pick in the front end, shows the converted price, and '
               'moves on only when the buyer taps it. Only then does the backend hear of it, and it sees the flow it always '
               'had. Our 3 front-end engineers built it. It costs one more tap, and traps fewer.',
               'Buyers could still get stuck after moving on. I weighed a warning before that step, and chose not to: it would '
               'alarm the many who never hit trouble. The few who did could now see where they went wrong, and get it right '
-              'the next time. Before, even that was hard.'),
-    kit.panel(stackrow()))
+              'the next time. Before, even that was hard.',
+              'The next release built the whole checkout around the button. It changes as the buyer picks, and keeps the total '
+              'in sight to the end, against wrong payments. It became the core of Confirmo’s first design system: 20+ screens, '
+              'kept small by reusing first.'),
+    kit.panel(stackrow()),
+    kit.panel(eq([[('ds-board2', 'Design system board: the Confirmo button in 8 states, buttons, line items and payment details',
+                    '<b>Design system.</b> The button’s 8 states, from first tap to paid, and the parts around it.')]],
+                 hmax=560)))
 
 # ---------------------------------------------------------------- 5. the order: wallet first, the problem the checkout couldn't fix
 body += kit.section(
-    kit.block('The right order needed the backend too. Confirmo’s next product started from it.',
+    kit.block('The right order needed the backend too. I designed Confirmo’s next product around it.',
               'Ask how the buyer pays first, and the rest falls into place. Connect the wallet, and it already knows the '
-              'balances: the most used token with enough to cover the price comes preselected. 4 steps become 2, with nothing '
-              'to go back to. The checkout couldn’t have it without the backend. Subscriptions, Confirmo’s first new '
-              'product in almost a decade, launched with Circle and Solana, was built wallet first from day one.'),
+              'balances: the most used token with enough to cover the price comes preselected, with its network. Nothing to '
+              'pick, nothing to go back to. The checkout couldn’t have it without the backend.',
+              'Subscriptions could. It was Confirmo’s first new product in almost a decade, launched with Circle and Solana, '
+              'and I designed it wallet first, in under a month, with Claude Code from the PRD to the first wireframes. '
+              'Testing the prototype with internal users and a merchant caught a balance edge case before launch. The '
+              'prototype below runs the whole flow.'),
     kit.panel(eq([[('wallet-2', 'Wallet-first checkout design: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
                     '<b>The checkout, wallet first.</b> Designed, never shipped: token and network already picked.')],
                   [('subs-wallets', 'Subscriptions: pay using a wallet, MetaMask detected in this browser',
                     '<b>Subscriptions.</b> The wallet comes first.'),
                    ('subs-ready', 'Subscriptions: USDC on Ethereum set, Confirm in MetaMask',
                     '<b>Ready.</b> Token and network set from the balances.')]],
-                 hmax=560, spacer=0.2328)))
+                 hmax=560, spacer=0.2328)),
+    kit.panel('<div class="protoband cf-proto">' + open(f'{D}/proto/proto.html').read() + '</div>', cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 6. the close: the climb, on one chart
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
-RUNGS = ((9, 11, 'base', 'v0 · When I arrived'), (12, 16, 'step', 'v2 · Breadcrumbs'), (15, 24, 'step', 'v3 · Forward button'),
-         (27, 43, 'out', 'v4'))
-growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by release. v0, when I arrived: 9% globally, '
-          '11% key markets. v2, breadcrumbs: 12% and 16%. v3, forward button: 15% and 24%. v4: 27% and 43%.">'
+RUNGS = ((9, 11, 'base', 'When I arrived'), (12, 16, 'step', 'First fixes'), (15, 24, 'step', 'Forward button'),
+         (27, 43, 'out', 'Full checkout'))
+growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by release. When I arrived: 9% globally, '
+          '11% key markets. First fixes: 12% and 16%. Forward button: 15% and 24%. Checkout built around the button: 27% and 43%.">'
           + ''.join(f'<div class="g {c}"><div class="bars">{bar(a, "all")}{bar(k, "key")}</div><p>{t}</p></div>'
                     for a, k, c, t in RUNGS) + '</div>'
           '<p class="cf-key"><span><i class="all"></i>Globally</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
     kit.block('The backend never changed. Success tripled anyway.',
-              'Success is the share of payments that reached the checkout and went through. Release by release, with the '
-              'other fixes from the audit, it rose from 9% to 27% globally, past the 24% crypto industry average, and from '
-              '11% to 43% in our 2 key markets, which got every release first.',
-              'On the same $750M a year, completed payments grew from $68M to $203M: $135M more. Support tickets about '
-              'getting stuck fell, mirroring the rise.'),
+              'Success is the share of payments that reached the checkout and went through. Across 3 releases, the first '
+              'fixes, the forward button and the checkout built around it, it rose from 9% to 27% globally, past the 24% '
+              'crypto industry average, and from 11% to 43% in our 2 key markets.',
+              'On the same $750M a year, completed payments grew from $68M to $203M: $135M more.'),
     kit.panel(growth, cls='cf-bare'), cls='cs-last')
 
 # ---------------------------------------------------------------- styles and scripts
