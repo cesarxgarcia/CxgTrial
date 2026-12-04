@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, re, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v8.4.1'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+K.VERSION = 'v8.5'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -52,8 +52,9 @@ RINGS = {'v1-wf': (125, 230), 'bc-wallet': (1160, 1332), 'hold-next': (1017, 124
 # ---------------------------------------------------------------- top: the synopsis, v4 in all its glory
 body = K.top(
     '4x payment success.<br>$135M recovered.',
-    'Confirmo processes crypto payments, and 9 in 10 failed at checkout. I redesigned it around one button. Success rose '
-    '4x in key markets, from 11% to 43%, and 3x overall, from 9% to 27%: $135M more a year, on the same $750M.',
+    'Confirmo processes crypto payments for merchants. 9 in 10 failed at its checkout, on a backend nobody could touch. '
+    'I designed a layer in the front end that let buyers choose when to go on, and a checkout around one button. Success '
+    'rose 4x in key markets, from 11% to 43%, and 3x overall, from 9% to 27%: $135M more a year, on the same $750M.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 hero = (eq([[('hero-network', 'Final checkout: Select network, the token held in the button until the buyer goes on',
@@ -86,15 +87,20 @@ body += kit.section(
         '<b>Network.</b> A single tap triggers 6 events.',
         '<b>Payment.</b> No way back. Of the 9 in 10 payments lost, 8 were lost here.']), 'cs-3 cf-v0')))
 
-# ---------------------------------------------------------------- 2. the layer, then the bets on a way back: v1 refused, v2 failed, v3 forward
+# ---------------------------------------------------------------- 2. the answer, up front: the layer (a text-led moment)
+body += kit.section(
+    kit.block('I left the backend alone, and designed a layer on top of it.',
+              'The layer holds the buyer’s tap in the front end, and sends it on only when they choose to go on. The backend '
+              'sees the flow it always had.'))
+
+# ---------------------------------------------------------------- 3. the bets on a way back: v1 refused, v2 failed, v3 forward
 body += kit.section(
     kit.block('I couldn’t give users a back button, so I gave them a forward button.',
-              'I left the backend alone, and designed a layer on top of it. It holds the buyer’s tap, and its 6 events, '
-              'until they choose to go on.',
-              'v1 was a wireframe of 59 fixes. Most were approved, but not the back button: it needed the backend. v2 shipped '
-              'the rest, and success rose from 9% to 12%.',
-              'For a way back, I tried breadcrumbs. They failed: users got a new target to rage click. The clue: '
-              'going back wasn’t the problem. Being pushed was. So v3 added Next, and success rose to 15%.'),
+              'v1 was a wireframe of 59 fixes. Most were approved. The back button wasn’t: it needed the backend.',
+              'v2 shipped the rest, and success rose from 9% to 12%. In place of the back button, I tried breadcrumbs. They '
+              'failed: users got a new target to rage click, and crumb 2 was the favourite. My mistake, and the clue: going '
+              'back wasn’t the problem. Being pushed was.',
+              'So v3 added Next. A network tap only selects, and the buyer moves on when ready. Success rose to 15%.'),
     kit.panel(eq([[('v1-wf', 'v1, the wireframe: payment details, with a back arrow top left',
                     '<b>v1 · Refused.</b> A back arrow, after the invoice existed.'),
                    ('bc-wallet', 'v2, breadcrumbs: pay from wallet, steps 1 and 2 ticked',
@@ -140,10 +146,13 @@ body += kit.section(
     kit.block('Wallet first wouldn’t have needed a back button. It needed the backend.',
               'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It started '
               'from v5, the checkout I couldn’t ship: connect the wallet, and the token and network are already picked.',
-              'I designed it in under a month with Claude Code. Testers got stuck on a token they had no balance in: Refresh '
-              'balances came from that.'),
+              'I designed it in under a month with Claude Code. The first AI screens looked finished, but I couldn’t vouch for '
+              'them, so I stepped back to a wireframe. Testers got stuck on a token they had no balance in: Refresh balances '
+              'came from that.'),
     kit.panel(eq([[('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
                     '<b>v5.</b> Token and network, already picked.')],
+                  [('wf-2', 'Subscriptions wireframe: confirm the spending limit, with the connection and the plan summary',
+                    '<b>Wireframe.</b> Back from AI, to what I could vouch for.')],
                   [('subs-wallets', 'Subscriptions: pay using a wallet, MetaMask detected in this browser',
                     '<b>Subscriptions.</b> The wallet comes first.'),
                    ('subs-ready', 'Subscriptions: USDC on Ethereum set, Confirm in MetaMask',

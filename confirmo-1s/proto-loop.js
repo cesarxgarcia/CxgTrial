@@ -11,7 +11,7 @@
     ['Select wallet','The buyer connects the wallet they pay from.',[1],1],
     ['Pick token and network','Only what the wallet holds, sorted by balance. Refresh if a top-up hasn’t shown yet.',[2,3],2],
     ['Preview and confirm','A calm beat to check, then commit. Trust, before speed.',[4],4],
-    ['Confirming, then paid','The wallet signs, and the buyer goes back to the merchant.',[5,6],5],
+    ['Confirming, then paid','The wallet signs, and the buyer goes back to the merchant.',[5,6],6],
     ['Failed','Try again loads the same selection, and retries it.',[7],7],
     ['Support','Tap Email.',[8],8]
   ];
