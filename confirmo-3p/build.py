@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = '3p1'
+K.VERSION = '3p2'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -124,20 +124,34 @@ body += kit.section(
               'This is the layer. A network tap now only selects: the front end saves it, and a button asks the buyer to '
               'confirm. On that second tap, the front end sends the saved one to the backend, which sees the flow it always '
               'had. Our 3 front-end engineers built it. It costs one more tap, and traps fewer. Success rose to 15%.',
-              'It didn’t bring a way back: once on the payment screen, a buyer was still there for good. But first-time '
-              'buyers got stuck less, and repeat buyers learned the move. For them, it worked very well.'),
-    kit.panel(stackrow()))
+              'It didn’t fix the order or bring a way back: both needed the backend, and once on the payment screen a buyer '
+              'was still there for good. But no pick locked anyone in until they chose to go on. First-time buyers got stuck '
+              'less, and repeat buyers learned the move. For them, it worked very well.'),
+    kit.panel(kit.fig(zip([s('hold-token', 'Forward button release: token list, Next switched off'),
+                           s('hold-network', 'Forward button release: network list, the token held in the button'),
+                           s('hold-next', 'Forward button release: network picked, Next lit')], [
+        '<b>Token.</b> A tap moves on to networks.', '<b>Network.</b> The token waits in the button.',
+        '<b>Next.</b> A network tap only selects. The buyer goes when ready.']), 'cs-3')))
 
 # ---------------------------------------------------------------- 5. polish, release after release
 body += kit.section(
     kit.block('Every release after that polished the checkout around the button.',
-              'The button grew to carry the whole flow. It changes as the buyer picks, and keeps the total in sight to the '
-              'end, against wrong payments. The brand’s purple and yellow frame gave way to a white ground, and the button '
-              'became the core of Confirmo’s first design system: 20+ screens, kept small by reusing first.',
-              'In a payment, details are what a buyer trusts. That release took success from 15% to 27%.'),
-    kit.panel(eq([[('ds-board2', 'Design system board: the Confirmo button in 8 states, buttons, line items and payment details',
-                    '<b>Design system.</b> The button’s 8 states, from first tap to paid, and the parts around it.')]],
-                 hmax=760)))
+              'The button took on 3 jobs. It guided the first picks, absorbed the push, and kept amount and token in sight to '
+              'the end, because buyers had been sending wrong amounts and wrong tokens. The full price breakdown opens from it.',
+              'I held colour back, except for the timers: an expired rate meant a lost payment. The brand’s purple and yellow '
+              'frame gave way to a white ground, and the button became the core of Confirmo’s first design system: 20+ '
+              'screens, kept small by reusing first. That release took success from 15% to 27%, and from 24% to 43% in key '
+              'markets.'),
+    kit.panel(stackrow()),
+    kit.panel(eq([[('timers', 'Payment screen with a timer warning on top and a red timer under the button',
+                    '<b>Timers.</b> The one place colour shouts: a warning on top, red under the button. I traded '
+                    'restraint for assurance.'),
+                   ('desktop', 'Desktop payment screen, wider, with the details on a tinted panel',
+                    '<b>Desktop.</b> The same payment, wider. The details sit on a tinted panel, easy to copy to a phone.')]],
+                 hmax=620)),
+    kit.panel(eq([[('ds-states', 'Design system: the Confirmo button in its 8 states, from select token to done',
+                    '<b>Design system.</b> The button’s 8 states, from the first pick to paid.')]],
+                 hmax=620)))
 
 # ---------------------------------------------------------------- 6. the close: the climb, on one chart
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
@@ -151,8 +165,8 @@ growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by
 body += kit.section(
     kit.block('The backend never changed. Success tripled anyway.',
               'Success is the share of payments that reached the checkout and went through. Across 3 releases, the first '
-              'fixes, the forward button and the checkout built around it, it rose from 9% to 27% globally, past the 24% '
-              'crypto industry average, and from 11% to 43% in our 2 key markets.',
+              'fixes, the forward button and the checkout built around it, it rose from 9% to 27% globally, and from 11% '
+              'to 43% in our 2 key markets.',
               'On the same $750M a year, completed payments grew from $68M to $203M: $135M more.'),
     kit.panel(growth, cls='cf-bare'), cls='cs-last')
 
