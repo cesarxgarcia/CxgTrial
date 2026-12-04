@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'pf3'
+K.VERSION = 'pf4'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -64,7 +64,8 @@ TRIO = ('<ol class="pf-trio">'
         '$68M a year in completed payments.</span></li>'
         '<li><b>The order: backwards.</b><span>Buyers picked a token and a network first, and how to pay last. '
         'The last pick should have come first.</span></li>'
-        '<li><b>The success rate: 9%.</b><span>9 in 10 payments failed. Results had to come fast.</span></li></ol>')
+        '<li><b>The success rate: 9%.</b><span>Of the payments that reached the checkout, 9 in 10 never went through. '
+        'Results had to come fast.</span></li></ol>')
 body += kit.section(
     kit.block('The checkout had 3 problems, and one of them worked in my favour.',
               'Every fix had to live in the front end, on the flow as it was. That ruled out the obvious fix for most of the '
