@@ -52,9 +52,9 @@ RINGS = {'v1-wf': (125, 230), 'bc-wallet': (1160, 1332), 'hold-next': (1017, 124
 # ---------------------------------------------------------------- top: the synopsis, v4 in all its glory
 body = K.top(
     '4x payment success.<br>$135M recovered.',
-    'Confirmo processes crypto payments for merchants. 9 in 10 failed at its checkout, on a backend nobody could touch. '
-    'I designed a layer in the front end that let buyers choose when to go on, and a checkout around one button. Success '
-    'rose 4x in key markets, from 11% to 43%, and 3x overall, from 9% to 27%: $135M more a year, on the same $750M.',
+    'Confirmo processes crypto payments for merchants. $750M a year reached its checkout, and 9 in 10 payments failed, '
+    'on a backend nobody could touch. I redesigned the flow in front of it. Payment success rose 4x in key markets, from '
+    '11% to 43%, and 3x overall, from 9% to 27%: successful payments grew from $68M to $203M a year.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 hero = (eq([[('hero-network', 'Final checkout: Select network, the token held in the button until the buyer goes on',
@@ -100,7 +100,8 @@ body += kit.section(
               'v2 shipped the rest, and success rose from 9% to 12%. In place of the back button, I tried breadcrumbs. They '
               'failed: users got a new target to rage click, and crumb 2 was the favourite. My mistake, and the clue: going '
               'back wasn’t the problem. Being pushed was.',
-              'So v3 added Next. A network tap only selects, and the buyer moves on when ready. Success rose to 15%.'),
+              'So v3 added Next. A network tap only selects, and the buyer moves on when ready. It costs one more tap, and traps '
+              'fewer. Success rose to 15%.'),
     kit.panel(eq([[('v1-wf', 'v1, the wireframe: payment details, with a back arrow top left',
                     '<b>v1 · Refused.</b> A back arrow, after the invoice existed.'),
                    ('bc-wallet', 'v2, breadcrumbs: pay from wallet, steps 1 and 2 ticked',
@@ -115,31 +116,28 @@ def stackrow():
           ('dock-waking', 'The button waking: the converted price, select network', 'Waking', 'Shows the converted price.'),
           ('dock-live', 'The button live: amount, token and network', 'Live', 'Amount, token and network, in one line.'))
     lab = lambda h, c, cls='': f'<div class="cf-lab {cls}"><b>{h}</b><span>{c}</span></div>'
-    left = ''.join(f'<div class="cf-lrow">{lab(h, c)}</div>' for _, _, h, c in st)
-    mid = ''.join(f'<figure>{s(n, a)}<figcaption><b>{h}.</b> {c}</figcaption></figure>' for n, a, h, c in st)
+    left = ''.join('<div class="cf-lrow"></div>' for _ in st)   # one caption under the panel now, no leader labels
+    mid = ''.join(f'<figure>{s(n, a)}</figure>' for n, a, h, c in st)
     return ('<div class="cf-btn"><div class="cf-lcol">' + left + '</div>'
             f'<div class="cf-stack">{mid}</div>'
             '<figure class="cf-scr">' + s('v4-breakdown', 'Payment screen with the full price breakdown open above the button')
-            + '<figcaption><b>Post selection.</b> Shows breakdown detail.</figcaption></figure>'
-            '<div class="cf-rcol">' + lab('Post selection', 'Shows breakdown detail.', 'r') + '</div></div>')
+            + '</figure><div class="cf-rcol"></div></div>')
 
 body += kit.section(
-    kit.block('The forward button took on 3 jobs, and carried the whole checkout.',
-              'In v4 the button said what to pick, held the tap until the buyer moved on, and kept the amount in sight. '
-              'It costs one more tap, and traps fewer. Within days, success rose from 15% to 27%, and to 43% in '
-              'key markets.',
+    kit.block('v4 gave the flow a finished look. In payments, polish is trust.',
               'v3’s test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
-              'came back, the new mechanics stayed. So in v4 the look could change on its own: a white ground, colour only for '
-              'the timers, and Confirmo’s first design system. Working isn’t enough for a payment. It has to look like a solid '
-              'business stands behind it.'),
-    kit.panel(stackrow()),
+              'came back, the new mechanics stayed. Working isn’t enough for a payment. It has to look like a solid business '
+              'stands behind it.',
+              'So v4 finished every detail the earlier versions had started: a white ground, colour only for the timers, a '
+              'button that says what to pick and keeps the amount in sight, and Confirmo’s first design system. Within days, '
+              'success rose from 15% to 27%, and to 43% in key markets.'),
+    kit.panel(stackrow() + '<p class="cf-cap"><b>The button.</b> 3 states while the buyer picks: asleep, waking, live. '
+              'Once they have, it opens the full breakdown.</p>'),
     kit.panel(eq([[('mp-green', 'White-label checkout in green: Manual Payment, the amount, address and price breakdown',
-                    '<b>White-label.</b> All hues derived from a single client primary input.'),
-                   ('mp-purple', 'Confirmo checkout: Manual Payment, the amount, address and price breakdown',
-                    '<b>Confirmo.</b> The same screen, in the house colours.')],
+                    '<b>White-label.</b> All hues derived from a single client primary input.')],
                   [('ds-board3', 'Design system board: the Confirmo button in 8 states, buttons, line items, dialogs, price breakdown and history, payment details, controls',
                     '<b>Design system.</b> The button, its states, and the parts around it.')]],
-                 hmax=560)))
+                 hmax=800)))
 
 # ---------------------------------------------------------------- 5. v8.4.1: wallet first and Subscriptions as ONE section (v5 + 2 Subscriptions screens + the prototype)
 body += kit.section(
