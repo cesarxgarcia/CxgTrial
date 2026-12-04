@@ -8,7 +8,7 @@ Run: python3 confirmo/build.py (from ~/Claude/CxgCases)"""
 import os, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'pf2'
+K.VERSION = 'pf3'
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -67,9 +67,9 @@ TRIO = ('<ol class="pf-trio">'
         '<li><b>The success rate: 9%.</b><span>9 in 10 payments failed. Results had to come fast.</span></li></ol>')
 body += kit.section(
     kit.block('The checkout had 3 problems, and one of them worked in my favour.',
-              'The first ruled out the second: every fix had to live in the front end, on the flow as it was, and the order '
-              'was the backend’s. The third was the one in my favour. At 9%, there was little to lose, so I could ship, '
-              'measure and ship again.'),
+              'Every fix had to live in the front end, on the flow as it was. That ruled out the obvious fix for most of the '
+              'smaller problems, a new order, because the order belonged to the backend. The 9% was the problem in my favour: '
+              'with so little to lose, I could ship, measure and ship again.'),
     kit.panel(TRIO, cls='pf-triop'))
 
 # ---------------------------------------------------------------- 2. the audit: 78 problems, the back button
@@ -128,12 +128,13 @@ body += kit.section(
               'alarm the many who never hit trouble. The few who did could now see where they went wrong, and get it right '
               'the next time. Before, even that was hard.',
               'The next release built the whole checkout around the button. It changes as the buyer picks, and keeps the total '
-              'in sight to the end, against wrong payments. It became the core of Confirmo’s first design system: 20+ screens, '
-              'kept small by reusing first.'),
+              'in sight to the end, against wrong payments. The brand’s purple and yellow frame gave way to a white ground, '
+              'and the button became the core of Confirmo’s first design system: 20+ screens, kept small by reusing first. '
+              'That release took success from 15% to 27%.'),
     kit.panel(stackrow()),
     kit.panel(eq([[('ds-board2', 'Design system board: the Confirmo button in 8 states, buttons, line items and payment details',
                     '<b>Design system.</b> The button’s 8 states, from first tap to paid, and the parts around it.')]],
-                 hmax=560)))
+                 hmax=760)))
 
 # ---------------------------------------------------------------- 5. the order: wallet first, the problem the checkout couldn't fix
 body += kit.section(
@@ -143,6 +144,8 @@ body += kit.section(
               'pick, nothing to go back to. The checkout couldn’t have it without the backend.',
               'Subscriptions could. It was Confirmo’s first new product in almost a decade, launched with Circle and Solana, '
               'and I designed it wallet first, in under a month, with Claude Code from the PRD to the first wireframes. '
+              'Its first AI screens went straight to high fidelity and looked finished, but I couldn’t vouch for them, so I '
+              'stepped back: AI laid the PRD’s pieces out as a wireframe, and I built the flow from there. '
               'Testing the prototype with internal users and a merchant caught a balance edge case before launch. The '
               'prototype below runs the whole flow.'),
     kit.panel(eq([[('wallet-2', 'Wallet-first checkout design: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
