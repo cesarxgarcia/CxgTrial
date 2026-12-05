@@ -8,7 +8,7 @@ Run: python3 confirmo-v10/build.py (from ~/Claude/CxgCases)"""
 import os, re, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v10'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+K.VERSION = 'v10.1'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -77,8 +77,9 @@ body += kit.section(
     kit.block('The checkout had 3 problems, and the backend was behind all of them.',
               'I was Confirmo’s first designer. An audit, the support tickets and workshops with every team turned up 78 '
               'problems, and one request above all: a back button.',
-              'The cause was one tap. Picking a network fired 6 events, from locking the rate to creating the invoice, and '
-              'none could be undone.'),
+              'It couldn’t go back because of one tap. One network tap fired 6 events, and none could be undone: it saved the '
+              'pair, locked the rate for 15 minutes, created the invoice, linked an address to it, pushed the buyer to pay, and '
+              'showed the address.'),
     TRIO,
     kit.panel(kit.fig(zip([s('v0-token', 'Original checkout: Pay with, a list of tokens'),
                            s('v0-network', 'Original checkout: select network to send USD Coin'),
@@ -90,13 +91,15 @@ body += kit.section(
 # ---------------------------------------------------------------- 2. the layer IS the forward button: v1 refused, v2 failed, v3 Next (v8.2's 2 sections in one; v9's ringed row)
 body += kit.section(
     kit.block('I couldn’t give users a back button, so I gave them a forward button.',
-              'v1 was a wireframe of 59 fixes. Most were approved. The back button wasn’t: it needed the backend.',
+              'v1 was a wireframe of 59 fixes. Most were approved. The back button wasn’t: it needed the backend, and '
+              'rebuilding that mid-flight was a risk nobody would take. Every fix had to live in the front end.',
               'v2 shipped the rest, and success rose from 9% to 12%. In place of the back button, I tried breadcrumbs. They '
               'failed: users got a new target to rage click, and crumb 2 was the favourite. My mistake, and the clue: going '
               'back wasn’t the problem. Being pushed was.',
-              'So I left the backend alone, and designed a layer on top of it. The layer holds the network tap, and its 6 '
-              'events, in the front end, until the buyer chooses to go on. The backend sees the flow it always had. v3 shipped '
-              'it as Next: a tap only selects, and the buyer moves on when ready. Success rose to 15%.'),
+              'So I left the backend alone, and designed a layer on top of it. In v3 a network tap only selects: the layer '
+              'holds it in the front end, the price shows, nothing is locked, and the buyer moves on with Next. Only then does '
+              'the tap reach the backend, which sees the flow it always had. It costs one more tap, and traps fewer. Success '
+              'rose to 15%.'),
     kit.panel(eq([[('v1-wf', 'v1, the wireframe: payment details, with a back arrow top left',
                     '<b>v1 · Refused.</b> A back arrow, after the invoice existed.'),
                    ('bc-wallet', 'v2, breadcrumbs: pay from wallet, steps 1 and 2 ticked',
@@ -121,9 +124,9 @@ def stackrow():
 
 body += kit.section(
     kit.block('The forward button took on 3 jobs, and carried the whole checkout.',
-              'In v4 the button said what to pick, held the tap until the buyer moved on, and kept the amount in sight. '
-              'It costs one more tap, and traps fewer. Within days, success rose from 15% to 27%, and to 43% in '
-              'key markets.'),
+              'In v4, Next grew into the button the whole flow runs on. It guides the first picks, holds the network tap until '
+              'the buyer chooses to go on, and keeps amount and token in sight to the end, because buyers had been sending '
+              'wrong amounts and wrong tokens.'),
     kit.panel(stackrow()))
 
 # ---------------------------------------------------------------- 4. v4 overall: the finished look (v9)
@@ -132,8 +135,8 @@ body += kit.section(
               'v3’s test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
               'came back, the new mechanics stayed. That split the mechanics from the look, so in v4 the look could change on '
               'its own. The purple and yellow frame gave way to a white ground, colour held back except for the timers, and '
-              'the button became the core of Confirmo’s first design system.',
-              'Working isn’t enough for a payment. It has to look like a solid business stands behind it.'),
+              'the button became the core of Confirmo’s first design system. Working isn’t enough for a payment. It has to '
+              'look like a solid business stands behind it.'),
     kit.panel(eq([[('mp-green', 'White-label checkout in green: Manual Payment, the amount, address and price breakdown',
                     '<b>White-label.</b> All hues derived from a single client primary input.')],
                   [('ds-live', 'Design system board: the Confirmo button in 8 states, buttons, line items, price breakdown and history, payment details, text, dialogs, controls',
@@ -151,17 +154,19 @@ growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by
           '<p class="cf-key"><span><i class="all"></i>Globally</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
     kit.block('Every release climbed, on a backend that never changed.',
-              'Success is the share of payments that reached the checkout and went through. Across all markets it went from 9% '
-              'to 15% with v2 and v3, then to 27% with v4, the finished release. In the 2 key markets, '
-              'where every release went first, it went from 11% to 43%.'),
+              'Success is the share of payments that reached the checkout and went through. It rose with every release, and '
+              'most with v4, the finished release: to 27% across all markets, and to 43% in the 2 key markets, where every '
+              'release went first.'),
     kit.panel(growth, cls='cf-bare'))
 
 # ---------------------------------------------------------------- 6. Subscriptions, via v5 (v8.2)
 body += kit.section(
     kit.block('Wallet first needed the backend. Subscriptions had it from day one.',
-              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It started '
-              'from v5, the checkout I couldn’t ship: connect the wallet first, and the token and network are already picked. '
-              'Nothing to pick, nothing to go back to.'),
+              'The order was still backwards. v5 put it right: start with the wallet, not the token. The wallet shows which '
+              'tokens the buyer holds, so the checkout offers only those, on the right network. Nothing to pick, nothing to go '
+              'back to. It waited on a backend change that never came to the checkout.',
+              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It was built '
+              'wallet first from day one, on the checkout’s button, design system and white-label. That was its head start.'),
     kit.panel(eq([[('wallet-1', 'v5, the wallet-first checkout: select a wallet first, MetaMask and Trust Wallet detected',
                     '<b>v5.</b> The wallet comes first.'),
                    ('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
@@ -171,25 +176,25 @@ body += kit.section(
 # ---------------------------------------------------------------- 7. AI: 2 wireframes + 2 finals (v7.2's slice, select and activated), then the prototype (v9)
 body += kit.section(
     kit.block('The head start bought time. AI bought more.',
-              'I designed Subscriptions in under a month, with Claude Code from the PRD to the first wireframes. The first AI '
-              'screens looked finished, but I couldn’t vouch for them, so I stepped back to a wireframe and built the flow '
-              'from there.',
-              'I prompted the prototype too. Testers went off script, picked a token they had no balance in, and got stuck. '
-              'Refresh balances came from that, before launch.'),
+              'I designed Subscriptions in under a month, with Claude Code from the PRD to the first wireframes. Its first AI '
+              'screens went straight to high fidelity and looked finished, but I couldn’t vouch for them, so I stepped back: AI '
+              'laid the PRD’s pieces out as a wireframe, and I built the flow from there.',
+              'The time it saved went into a prototype I prompted too. Testers went off script, picked a token they had no '
+              'balance in, and got stuck. Refresh balances came from that, before launch.'),
     kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment, balances per chain',
-                    '<b>Wireframe.</b> Select payment, from the PRD with Claude Code.'),
+                    '<b>Wireframe.</b> Select payment.'),
                    ('wf-3', 'Subscriptions wireframe: subscription activated', '<b>Wireframe.</b> Activated.')],
                   [('subs-hifi', 'Subscriptions, high fidelity: choose a token, with Refresh balances',
-                    '<b>High fidelity.</b> Refresh balances, found by testers.'),
+                    '<b>Shipped.</b> Pick a token, with Refresh balances.'),
                    ('subs-done', 'Subscriptions, high fidelity: Pro Monthly activated, charged in USDC on Ethereum',
-                    '<b>High fidelity.</b> Activated, €29 a month.')]], hmax=520)),
+                    '<b>Shipped.</b> Activated, €29 a month.')]], hmax=520)),
     kit.panel('<div class="protoband cf-proto">' + re.sub(r'<p class="hint">.*?</p>|<div class="ctl">.*?</div>', '', open(f'{D}/proto/proto.html').read(), flags=re.S) + '</div>', cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 8. the close: a recap, type-led (v9)
 body += kit.section(
     kit.block('The back button never shipped. The fix did.',
               'A layer the backend never saw. A button that waited for the buyer. A finished look that made it safe to pay. '
-              'Each release built on the last, and Subscriptions started from v5, the one I couldn’t ship.',
+              'Each release built on the last, and Subscriptions started from v5, the order the checkout never got.',
               'Users never needed to go back. They needed not to be pushed.'), cls='cs-last')
 
 # ---------------------------------------------------------------- styles and scripts
