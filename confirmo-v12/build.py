@@ -259,7 +259,7 @@ html{overflow-x:clip}
 .cf-cap a.cf-tag:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cf-cap a.cf-tag svg{flex:none}
 :root[data-theme="dark"] .cf-cap a.cf-tag{background:rgba(192,171,245,.1);border-color:rgba(192,171,245,.28);color:#d6c9fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-/* v12 (his call 2026-12-05): the Live demo tag on the rings' glass, with their shimmer edge, moving gently with the scroll */
+/* v12 (his calls 2026-12-05): the Live demo tag on the rings' glass, with the DS plate's softer, still shimmer edge */
 .cf-cap a.cf-tag{position:relative;border-color:transparent;background:rgba(96,48,216,.07);-webkit-backdrop-filter:none;backdrop-filter:none;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18);will-change:transform}
 .cf-cap a.cf-tag:hover{background:rgba(96,48,216,.12);border-color:transparent}
@@ -351,7 +351,7 @@ html{overflow-x:clip}
 .cf-glass .cs-shot{filter:none;position:relative;z-index:1}
 .cf-glass::before{z-index:2;pointer-events:none}
 /* the plates' edge is quieter than the rings' (his call 2026-12-05): softer glints, the rim a touch lighter */
-.cf-glass::before,.cfp .cfp-hl::before,.cfb-pl::before{background:conic-gradient(from 290deg,rgba(255,255,255,.5) 0deg,rgba(96,48,216,.24) 30deg,rgba(96,48,216,.2) 150deg,rgba(255,255,255,.42) 180deg,rgba(96,48,216,.22) 210deg,rgba(96,48,216,.25) 330deg,rgba(255,255,255,.5) 360deg)}
+.cf-glass::before,.cfp .cfp-hl::before,.cfb-pl::before,.cf-cap a.cf-tag::before{background:conic-gradient(from 290deg,rgba(255,255,255,.5) 0deg,rgba(96,48,216,.24) 30deg,rgba(96,48,216,.2) 150deg,rgba(255,255,255,.42) 180deg,rgba(96,48,216,.22) 210deg,rgba(96,48,216,.25) 330deg,rgba(255,255,255,.5) 360deg)}
 .cf-glass .cf-dk{position:absolute;inset:0;display:none}
 /* each glass edge on its own layer: drawn once, not repainted by the animations around it */
 .cring,.cf-glass::before,.cfp .cfp-hl{will-change:transform}
@@ -505,7 +505,7 @@ html{overflow-x:clip}
 """
 RING_JS = r"""
 /* the rings' glints run around each rect with the scroll: a quarter turn across the window, gently (his word) */
-(function(){ var rs=[].slice.call(document.querySelectorAll('.cring,.cf-cap a.cf-tag')); if(!rs.length) return; var on=false;
+(function(){ var rs=[].slice.call(document.querySelectorAll('.cring')); if(!rs.length) return; var on=false;
   function f(){ on=false; var H=innerHeight; rs.forEach(function(r){ var b=r.getBoundingClientRect(); if(b.bottom<-200||b.top>H+200) return;
     var t=Math.max(-1,Math.min(1,((b.top+b.height/2)/H-.5)*2)); r.style.setProperty('--ca',(t*-45).toFixed(2)+'deg'); }); }
   addEventListener('scroll',function(){ if(!on){ on=true; requestAnimationFrame(f); } },{passive:true}); addEventListener('resize',f); f(); })();
