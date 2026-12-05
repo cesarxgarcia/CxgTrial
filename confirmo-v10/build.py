@@ -392,6 +392,11 @@ CSS = """
   background:color-mix(in srgb,var(--accent) 7%,transparent);transition:top .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
 :root[data-theme="dark"] .cfb-hl{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .cfb-hl{display:none}   /* his call 2026-12-05: no block on the state in play, the rail is enough */
+/* the lit stretch of the rail is one piece that slides to the next state (his call 2026-12-05), never a fade */
+.cfb-hl{display:block;z-index:2;left:0;right:auto;width:2px;border-radius:0;background:var(--accent)!important;
+  transition:top .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1)}
+.cfb-list .cfb-row.on{border-left-color:var(--rule)}
+@media (max-width:760px){.cfb-hl{left:-16px}}
 .cfb-row{all:unset;position:relative;z-index:1;box-sizing:border-box;display:grid;grid-template-columns:367px minmax(0,1fr);column-gap:28px;align-items:center;
   padding:16px 16px 16px 28px;cursor:pointer;border-left:2px solid var(--rule);transition:border-color .36s cubic-bezier(.2,.7,.2,1)}
 .cfb-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
