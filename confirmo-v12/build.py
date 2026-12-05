@@ -264,6 +264,7 @@ html{overflow-x:clip}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18);will-change:transform}
 .cf-cap a.cf-tag:hover{background:rgba(96,48,216,.12);border-color:transparent}
 .cf-cap a.cf-tag::before{inset:-1px;pointer-events:none}
+.cs .cf-cap a.cf-tag::before{background:conic-gradient(from 290deg,rgba(255,255,255,.3) 0deg,rgba(96,48,216,.15) 30deg,rgba(96,48,216,.12) 150deg,rgba(255,255,255,.25) 180deg,rgba(96,48,216,.13) 210deg,rgba(96,48,216,.15) 330deg,rgba(255,255,255,.3) 360deg)}   /* "less": the edge at about 60% of the DS plate's */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-cap a.cf-tag{border-color:transparent;background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
 :root[data-theme="dark"] .cf-cap a.cf-tag{border-color:transparent;background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
 :root[data-theme="dark"] .cf-cap a.cf-tag:hover{background:rgba(192,171,245,.13)}
