@@ -37,7 +37,9 @@ def eq(groups, hmax, cls='', spacer=0, match=None):
             y0, y1 = (v / h for v in RINGS[n])
             img = (f'<div class="cf-rw">{img}<span class="cring" style="top:calc({y0 * 100:.2f}% - var(--rp));'
                    f'height:calc({(y1 - y0) * 100:.2f}% + 2 * var(--rp))"></span></div>')
-        if n == 'ds-board': img = f'<div class="cf-glass">{img}</div>'   # the board on the rings' shimmer glass (his call 2026-12-05)
+        if n == 'ds-board':   # the board on the rings' glass (his call 2026-12-05); on dark its own dark capture, type on the plate made light
+            dk = s('ds-board-dark', '').replace('class="cs-shot"', 'class="cs-shot cf-dk" aria-hidden="true"', 1)
+            img = f'<div class="cf-glass">{img}{dk}</div>'
         return f'<figure style="flex:{w / h:.4f} 1 0%">{img}' + (f'<figcaption>{c}</figcaption>' if c else '') + '</figure>'
     gn = len(items) - 1 + (len(groups) - 1 if spacer else 0)   # gaps, the spacer counts as one more item
     mw = (f';max-width:calc({match[1]}px * {ar(match[0]):.4f} + {sum(len(g) for g in match[0]) - 1} * var(--g))'
@@ -323,8 +325,12 @@ CSS = """
    on a clear ground (_work/ds/cap-1205b.js, frame background cleared), corners as before (37 of 2285 x 1586) */
 .cf-glass{position:relative;border-radius:1.62% / 2.33%;background:rgba(96,48,216,.07);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
+/* a plate under the components (his words 2026-12-05): the rings' glass, glow and edge, but the edge stays still (no scroll) */
 .cf-glass .cs-shot{filter:none;position:relative;z-index:1}
 .cf-glass::before{z-index:2;pointer-events:none}
+.cf-glass .cf-dk{position:absolute;inset:0;display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-glass .cf-dk{display:block}:root:not([data-theme="light"]) .cf-glass .cs-shot:not(.cf-dk){visibility:hidden}}
+:root[data-theme="dark"] .cf-glass .cf-dk{display:block}:root[data-theme="dark"] .cf-glass .cs-shot:not(.cf-dk){visibility:hidden}
 /* dark: as clear as the rings on the 3 v's (his call 2026-12-05) */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-glass{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
 :root[data-theme="dark"] .cf-glass{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
@@ -461,7 +467,7 @@ CSS = """
 """
 RING_JS = r"""
 /* the rings' glints run around each rect with the scroll: a quarter turn across the window, gently (his word) */
-(function(){ var rs=[].slice.call(document.querySelectorAll('.cring,.cf-glass')); if(!rs.length) return; var on=false;
+(function(){ var rs=[].slice.call(document.querySelectorAll('.cring')); if(!rs.length) return; var on=false;
   function f(){ on=false; var H=innerHeight; rs.forEach(function(r){ var b=r.getBoundingClientRect(); if(b.bottom<-200||b.top>H+200) return;
     var t=Math.max(-1,Math.min(1,((b.top+b.height/2)/H-.5)*2)); r.style.setProperty('--ca',(t*-45).toFixed(2)+'deg'); }); }
   addEventListener('scroll',function(){ if(!on){ on=true; requestAnimationFrame(f); } },{passive:true}); addEventListener('resize',f); f(); })();
