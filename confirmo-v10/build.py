@@ -396,6 +396,11 @@ CSS = """
 .cfb-hl{display:block;z-index:2;left:0;right:auto;width:2px;border-radius:0;background:var(--accent)!important;
   transition:top .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1)}
 .cfb-list .cfb-row.on{border-left-color:var(--rule)}
+/* the buttons dim like their text when not in play (his call 2026-12-05); at the end of the run all dim and the bar goes, until Play */
+.cfb-stub{opacity:.5;transition:opacity .36s cubic-bezier(.2,.7,.2,1)}
+.cfb-row.on .cfb-stub,.cfb-row:hover .cfb-stub{opacity:1}
+.cfb-hl{opacity:1}.cfb-end .cfb-hl{opacity:0}
+.cfb .cfb-hl{transition:top .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .36s cubic-bezier(.2,.7,.2,1)}
 @media (max-width:760px){.cfb-hl{left:-16px}}
 .cfb-row{all:unset;position:relative;z-index:1;box-sizing:border-box;display:grid;grid-template-columns:367px minmax(0,1fr);column-gap:28px;align-items:center;
   padding:16px 16px 16px 28px;cursor:pointer;border-left:2px solid var(--rule);transition:border-color .36s cubic-bezier(.2,.7,.2,1)}
@@ -456,12 +461,13 @@ CFB_JS = r"""
    state, and plays, pauses or jumps the loop */
 (function(){ var b=document.querySelector('.cfb'); if(!b) return;
   var f=b.querySelector('.cfb-if'), sb=b.querySelector('.cfb-sb'), list=b.querySelector('.cfb-list'),
-      rows=[].slice.call(b.querySelectorAll('.cfb-row')), hl=document.createElement('i'), wt=0, n=1, auto=false, started=false, away=false, loaded=false, inView=false;
+      rows=[].slice.call(b.querySelectorAll('.cfb-row')), hl=document.createElement('i'), wt=0, ended=false, n=1, auto=false, started=false, away=false, loaded=false, inView=false;
   hl.className='cfb-hl'; list.insertBefore(hl,list.firstChild);
-  function light(){ rows.forEach(function(r){ r.classList.toggle('on',+r.getAttribute('data-n')===n); }); var c=rows[n-1]; hl.style.top=c.offsetTop+'px'; hl.style.height=c.offsetHeight+'px'; }
+  function light(){ if(ended) return; rows.forEach(function(r){ r.classList.toggle('on',+r.getAttribute('data-n')===n); }); var c=rows[n-1]; hl.style.top=c.offsetTop+'px'; hl.style.height=c.offsetHeight+'px'; }
   function label(){ sb.innerHTML=auto?'<i class="cfb-dot"></i><span>Playing</span>':'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3A.6.6 0 0 0 3 1.8z"/></svg><span>Play</span>'; }
   function send(m){ if(f.contentWindow) f.contentWindow.postMessage(m,'*'); }
   addEventListener('message',function(e){ if(e.source!==f.contentWindow) return; var d=e.data||{};
+    if(d.cfb==='done'){ ended=true; b.classList.add('cfb-end'); rows.forEach(function(r){ r.classList.remove('on'); }); return; }
     if(d.cfb==='state'){ n=d.n; light(); } else if(d.cfb==='mode'){ auto=d.auto; label(); }
     else if(d.cfb==='warn'){ var wn=b.querySelector('.cfb-warn'); wn.classList.add('on'); clearTimeout(wt); wt=setTimeout(function(){ wn.classList.remove('on'); },1800); } });
   /* the last stub's button level with the button on the screen: its centre is at 701 of the frame's 874 */
@@ -471,8 +477,9 @@ CFB_JS = r"""
     L.style.marginTop=Math.round(y-(r.top+r.height/2))+'px'; }
   addEventListener('resize',align); rows.forEach(function(r){ var i=r.querySelector('img'); if(!i.complete) i.addEventListener('load',align); });
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(align); align();
-  rows.forEach(function(r){ r.addEventListener('click',function(){ away=false; send({cfb:'go',n:+r.getAttribute('data-n')}); }); });
-  sb.addEventListener('click',function(){ away=false; send(auto?{cfb:'stop'}:{cfb:'play'}); });
+  function wake(){ ended=false; b.classList.remove('cfb-end'); }
+  rows.forEach(function(r){ r.addEventListener('click',function(){ away=false; wake(); send({cfb:'go',n:+r.getAttribute('data-n')}); }); });
+  sb.addEventListener('click',function(){ away=false; if(!auto) wake(); send(auto?{cfb:'stop'}:{cfb:'play'}); });
   function start(){ if(started||!loaded||!inView) return; started=true; setTimeout(function(){ send({cfb:'play'}); },600); }
   f.addEventListener('load',function(){ loaded=true; start(); });
   new IntersectionObserver(function(es){ inView=es[0].isIntersecting;
