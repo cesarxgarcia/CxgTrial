@@ -21,8 +21,11 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
 .scr input{width:320px;accent-color:#7040F0}
 .scr b{min-width:96px!important;text-align:left!important}
 .bar b{font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace;color:#7040F0;min-width:180px;text-align:center}
-html,body{background:transparent!important;overflow:hidden}main{display:block!important;padding:0!important;min-height:0!important}.bar{display:none!important}.row{display:block!important}.phone{box-shadow:none!important}</style></head><body><main>
+#warn{margin:-4px 0 0;font:500 13px/1 'Inter',sans-serif;color:#5b5670;padding:8px 14px;border-radius:999px;border:1px solid rgba(96,48,216,.22);background:rgba(96,48,216,.07);opacity:0;transition:opacity .2s}
+#warn.on{opacity:1}
+html,body{background:transparent!important;overflow:hidden}main{display:block!important;padding:0!important;min-height:0!important}.bar,#warn{display:none!important}.row{display:block!important}.phone{box-shadow:none!important}</style></head><body><main>
 <div class="row"><div class="phone live"><div class="host"></div></div></div>
+<p id="warn" role="status">Action disabled</p>
 <div class="bar"><button id="pp">Pause</button><b id="st"></b><button id="rs">Restart</button><button id="iso">Hide button content</button><label class="scr">Scrub the paint <input id="scr" type="range" min="0" max="1070" step="1" value="0"><b id="scv">0 ms</b></label></div>
 </main>
 <template id="tpl"><style>:host{display:block;width:402px;height:874px;overflow:hidden}
@@ -241,6 +244,19 @@ svg { display: block; flex: none; }
   background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26);will-change:transform,opacity}
 .tap.lt{background:rgba(255,255,255,.26);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
 .notr,.notr *{transition:none!important}
+/* the payment screen: Wallet Connect and Manual Payment side by side; the tabs slide the body between them */
+.bpv{position:relative;flex:1 0 0;min-height:1px;overflow:hidden;display:block}
+.track2{display:flex;width:200%;height:100%;will-change:transform}
+.pane2{flex:none;width:50%;height:100%;display:flex;flex-direction:column}
+.pane2>.sec{flex:1 0 0}
+.pane .item,.mid[data-m="B"] .tab,.nav-r,.nav-l .nav-in,.dis{cursor:pointer}
+/* Connect Wallet presses like the button: it sinks, its shadow tightens, it comes back on release */
+.btn-xl{cursor:pointer;transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s cubic-bezier(.2,.7,.2,1)}
+.btn-xl.down{transform:scale(.9692);box-shadow:0 2.4px 7.3px rgba(0,0,0,.2);transition:transform .14s cubic-bezier(.3,.6,.3,1),box-shadow .14s cubic-bezier(.3,.6,.3,1)}
+/* folded on the payment screen, the drawer keeps the row next to the button: Total to pay */
+.pdw .pd{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.pdw .pd-row{transition:opacity .2s linear}
+.ccopy.nostd .rc{height:0!important;opacity:0!important}
 .wash{position:absolute;inset:0;z-index:70;background:#fff;opacity:0;pointer-events:none;transition:opacity .48s cubic-bezier(.4,0,.2,1)}
 .wash.on{opacity:1}
 </style><div class="frame"><div class="view" data-v="A"><div class="abs body body-s"><div class="sec nav z5"><div class="nav-l"><div class="nav-in"><div class="i16"><svg preserveAspectRatio="none" overflow="visible" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -373,7 +389,19 @@ svg { display: block; flex: none; }
 <g id="a11_icon___16___chevy_updown">
 <path id="a11___244___128___134___143_" d="M12.003 6.72351C12.1533 6.72351 12.2915 6.78362 12.4117 6.90383L15.8437 10.1976C15.9399 10.2877 16 10.414 16 10.5883C16 10.9008 15.7656 11.1412 15.453 11.1412C15.3208 11.1412 15.1826 11.0992 15.0503 10.979L12.003 7.99173L8.94966 10.979C8.82344 11.1052 8.67919 11.1412 8.54696 11.1412C8.23441 11.1412 8 10.9008 8 10.5883C8 10.414 8.06612 10.2877 8.15627 10.1976L11.5883 6.90383C11.7085 6.78362 11.8467 6.72351 12.003 6.72351ZM12.003 18.2998C11.8467 18.2998 11.7085 18.2337 11.5883 18.1195L8.15627 14.8257C8.06612 14.7295 8 14.6093 8 14.429C8 14.1164 8.23441 13.882 8.54696 13.882C8.67919 13.882 8.82344 13.9181 8.94966 14.0443L12.003 17.0315L15.0503 14.0443C15.1826 13.9241 15.3208 13.882 15.453 13.882C15.7656 13.882 16 14.1164 16 14.429C16 14.6093 15.9399 14.7295 15.8437 14.8257L12.4117 18.1195C12.2915 18.2337 12.1533 18.2998 12.003 18.2998Z" fill="#424242"/>
 </g>
-</svg></div></div></div><div class="sec paypair z3"><div class="btn-xl" style="width:100%"><p class="t18sb cfff tc grow"><span class="trk144">Connect Wallet</span></p><svg class="stk stk-lighten" width="322" height="80" viewBox="0 0 322 80" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="320" height="78" rx="39" stroke="url(#s12)" stroke-opacity="0.8" stroke-width="2"/><defs><linearGradient id="s12" x1="298.5208" y1="0" x2="288.5956" y2="93.5389" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div></div></div><div class="sec dock z1"><div class="pdw"><div class="pd"><div class="pd-row"><p class="t13 c69">Purchase price</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">24.08</p><p class="num">EUR</p></div></div><div class="pd-row"><p class="t13 c69">Processing fees</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">00.000846</p><p class="num">USDC</p></div></div><div class="pd-row"><p class="t13 c69">Exchange rate</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">1 EUR ~ 1.155900</p><p class="num">USDC</p></div></div><div class="pd-row"><p class="t13 b cdark">Total to pay</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">(24.08</p><p class="num">EUR)</p></div><div class="pair t13bn cdark"><p class="num tr">27.834918</p><p class="num">USDC</p></div></div></div></div><div class="cbw"><div data-s="0" class="cbtn cbtn-lite"><div class="tok r40"><div class="sh16-cast"></div><div class="tok-clip"><div class="empty r8"></div></div><svg class="stk stk-soft-light" width="80" height="80" viewBox="0 0 80 80" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="78" height="78" rx="39" stroke="url(#s19)" stroke-opacity="0.8" stroke-width="2"/><defs><linearGradient id="s19" x1="74.1667" y1="0" x2="40" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="net r8"><div class="sh16-cast"></div><div class="net-clip"><div class="empty"></div><div class="chain"><svg preserveAspectRatio="none" overflow="visible" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+</svg></div></div></div><div class="sec bpv"><div class="track2"><div class="pane2" data-q="w"><div class="sec paypair z3"><div class="btn-xl" style="width:100%"><p class="t18sb cfff tc grow"><span class="trk144">Connect Wallet</span></p><svg class="stk stk-lighten" width="322" height="80" viewBox="0 0 322 80" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="320" height="78" rx="39" stroke="url(#s12)" stroke-opacity="0.8" stroke-width="2"/><defs><linearGradient id="s12" x1="298.5208" y1="0" x2="288.5956" y2="93.5389" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div></div><div class="pane2" data-q="m"><div class="sec col z2" style="flex:1 0 0;min-height:1px;align-items:center;padding:24px"><div class="col" style="flex:none;gap:24px;align-items:center"><div class="col" style="flex:none;width:100%;gap:8px;align-items:flex-start"><div class="row nw" style="position:relative;flex:none;width:100%;gap:8px"><p class="t14n num" style="flex:none">27.835086</p><div class="i16"><svg preserveAspectRatio="none" overflow="visible" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a1_icon___16___copy">
+<path id="a1_icon" d="M3.09833 11.906C1.69499 11.906 1 11.211 1 9.83437V3.0716C1 1.69499 1.69499 1 3.09833 1H9.80764C11.1976 1 11.8993 1.69499 11.8993 3.0716V4.09403H13.0487C14.4387 4.09403 15.1403 4.78902 15.1403 6.16563V12.9284C15.1403 14.305 14.4387 15 13.0487 15H6.33938C4.93604 15 4.24105 14.305 4.24105 12.9284V11.906H3.09833ZM3.11169 10.8301H4.24105V6.16563C4.24105 4.78234 4.93604 4.09403 6.33938 4.09403H10.8234V3.13174C10.8234 2.43675 10.4492 2.07589 9.78759 2.07589H3.11169C2.44344 2.07589 2.07589 2.43675 2.07589 3.13174V9.77422C2.07589 10.4692 2.44344 10.8301 3.11169 10.8301ZM6.35274 13.9241H13.0286C13.6902 13.9241 14.0644 13.5632 14.0644 12.8683V6.22578C14.0644 5.53079 13.6902 5.16993 13.0286 5.16993H6.35274C5.69117 5.16993 5.31695 5.53079 5.31695 6.22578V12.8683C5.31695 13.5632 5.69117 13.9241 6.35274 13.9241Z" fill="#7040F0"/>
+</g>
+</svg></div><p class="t11 dim40 tr" style="position:absolute;left:-8px;top:3px;transform:translateX(-100%)">Amount</p></div><div class="row nw" style="position:relative;flex:none;width:100%;gap:8px"><p class="t14" style="flex:none">USDC</p><p class="t11 dim40 tr" style="position:absolute;left:-8px;top:3px;transform:translateX(-100%)">Token</p></div><div class="row nw" style="position:relative;flex:none;width:100%;gap:8px"><p class="t14" style="flex:none">Ethereum network (ERC20)</p><p class="t11 dim40 tr" style="position:absolute;left:-8px;top:3px;transform:translateX(-100%)">Network</p></div><div class="row nw" style="position:relative;flex:none;width:100%;gap:8px"><p class="t14" style="flex:none">Confirmo</p><p class="t11 dim40 tr" style="position:absolute;left:-8px;top:3px;transform:translateX(-100%)">Provider</p></div><div class="row nw" style="position:relative;flex:none;width:100%;gap:8px"><p class="t14" style="flex:none">Jon Doe</p><p class="t11 dim40 tr" style="position:absolute;left:-8px;top:3px;transform:translateX(-100%)">Beneficiary</p></div></div><div class="col" style="flex:none;gap:6px;align-items:flex-end"><div class="row" style="flex:none;width:100%;gap:4px;border-radius:8px"><p class="t12 cdark grow">Send funds to this address</p></div><div class="row" style="position:relative;flex:none;width:0;min-width:100%"><p class="t14n num grow" style="word-break:break-word">0x52DF1440197F618Bc7048141e32D8150E641cf7b</p><div class="i16" style="position:absolute;left:-24px;top:0"><svg preserveAspectRatio="none" overflow="visible" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a2_icon___16___copy">
+<path id="a2_icon" d="M3.09833 11.906C1.69499 11.906 1 11.211 1 9.83437V3.0716C1 1.69499 1.69499 1 3.09833 1H9.80764C11.1976 1 11.8993 1.69499 11.8993 3.0716V4.09403H13.0487C14.4387 4.09403 15.1403 4.78902 15.1403 6.16563V12.9284C15.1403 14.305 14.4387 15 13.0487 15H6.33938C4.93604 15 4.24105 14.305 4.24105 12.9284V11.906H3.09833ZM3.11169 10.8301H4.24105V6.16563C4.24105 4.78234 4.93604 4.09403 6.33938 4.09403H10.8234V3.13174C10.8234 2.43675 10.4492 2.07589 9.78759 2.07589H3.11169C2.44344 2.07589 2.07589 2.43675 2.07589 3.13174V9.77422C2.07589 10.4692 2.44344 10.8301 3.11169 10.8301ZM6.35274 13.9241H13.0286C13.6902 13.9241 14.0644 13.5632 14.0644 12.8683V6.22578C14.0644 5.53079 13.6902 5.16993 13.0286 5.16993H6.35274C5.69117 5.16993 5.31695 5.53079 5.31695 6.22578V12.8683C5.31695 13.5632 5.69117 13.9241 6.35274 13.9241Z" fill="#7040F0"/>
+</g>
+</svg></div></div><div class="row" style="flex:none;gap:4px;padding:3px 8px 5px;border-radius:8px;background:var(--main-xlite)"><div class="i16"><svg preserveAspectRatio="none" overflow="visible" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a3_icon___16___exclamation_alert">
+<path id="a3___244___128___135___191_" d="M3.61211 13.8931C2.61873 13.8931 2 13.1779 2 12.2867C2 12.0142 2.07379 11.736 2.22706 11.4693L6.62062 3.80605C6.92148 3.27247 7.45506 3 8 3C8.53926 3 9.07285 3.27247 9.37938 3.80605L13.7729 11.4693C13.9205 11.7304 14 12.0142 14 12.2867C14 13.1779 13.3756 13.8931 12.3879 13.8931H3.61211ZM8.00568 10.0047C8.32356 10.0047 8.51088 9.82308 8.52223 9.47682L8.60738 6.62157C8.61873 6.27531 8.35762 6.03122 8 6.03122C7.63103 6.03122 7.38127 6.27531 7.39262 6.62157L7.47209 9.4825C7.48344 9.81741 7.67077 10.0047 8.00568 10.0047ZM8.00568 11.9574C8.38032 11.9574 8.6982 11.685 8.6982 11.3103C8.6982 10.9357 8.386 10.6632 8.00568 10.6632C7.61968 10.6632 7.30747 10.9413 7.30747 11.3103C7.30747 11.685 7.62535 11.9574 8.00568 11.9574Z" fill="#2F0B8E"/>
+</g>
+</svg></div><p class="t12m cdark tc nw">Do not save, single-use address.</p></div></div></div></div></div></div></div></div></div><div class="sec dock z1"><div class="pdw"><div class="pd"><div class="pd-row"><p class="t13 c69">Purchase price</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">24.08</p><p class="num">EUR</p></div></div><div class="pd-row"><p class="t13 c69">Processing fees</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">00.000846</p><p class="num">USDC</p></div></div><div class="pd-row"><p class="t13 c69">Exchange rate</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">1 EUR ~ 1.155900</p><p class="num">USDC</p></div></div><div class="pd-row"><p class="t13 b cdark">Total to pay</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">(24.08</p><p class="num">EUR)</p></div><div class="pair t13bn cdark"><p class="num tr">27.834918</p><p class="num">USDC</p></div></div></div></div><div class="cbw"><div data-s="0" class="cbtn cbtn-lite"><div class="tok r40"><div class="sh16-cast"></div><div class="tok-clip"><div class="empty r8"></div></div><svg class="stk stk-soft-light" width="80" height="80" viewBox="0 0 80 80" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="78" height="78" rx="39" stroke="url(#s19)" stroke-opacity="0.8" stroke-width="2"/><defs><linearGradient id="s19" x1="74.1667" y1="0" x2="40" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="net r8"><div class="sh16-cast"></div><div class="net-clip"><div class="empty"></div><div class="chain"><svg preserveAspectRatio="none" overflow="visible" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="a20_chain_Icon">
 <rect x="1" y="1" width="12" height="12" rx="6" fill="#696969" style="mix-blend-mode:multiply"/>
 <rect x="0.5" y="0.5" width="13" height="13" rx="6.5" stroke="white" stroke-opacity="0.8"/>
@@ -454,7 +482,7 @@ svg { display: block; flex: none; }
 <rect x="0.5" y="0.5" width="13" height="13" rx="6.5" stroke="white" stroke-opacity="0.8"/>
 <path id="a20___244___128___137___163_" d="M6.70703 8.14746C6.42871 8.08887 6.20312 7.96289 6.05371 7.81348C5.30078 7.06055 5.30078 5.99707 6.05078 5.25L7.09668 4.20117C7.84668 3.4541 8.90723 3.45117 9.66309 4.2041C10.416 4.95703 10.416 6.02344 9.66602 6.77051L8.86035 7.57031C8.94238 7.28027 8.89551 6.94629 8.78125 6.68555L9.15918 6.30762C9.625 5.8418 9.62793 5.18555 9.15332 4.71094C8.68457 4.24219 8.02832 4.24219 7.55957 4.71094L6.55762 5.70996C6.08887 6.17871 6.08887 6.83496 6.56055 7.30664C6.71875 7.46484 6.96191 7.57324 7.24902 7.60547L6.70703 8.14746ZM7.29297 5.58398C7.57129 5.64258 7.7998 5.77148 7.94629 5.91797C8.69922 6.6709 8.69922 7.73438 7.94922 8.48145L6.90332 9.53027C6.15625 10.2773 5.09277 10.2803 4.33984 9.52734C3.58691 8.77441 3.58398 7.70801 4.33398 6.96387L5.14258 6.16113C5.05762 6.45117 5.10449 6.78809 5.21875 7.04883L4.84375 7.42383C4.375 7.89258 4.375 8.5459 4.84668 9.02051C5.31543 9.48926 5.97168 9.48926 6.44336 9.02051L7.44238 8.02148C7.91113 7.55566 7.91113 6.89648 7.43945 6.4248C7.28125 6.2666 7.03809 6.1582 6.75098 6.12598L7.29297 5.58398Z" fill="white"/>
 </g>
-</svg></div></div><svg class="stk stk-soft-light" width="48" height="48" viewBox="0 0 48 48" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="47" height="47" rx="7.5" stroke="url(#s21)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s21" x1="44.5" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="cbody dim88 ccopy" data-c="0" data-a1="27.834072 USDC" data-a2="27.834918 USDC"><div class="rw ra"><p class="t16sb amt">27.834072 USDC</p></div><div class="rb"><p class="t16i dim40 sel">select token</p><div class="cmid on"><p class="t16">on</p><p class="t16sb">Solana network</p></div></div><div class="rw rc"><p class="t16">(SPL)</p></div></div></div></div><div class="lines"><div class="ln" data-l="c"><div class="line"><p class="t12 c42 tc nw"><span class="trk24">By using this service, you agree to our <span class="b">Cookie Policy</span>.</span></p></div></div><div class="ln" data-l="t"><div class="line"><p class="t12 c99 tc nw">Waiting payment <span class="b">08:24</span></p></div></div></div><div class="beam beam-l beam-t"></div><div class="beam beam-m beam-t"></div><div class="beam beam-r beam-t"></div></div></div></div><div class="abs ios-bot"><svg width="402" height="108" viewBox="0 0 402 108" fill="none" overflow="visible" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 10H402V52C402 82.9279 376.928 108 346 108H56C25.0721 108 0 82.9279 0 52V10Z" fill="#FBFBFB"/><circle cx="59" cy="50" r="24" fill="#EDEDEF"/><path d="M62 42.5L54.5 50L62 57.5" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="90" y="26" width="222" height="48" rx="24" fill="#EDEDEF"/><circle cx="115" cy="49" r="6.2" stroke="#1C1C1E" stroke-width="1.7"/><path d="M119.6 53.6L124 58" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round"/><text x="132" y="55.5" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="15.5" letter-spacing="-0.2" fill="#1C1C1E">confirmo.com</text><path d="M296.5 44.2A7.2 7.2 0 1 0 298.9 54.4" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" fill="none"/><path d="M296.8 40.5V45.2H292.1" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="344" cy="50" r="24" fill="#EDEDEF"/><circle cx="336.5" cy="50" r="2" fill="#1C1C1E"/><circle cx="344" cy="50" r="2" fill="#1C1C1E"/><circle cx="351.5" cy="50" r="2" fill="#1C1C1E"/><rect x="131.5" y="95" width="139" height="5" rx="2.5" fill="#000"/></svg></div><div class="abs ios-top"><p class="sbt">9:41</p><svg width="402" height="62" viewBox="0 0 402 62" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g id="iph_Levels">
+</svg></div></div><svg class="stk stk-soft-light" width="48" height="48" viewBox="0 0 48 48" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="47" height="47" rx="7.5" stroke="url(#s21)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s21" x1="44.5" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="cbody dim88 ccopy" data-c="0" data-a1="27.834072 USDC" data-a2="27.834918 USDC"><div class="rw ra"><p class="t16sb amt">27.834072 USDC</p></div><div class="rb"><p class="t16i dim40 sel">select token</p><div class="cmid on"><p class="t16">on</p><p class="t16sb nn">Solana network</p></div></div><div class="rw rc"><p class="t16 std">(SPL)</p></div></div></div></div><div class="lines"><div class="ln" data-l="c"><div class="line"><p class="t12 c42 tc nw"><span class="trk24">By using this service, you agree to our <span class="b">Cookie Policy</span>.</span></p></div></div><div class="ln" data-l="t"><div class="line"><p class="t12 c99 tc nw">Waiting payment <span class="b">08:24</span></p></div></div></div><div class="beam beam-l beam-t"></div><div class="beam beam-m beam-t"></div><div class="beam beam-r beam-t"></div></div></div></div><div class="abs ios-bot"><svg width="402" height="108" viewBox="0 0 402 108" fill="none" overflow="visible" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 10H402V52C402 82.9279 376.928 108 346 108H56C25.0721 108 0 82.9279 0 52V10Z" fill="#FBFBFB"/><circle cx="59" cy="50" r="24" fill="#EDEDEF"/><path d="M62 42.5L54.5 50L62 57.5" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="90" y="26" width="222" height="48" rx="24" fill="#EDEDEF"/><circle cx="115" cy="49" r="6.2" stroke="#1C1C1E" stroke-width="1.7"/><path d="M119.6 53.6L124 58" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round"/><text x="132" y="55.5" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="15.5" letter-spacing="-0.2" fill="#1C1C1E">confirmo.com</text><path d="M296.5 44.2A7.2 7.2 0 1 0 298.9 54.4" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" fill="none"/><path d="M296.8 40.5V45.2H292.1" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="344" cy="50" r="24" fill="#EDEDEF"/><circle cx="336.5" cy="50" r="2" fill="#1C1C1E"/><circle cx="344" cy="50" r="2" fill="#1C1C1E"/><circle cx="351.5" cy="50" r="2" fill="#1C1C1E"/><rect x="131.5" y="95" width="139" height="5" rx="2.5" fill="#000"/></svg></div><div class="abs ios-top"><p class="sbt">9:41</p><svg width="402" height="62" viewBox="0 0 402 62" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g id="iph_Levels">
 <path id="iph_Cellular_Connection" fill-rule="evenodd" clip-rule="evenodd" d="M307.865 27.0329C307.865 26.3999 307.388 25.8867 306.798 25.8867H305.732C305.143 25.8867 304.665 26.3999 304.665 27.0329V36.9669C304.665 37.5999 305.143 38.1131 305.732 38.1131H306.798C307.388 38.1131 307.865 37.5999 307.865 36.9669V27.0329ZM300.431 28.332H301.498C302.087 28.332 302.564 28.8575 302.564 29.5057V36.9394C302.564 37.5876 302.087 38.1131 301.498 38.1131H300.431C299.842 38.1131 299.364 37.5876 299.364 36.9394V29.5057C299.364 28.8575 299.842 28.332 300.431 28.332ZM296.099 30.981H295.033C294.444 30.981 293.966 31.5132 293.966 32.1697V36.9244C293.966 37.5809 294.444 38.1131 295.033 38.1131H296.099C296.688 38.1131 297.166 37.5809 297.166 36.9244V32.1697C297.166 31.5132 296.688 30.981 296.099 30.981ZM290.798 33.4263H289.732C289.143 33.4263 288.665 33.9509 288.665 34.598V36.9414C288.665 37.5885 289.143 38.1131 289.732 38.1131H290.798C291.388 38.1131 291.865 37.5885 291.865 36.9414V34.598C291.865 33.9509 291.388 33.4263 290.798 33.4263Z" fill="currentColor"/>
 <path id="iph_Wifi" fill-rule="evenodd" clip-rule="evenodd" d="M323.436 28.3022C325.924 28.3023 328.316 29.2244 330.118 30.8779C330.254 31.0055 330.471 31.0039 330.604 30.8743L331.902 29.6108C331.97 29.545 332.007 29.456 332.007 29.3633C332.006 29.2706 331.967 29.182 331.899 29.117C327.168 24.7423 319.704 24.7423 314.973 29.117C314.905 29.1819 314.866 29.2705 314.865 29.3632C314.864 29.4559 314.902 29.545 314.97 29.6108L316.268 30.8743C316.401 31.0041 316.618 31.0057 316.754 30.8779C318.557 29.2243 320.949 28.3022 323.436 28.3022ZM323.433 32.5225C324.79 32.5224 326.099 33.0342 327.105 33.9583C327.241 34.0894 327.456 34.0866 327.588 33.9519L328.876 32.6326C328.944 32.5634 328.981 32.4695 328.98 32.3719C328.979 32.2744 328.94 32.1813 328.871 32.1135C325.807 29.2227 321.062 29.2227 317.998 32.1135C317.929 32.1813 317.889 32.2744 317.889 32.372C317.888 32.4696 317.925 32.5635 317.993 32.6326L319.28 33.9519C319.413 34.0866 319.627 34.0894 319.763 33.9583C320.769 33.0348 322.077 32.5231 323.433 32.5225ZM325.957 35.316C325.959 35.4214 325.922 35.523 325.855 35.5968L323.678 38.0515C323.615 38.1236 323.528 38.1642 323.437 38.1642C323.346 38.1642 323.259 38.1236 323.195 38.0515L321.018 35.5968C320.951 35.5229 320.914 35.4213 320.916 35.316C320.918 35.2106 320.959 35.1108 321.029 35.0402C322.419 33.7263 324.455 33.7263 325.845 35.0402C325.915 35.1109 325.956 35.2107 325.957 35.316Z" fill="currentColor"/>
 <g id="iph_Battery">
@@ -474,6 +502,27 @@ var host=document.querySelector('.live .host'), phone=document.querySelector('.l
 var refs=[].map.call(document.querySelectorAll('.ref'),function(p){ var h=p.querySelector('.host'); h.attachShadow({mode:'open'}).appendChild(document.getElementById(p.getAttribute('data-r')).content.cloneNode(true)); return [h,p]; });
 var STD='cubic-bezier(.2,.7,.2,1)', T=[], ISO=false, SCRUB=false, SA=[], LR=null, paused=false, st=document.getElementById('st');
 var EMBED=true;
+/* every token and network can be picked: the amounts follow 24.08 EUR at each token's rate, plus its network's fee
+   (fees set in USDC, converted at the token's rate); a coin on its own chain has no token standard */
+var EVM='0x52DF1440197F618Bc7048141e32D8150E641cf7b';
+var TK={USDC:{s:'USDC',r:1.1559,d:6,n:['Ethereum','Solana','Arbitrum','Polygon','Optimism','BNB Smart Chain']},
+  USDT:{s:'USDT',r:1.15624,d:6,n:['Ethereum','Tron','Solana','Arbitrum','Polygon','Optimism','BNB Smart Chain']},
+  USDG:{s:'USDG',r:1.15571,d:6,n:['Ethereum','Solana']},
+  Bitcoin:{s:'BTC',r:0.00001098,d:8,n:['Bitcoin','Lightning'],own:['Bitcoin','Lightning']},
+  Ethereum:{s:'ETH',r:0.000341,d:6,n:['Ethereum'],own:['Ethereum']},
+  Solana:{s:'SOL',r:0.006812,d:6,n:['Solana','BNB Smart Chain'],own:['Solana']},
+  Litecoin:{s:'LTC',r:0.010415,d:6,n:['Litecoin'],own:['Litecoin']},
+  Polygon:{s:'POL',r:2.48317,d:6,n:['Polygon'],own:['Polygon']},
+  Tron:{s:'TRX',r:4.12365,d:6,n:['Tron','BNB Smart Chain'],own:['Tron']}};
+var NW={Ethereum:{f:.412306,std:'ERC20',a:EVM},Solana:{f:.000846,std:'SPL',a:'RNFBzRdzmKcJRwoqd1rGjv2VAAoMBHimge48se3UxKvp'},
+  Arbitrum:{f:.008127,std:'ERC20',a:EVM},Polygon:{f:.002491,std:'ERC20',a:EVM},Optimism:{f:.006583,std:'ERC20',a:EVM},
+  'BNB Smart Chain':{f:.031742,std:'BEP20',a:EVM},Tron:{f:1.005618,std:'TRC20',a:'TE5oQoX9cj287AmzC4JMFg2fdCUysw4LSA'},
+  Bitcoin:{f:1.063412,a:'bc1qx96plewp9gyaem3pqa5tgyzxg696x0wmha6u93'},
+  Lightning:{f:.000925,a:'lnbc267440n1p6yzkdenjfscw836nel0x7uw7t7jy0l7crpv6l5htmpw2efpcpw3p0ctz5tlyzvht3l9upnxncy5uht9yhck2at'},
+  Litecoin:{f:.004739,a:'ltc1qd03c5cju9d2dpwt70y0fl48wc8uvlek3kptfft'}};
+var LN_ICO='<div class="fill"><svg width="100%" height="100%" viewBox="0 0 64 64" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" fill="#7B1AF7"/><path d="M37 9 17 36h13l-4 19 21-28H34z" fill="#FFD84D"/></svg></div>';
+var RESET_ICO='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.1 9.4A5.1 5.1 0 1 0 4.3 4.4" stroke="#999999" stroke-width="1.4" stroke-linecap="round"/><path d="M3.9 1.9v2.9h2.9" stroke="#999999" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ICON={}, NETTPL=null, CHEV='';
 function fit(){ var k=EMBED?innerWidth/402:Math.min(1,(innerHeight-110)/874,(innerWidth-32)/402); [[host,phone]].concat(refs).forEach(function(x){ x[0].style.transform='scale('+k+')'; x[1].style.width=402*k+'px'; x[1].style.height=874*k+'px'; x[1].style.borderRadius=EMBED?'0':56*k+'px'; }); }
 addEventListener('resize',fit); fit();
 var q, frame, A, tap;
@@ -483,7 +532,32 @@ function reset(){
   var d=document.getElementById('dot').content;
   R.querySelectorAll('.pane .item').forEach(function(it){ it.appendChild(d.cloneNode(true)); });
   tap=document.createElement('i'); tap.className='tap'; frame.appendChild(tap); frame.classList.toggle('iso',ISO);
+  R.querySelectorAll('[data-p="tok"] .item').forEach(function(it){ var k=it.querySelector('.t16sb').textContent; it.setAttribute('data-k',k); if(!ICON[k]) ICON[k]=it.querySelector('.item-ico .fill').cloneNode(true); });
+  R.querySelectorAll('[data-p="net"] .item').forEach(function(it){ ICON[it.querySelector('.t16sb').textContent]=it.querySelector('.item-ico .fill').cloneNode(true); });
+  if(!ICON.Lightning){ var t=document.createElement('div'); t.innerHTML=LN_ICO; ICON.Lightning=t.firstChild; }
+  NETTPL=q('[data-p="net"] .item').cloneNode(true); NETTPL.classList.remove('item-sel'); nets('USDC');
 }
+function fx(v,t){ return v.toFixed(t.d); }
+function pad(x){ return /^\d\./.test(x)?'0'+x:x; }
+/* the network list follows the token */
+function nets(k){ var t=TK[k], pane=q('[data-p="net"]'); pane.innerHTML='';
+  t.n.forEach(function(n){ var it=NETTPL.cloneNode(true); it.setAttribute('data-n',n); it.querySelector('.t16sb').textContent=n;
+    it.querySelector('.t14m').textContent='Processing fee '+fx(NW[n].f/1.1559*t.r,t)+' '+t.s;
+    var f=it.querySelector('.item-ico .fill'); f.replaceWith(ICON[n].cloneNode(true)); pane.appendChild(it); });
+  pane.style.transform='none'; if(S) S.off.net=0; }
+/* everything the pick writes: the button's copy, the breakdown, the payment line, the manual payment details */
+function apply(){ var t=TK[S.tk||'USDC'], n=S.net&&S.nt?NW[S.nt]:null, base=24.08*t.r, fee=n?n.f/1.1559*t.r:0, tot=base+fee, cc=q('.ccopy');
+  cc.setAttribute('data-a1',fx(base,t)+' '+t.s); cc.setAttribute('data-a2',fx(tot,t)+' '+t.s);
+  cc.querySelector('.amt').textContent=cc.getAttribute(n?'data-a2':'data-a1'); if(!n) return;
+  var std=t.own&&t.own.indexOf(S.nt)>=0?'':n.std, nn=S.nt+' network';
+  cc.querySelector('.nn').textContent=nn; cc.querySelector('.std').textContent=std?'('+std+')':''; cc.classList.toggle('nostd',!std);
+  var rows=R.querySelectorAll('.pdw .pd-row'), a=rows[1].querySelectorAll('.num'), b=rows[2].querySelectorAll('.num'), c=rows[3].querySelectorAll('.t13bn .num');
+  a[0].textContent=pad(fx(fee,t)); a[1].textContent=t.s; b[0].textContent='1 EUR ~ '+fx(t.r,t); b[1].textContent=t.s; c[0].textContent=fx(tot,t); c[1].textContent=t.s;
+  var hb=R.querySelectorAll('.mid[data-m="B"] .head .b'); hb[0].textContent=t.s; hb[1].textContent=nn;
+  var m=q('[data-q="m"]'), ps=m.querySelectorAll('.row.nw>p:first-child');
+  ps[0].textContent=fx(tot,t); ps[1].textContent=t.s; ps[2].textContent=nn+(std?' ('+std+')':''); m.querySelector('p.t14n.grow').textContent=n.a; }
+function setTok(it){ var f=it.querySelector('.item-ico .fill'); var b=els().btns; [b[1],b[2]].forEach(function(x){ x.querySelector('.tok .tok-clip').innerHTML=f.outerHTML; }); }
+function setNet(it){ var nc=els().btns[2].querySelector(':scope>.net .net-clip'), f=it.querySelector('.item-ico .fill').cloneNode(true); nc.firstElementChild.replaceWith(f); }
 function later(f,ms){ T.push(setTimeout(f,ms)); }
 function clear(){ T.forEach(clearTimeout); T=[]; }
 function pt(e){ var r=e.getBoundingClientRect(), f=frame.getBoundingClientRect(), k=f.width/402; return [(r.left+r.width/2-f.left)/k,(r.top+r.height/2-f.top)/k]; }
@@ -509,10 +583,11 @@ var auto=true, S, pp=document.getElementById('pp');
 /* ---- the states: the autoplay and his clicks both call these ---- */
 function els(){ return {tok:q('[data-p="tok"]'), net:q('[data-p="net"]'), track:q('.track'), tabs:R.querySelectorAll('.tab'), on:q('.tab-on'),
   btns:R.querySelectorAll('.cbw .cbtn'), title:q('.head p'), usdc:q('[data-p="tok"] .item'), eth:q('[data-p="net"] .item:nth-child(2)')}; }
-function fresh(){ clear(); if(TM){ clearInterval(TM); TM=null; } left=8*60+24; reset(); S={tab:'tok', tok:false, net:false, paid:false, off:{tok:0,net:0}}; wire(); label(auto?'Playing':'Your turn: tap USDC'); }
+function unsel(p){ R.querySelectorAll('[data-p="'+p+'"] .item').forEach(function(x){ x.classList.remove('item-sel'); }); }
+function fresh(){ clear(); if(TM){ clearInterval(TM); TM=null; } left=8*60+24; S=null; reset(); S={tab:'tok', tok:false, net:false, paid:false, tk:null, nt:null, off:{tok:0,net:0}}; wire(); label(auto?'Playing':'Your turn: tap USDC'); }
 function btn(n){ var b=els().btns, cc=q('.ccopy');
   cc.setAttribute('data-c',Math.min(2,n)); q('.hold').setAttribute('data-c',Math.min(2,n)); cc.querySelector('.sel').textContent=n>=1?'select network':'select token';
-  cc.querySelector('.amt').textContent=cc.getAttribute(n>=2?'data-a2':'data-a1'); b[1].style.opacity=n>=1?'1':'0'; if(n>=2) paintIn(b); else paintOut(b); b[2].style.cursor=n>=2?'pointer':''; }
+  apply(); b[1].style.opacity=n>=1?'1':'0'; if(n>=2) paintIn(b); else paintOut(b); b[2].style.cursor=n>=2?'pointer':''; }
 /* the car paint. Phase 1: it pools on the left, thin to fully saturated. Phase 2: it flows right, slow to start like
    thick paint, its rounded front glossy and raised; the gloss and sheen settle off when it has covered the button */
 /* the car paint is a real fluid: a grid simulation of a liquid with a free surface (semi-Lagrangian advection, pressure
@@ -641,7 +716,8 @@ function paintIn(b){ var L=b[2]; if(L._live) return; L._live=true; L.querySelect
   later(function(){ b[1].classList.remove('mute'); },SIM.END+50); }
 function paintOut(b){ var L=b[2]; if(!L._live) return; L._live=false; L.style.transition='opacity .32s cubic-bezier(.2,.7,.2,1)'; L.style.opacity='0';
   later(function(){ if(!L._live){ if(L._run) L._run.on=false; L.querySelectorAll('.pf,.pcv,.sheen').forEach(function(e){ e.getAnimations().forEach(function(a){a.cancel();}); }); } },360); }
-function selTok(){ var e=els(); if(S.paid) return; S.tok=true; e.usdc.classList.add('item-sel'); btn(S.net?2:1); pills(); label(auto?'USDC tapped':'Now the Network tab follows');
+function selTok(it){ var e=els(); if(S.paid) return; it=it||e.usdc; var k=it.getAttribute('data-k');
+  unsel('tok'); it.classList.add('item-sel'); if(S.net){ S.net=false; S.nt=null; } S.tok=true; S.tk=k; setTok(it); nets(k); btn(1); pills(); label(auto?'USDC tapped':'Now the Network tab follows');
   if(auto) later(function(){ toTab('net'); },500); else toTab('net'); }
 function toTab(t){ var e=els(); if(S.paid||S.tab===t) return; if(t==='net'&&!S.tok) return; S.tab=t;
   /* the tab body slides side to side, as on Subscriptions; the underline follows */
@@ -651,15 +727,15 @@ function toTab(t){ var e=els(); if(S.paid||S.tab===t) return; if(t==='net'&&!S.t
   var p0=e.tabs[0].querySelector('p'), p1=e.tabs[1].querySelector('p');
   p0.className=t==='net'?'t16m c69 nw':'t16b nw'; p1.className=t==='net'?'t16b nw':'t16m c69 nw'; e.tabs[1].classList.toggle('dim40',!S.tok);
   q('.lblm').style.opacity=t==='net'?'0':''; e.title.textContent=t==='net'?'Select network':'Select token';
-  if(t==='tok'&&S.net){ S.net=false; e.eth.classList.remove('item-sel'); btn(1); }   /* a new token clears the network */
+  if(t==='tok'&&S.net){ S.net=false; S.nt=null; unsel('net'); btn(1); }   /* a new token clears the network */
   pills(); if(!auto) label(t==='net'?'Tap Solana':'Tap USDC'); }
 /* tap the picked token again to drop it: the network goes with it, the button goes back to "select token" */
-function deselTok(){ var e=els(); if(S.paid) return; S.tok=false; e.usdc.classList.remove('item-sel');
-  if(S.net){ S.net=false; e.eth.classList.remove('item-sel'); }
+function deselTok(){ var e=els(); if(S.paid) return; S.tok=false; unsel('tok');
+  if(S.net){ S.net=false; S.nt=null; unsel('net'); }
   e.tabs[1].classList.toggle('dim40',true); btn(0); pills(); label('Tap USDC'); }
 /* deselect: the paint simply dissolves */
-function deselNet(){ var e=els(); S.net=false; e.eth.classList.remove('item-sel'); btn(1); pills(); label('Tap Solana'); }
-function selNet(){ var e=els(); if(S.paid||S.tab!=='net') return; S.net=true; e.eth.classList.add('item-sel'); btn(2); pills(); label(auto?'Solana tapped: live':'Live: tap the button'); }
+function deselNet(){ S.net=false; S.nt=null; unsel('net'); btn(1); pills(); label('Tap Solana'); }
+function selNet(it){ var e=els(); if(S.paid||S.tab!=='net') return; it=it||e.eth; unsel('net'); it.classList.add('item-sel'); S.net=true; S.nt=it.getAttribute('data-n'); setNet(it); btn(2); pills(); label(auto?'Solana tapped: live':'Live: tap the button'); }
 /* pills: the current step breathes yellow over the pending colour; done steps are purple */
 /* a gentle push on the button: it sinks on press and comes back on release; the release starts the transition */
 var pressed=false;
@@ -668,15 +744,17 @@ function pressUp(){ var w=q('.cbw'); pressed=false; w.style.transition='transfor
 function post(m){ if(window.parent!==window) window.parent.postMessage(m,'*'); }
 function pills(){ post({cfb:'state',n:!S.tok?1:!S.net?2:!S.paid?3:4}); var st=!S.tok?[1,0,0,0]:!S.net?[2,1,0,0]:!S.paid?[2,2,0,0]:[2,2,1,0];
   R.querySelectorAll('.prog .pill').forEach(function(p,i){ p.style.background=st[i]===2?'var(--main)':'var(--main-xlite)'; p.classList.toggle('breathe',st[i]===1); }); }
-function pdH(open){ var w=q('.pdw'), r=w.querySelector('.pd-row'); return open?w.firstElementChild.offsetHeight:r.offsetHeight; }
+function drawer(k){ var w=q('.pdw'), pd=w.firstElementChild, rs=[].slice.call(pd.querySelectorAll('.pd-row')), L=rs[rs.length-1], h, ty=0;
+  if(k==='open') h=pd.offsetHeight; else if(k==='total'){ h=L.offsetHeight; ty=rs[0].offsetTop-L.offsetTop; } else h=rs[0].offsetHeight;
+  pd.style.transform=ty?'translateY('+ty+'px)':'none'; rs.forEach(function(r,i){ r.style.opacity=(k==='total'&&i<rs.length-1)?'0':''; }); w.style.height=h+'px'; }
 /* to the payment: nav and drawer stay; the middle is pushed left; the price block pulls up from behind the button,
    the cookie line dissolves into the timer, the button's [i] dissolves in over the chevron */
 function push(){ if(!S.net||S.paid) return; S.paid=true; S.open=true; go(true);
   label(auto?'Payment: Connect wallet':'Payment: Exit goes back');
   if(auto){ later(function(){ finger(els().btns[2],function(){ pressDown(); later(function(){ pressUp(); drawerTo(false); },150); },null,{dur:760,ease:'cubic-bezier(.45,0,.25,1)'}); },1500);
-    later(function(){ q('.wash').classList.add('on'); },4700); later(run,5300); } }
+    later(function(){ if(!auto) return; mine(); post({cfb:'done'}); label('Your turn'); },3000); } }
 /* on the payment screen the button is the drawer control: a tap folds the breakdown to the price, another opens it */
-function drawerTo(o){ var w=q('.pdw'); S.open=o; w.style.transition='height .3s '+STD; w.style.height=pdH(o)+'px'; }
+function drawerTo(o){ var w=q('.pdw'); S.open=o; w.style.transition='height .3s '+STD; drawer(o?'open':'total'); }
 /* Exit: one step back, everything in reverse */
 function pop(){ if(!S.paid) return; S.paid=false; go(false); label('Live: tap the button'); }
 /* the payment timer counts down from the source screen's 08:24, one second at a time, from the first push on */
@@ -688,9 +766,17 @@ function go(f){ var M='transform .26s '+STD, a=q('.mid[data-m="A"]'), b=q('.mid[
   /* forward: the body first, the drawer when the body is 20% there; back: the drawer first, the body at 20% of it */
   var bd=f?0:.06, dd=f?.052:0;
   a.style.transition=M+' '+bd+'s'; b.style.transition=M+' '+bd+'s'; a.style.transform=f?'translateX(-402px)':'none'; b.style.transform=f?'none':'translateX(402px)';
-  w.style.transition='height .3s '+STD+' '+dd+'s'; w.style.height=pdH(f)+'px';
+  w.style.transition='height .3s '+STD+' '+dd+'s'; drawer(f?'open':'first');
   if(f) tick();
-  frame.classList.toggle('paid',f); q('.nav-l p').textContent=f?'Exit':'Return'; pills(); }
+  frame.classList.toggle('paid',f); q('.nav-l p').textContent=f?'Reset':'Return'; q('.nav-l .i16').innerHTML=f?RESET_ICO:CHEV; pills(); }
+/* the payment screen's two tabs: the body slides side to side, the underline follows */
+function toPay(k){ var mb=q('.mid[data-m="B"]'), tb=mb.querySelectorAll('.tab'), on=mb.querySelector('.tab-on'), tr=q('.track2'), m=k==='m';
+  if(S.pq===k) return; S.pq=k; tr.style.transition='transform .32s '+STD; tr.style.transform=m?'translateX(-50%)':'none';
+  var kk=frame.getBoundingClientRect().width/402, dx=(tb[1].getBoundingClientRect().left-tb[0].getBoundingClientRect().left)/kk;
+  on.style.transform=m?'translateX('+dx+'px)':'none'; on.style.width=(tb[m?1:0].offsetWidth+4)+'px';
+  tb[0].querySelector('p').className=m?'t16m c69 nw':'t16b nw'; tb[1].querySelector('p').className=m?'t16b nw':'t16m c69 nw'; }
+/* what the prototype can't do: a note under the phone */
+function warn(){ post({cfb:'warn'}); var w=document.getElementById('warn'); if(!w) return; w.classList.add('on'); clearTimeout(warn.t); warn.t=setTimeout(function(){ w.classList.remove('on'); },1800); }
 /* ---- his hands: a click or a drag on the phone stops the run and hands it over ---- */
 function mine(){ if(!auto) return; auto=false; post({cfb:'mode',auto:false}); clear(); tap.getAnimations().forEach(function(a){a.cancel();}); tap.style.opacity='0';
   ['tok','net'].forEach(function(p){ var x=els()[p]; x.style.transition='transform .3s '+STD; x.style.transform='translateY(-'+S.off[p]+'px)'; });
@@ -699,16 +785,20 @@ function scrollTo(p,y,anim){ var e=els()[p], lv=q('.lv'), max=Math.max(0,e.scrol
   e.style.transition=anim?'transform .3s '+STD:'none'; e.style.transform='translateY(-'+y+'px)'; }
 function wire(){ var e=els(), lv=q('.lv'), drag=null, moved=false;
   frame.addEventListener('pointerdown',function(){ mine(); },true);
-  e.usdc.style.cursor='pointer'; e.eth.style.cursor='pointer';
   e.tabs[0].style.cursor='pointer'; e.tabs[1].style.cursor='pointer';
   e.tabs[0].addEventListener('click',function(){ if(!auto) toTab('tok'); });
   e.tabs[1].addEventListener('click',function(){ if(!auto) toTab('net'); });
   e.btns[2].addEventListener('click',function(){ if(auto||!S.net) return; if(S.paid) drawerTo(!S.open); else push(); });   /* on the payment screen it opens and folds the breakdown; Exit goes back */
   q('.cbw').addEventListener('pointerdown',function(){ if(!auto&&S.net) pressDown(); });
   addEventListener('pointerup',function(){ if(pressed) pressUp(); });
-  var back=q('.nav-l .nav-in'); back.style.cursor='pointer';
-  back.addEventListener('click',function(){ if(auto) return; if(S.paid) pop(); else if(S.tab==='net') toTab('tok'); });
-  q('.pdw').style.height=pdH(false)+'px'; pills();
+  var back=q('.nav-l .nav-in'); CHEV=q('.nav-l .i16').innerHTML;
+  back.addEventListener('click',function(){ if(auto) return; if(S.paid) fresh(); else if(S.tab==='net') toTab('tok'); });   /* on the payment screen: Reset, back to nothing picked */
+  drawer('first'); pills(); S.pq='w';
+  var mt=R.querySelectorAll('.mid[data-m="B"] .tab'); mt[0].addEventListener('click',function(){ if(!auto&&S.paid) toPay('w'); }); mt[1].addEventListener('click',function(){ if(!auto&&S.paid) toPay('m'); });
+  var cw=q('.btn-xl'); cw.addEventListener('pointerdown',function(){ cw.classList.add('down'); }); addEventListener('pointerup',function(){ cw.classList.remove('down'); });
+  cw.addEventListener('click',function(){ if(!auto) warn(); });
+  var dis=[q('.nav-r'), q('.lines [data-l="c"] .b')].concat([].filter.call(q('[data-q="m"]').querySelectorAll('.i16'),function(i){ return !i.closest('[style*="background"]'); }));
+  dis.forEach(function(d){ if(!d) return; d.classList.add('dis'); d.addEventListener('click',function(){ if(!auto) warn(); }); });
   lv.addEventListener('wheel',function(ev){ ev.preventDefault(); mine(); scrollTo(S.tab,S.off[S.tab]+ev.deltaY,false); },{passive:false});
   /* a drag scrolls; a press that doesn't move is a tap, caught by the row's own click (no pointer capture) */
   lv.style.touchAction='none';
@@ -716,14 +806,15 @@ function wire(){ var e=els(), lv=q('.lv'), drag=null, moved=false;
   addEventListener('pointermove',function(ev){ if(!drag) return; var k=frame.getBoundingClientRect().width/402, d=(drag.y-ev.clientY)/k;
     if(Math.abs(d)>6) moved=true; if(moved) scrollTo(S.tab,drag.o+d,false); });
   addEventListener('pointerup',function(){ drag=null; setTimeout(function(){ moved=false; },0); });
-  e.usdc.addEventListener('click',function(){ if(moved) return; if(S.tok&&!auto) deselTok(); else selTok(); });
-  e.eth.addEventListener('click',function(){ if(moved) return; if(S.net&&!S.paid) deselNet(); else selNet(); });   /* tap again to deselect, for testing the paint */
+  /* any token, any network; the picked one tapped again is dropped */
+  e.tok.addEventListener('click',function(ev){ var it=ev.target.closest('.item'); if(!it||moved) return; if(it.classList.contains('item-sel')&&!auto) deselTok(); else selTok(it); });
+  e.net.addEventListener('click',function(ev){ var it=ev.target.closest('.item'); if(!it||moved) return; if(it.classList.contains('item-sel')&&!S.paid) deselNet(); else selNet(it); });
 }
 /* the loop: no scrolling; the circle travels to USDC and taps, then to Solana and taps, then on from there to the
    button and taps it; no circle on the payment screen */
 function run(){ SCRUB=false; auto=true; post({cfb:'mode',auto:true}); pp.textContent='Pause'; fresh();
   later(function(){ var e=els(); finger(e.usdc,function(){ selTok();
-    later(function(){ finger(e.eth,function(){ selNet(); var from=lastPt;
+    later(function(){ finger(els().eth,function(){ selNet(); var from=lastPt;
       later(function(){ finger(e.btns[2],function(){ pressDown(); later(function(){ pressUp(); push(); },150); },from,{dur:1411,ease:'cubic-bezier(.6,0,.3,1)',beat:380}); },500); },null,{dur:760,ease:'cubic-bezier(.45,0,.25,1)'}); },1600); }); },900);
 }
 /* the playhead: the first pull sets up the tap and the paint, paused; then every position is a still */
@@ -744,14 +835,15 @@ document.getElementById('rs').onclick=function(){ SCRUB=false; auto=false; pp.te
 /* over the screen, the mouse is a purple circle, as on Subscriptions */
 var cur=null;
 phone.addEventListener('pointermove',function(ev){ if(ev.pointerType!=='mouse') return; if(!cur){ cur=document.createElement('i'); cur.className='cur'; phone.appendChild(cur); }
-  var bw=q('.cbw'), br=bw&&bw.getBoundingClientRect(); cur.classList.toggle('lt',!!br&&ev.clientX>=br.left&&ev.clientX<=br.right&&ev.clientY>=br.top&&ev.clientY<=br.bottom);
+  var inR=function(el){ var b=el&&el.getBoundingClientRect(); return !!b&&b.width>0&&ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom; };
+  cur.classList.toggle('lt',inR(q('.cbw'))||(!!S&&S.paid&&S.pq==='w'&&inR(q('.btn-xl'))));
   var r=phone.getBoundingClientRect(); cur.style.transform='translate('+(ev.clientX-r.left)+'px,'+(ev.clientY-r.top)+'px)'; });
 phone.addEventListener('pointerleave',function(){ if(cur){ cur.remove(); cur=null; } });
 phone.addEventListener('pointerdown',function(ev){ if(ev.pointerType!=='mouse'||!cur) return; cur.classList.remove('press'); void cur.offsetWidth; cur.classList.add('press'); });
 auto=false; (document.fonts?document.fonts.ready:Promise.resolve()).then(EMBED?fresh:ready);
 /* on the case page: the page plays it, pauses it, and jumps to a state from its list */
 function jump(n){ mine(); clear(); if(n===1){ fresh(); return; } ready(); if(n===2) return;
-  frame.classList.remove('notr'); void frame.offsetWidth; selNet(); if(n===4) later(push,500); }
+  frame.classList.remove('notr'); void frame.offsetWidth; selNet(); if(n===4) later(function(){ push(); later(function(){ drawerTo(false); },700); },500); }
 addEventListener('message',function(ev){ var d=ev.data||{}; if(!d.cfb) return;
   if(d.cfb==='play') run(); else if(d.cfb==='stop') mine(); else if(d.cfb==='go') jump(d.n); });
 })();

@@ -138,7 +138,8 @@ def btn_proto():
                    f'<span class="cfb-tx"><span class="cfb-t">{h}</span><span class="cfb-b">{c}</span></span></button>'
                    for i, (k, a, h, c) in enumerate(st))
     return ('<div class="cfb"><div class="cfb-stage"><div class="cfb-phone"><iframe class="cfb-if" src="proto4/index.html" '
-            'title="The v4 checkout, a live prototype: tap the screen to try it" loading="lazy"></iframe></div></div>'
+            'title="The v4 checkout, a live prototype: tap the screen to try it" loading="lazy"></iframe></div>'
+            '<p class="cfb-warn" role="status">Action disabled</p></div>'
             '<div class="cfb-side"><button type="button" class="cfb-sb"><i class="cfb-dot"></i><span>Playing</span></button>'
             f'<div class="cfb-list">{rows}</div></div></div>')
 
@@ -380,6 +381,9 @@ CSS = """
   box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 40px -22px rgba(0,0,0,.35)}
 :root[data-theme="dark"] .cfb-phone{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px -22px rgba(0,0,0,.8)}
 .cfb-if{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+/* what the prototype can't do (connect, copy, support) says so under the phone; its room is kept */
+.cfb-warn{margin:16px auto 0;width:max-content;font:500 13px/1 Inter,sans-serif;color:var(--soft);padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent);opacity:0;transition:opacity .2s}
+.cfb-warn.on{opacity:1}
 .cfb-side{grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;position:relative}
 .cfb-list{position:relative;display:flex;flex-direction:column;max-width:720px}
 .cfb-hl{position:absolute;left:16px;right:0;top:0;height:120px;border-radius:14px;pointer-events:none;
@@ -433,13 +437,14 @@ CFB_JS = r"""
    state, and plays, pauses or jumps the loop */
 (function(){ var b=document.querySelector('.cfb'); if(!b) return;
   var f=b.querySelector('.cfb-if'), sb=b.querySelector('.cfb-sb'), list=b.querySelector('.cfb-list'),
-      rows=[].slice.call(b.querySelectorAll('.cfb-row')), hl=document.createElement('i'), n=1, auto=false, started=false, away=false, loaded=false, inView=false;
+      rows=[].slice.call(b.querySelectorAll('.cfb-row')), hl=document.createElement('i'), wt=0, n=1, auto=false, started=false, away=false, loaded=false, inView=false;
   hl.className='cfb-hl'; list.insertBefore(hl,list.firstChild);
   function light(){ rows.forEach(function(r){ r.classList.toggle('on',+r.getAttribute('data-n')===n); }); var c=rows[n-1]; hl.style.top=c.offsetTop+'px'; hl.style.height=c.offsetHeight+'px'; }
   function label(){ sb.innerHTML=auto?'<i class="cfb-dot"></i><span>Playing</span>':'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3A.6.6 0 0 0 3 1.8z"/></svg><span>Play</span>'; }
   function send(m){ if(f.contentWindow) f.contentWindow.postMessage(m,'*'); }
   addEventListener('message',function(e){ if(e.source!==f.contentWindow) return; var d=e.data||{};
-    if(d.cfb==='state'){ n=d.n; light(); } else if(d.cfb==='mode'){ auto=d.auto; label(); } });
+    if(d.cfb==='state'){ n=d.n; light(); } else if(d.cfb==='mode'){ auto=d.auto; label(); }
+    else if(d.cfb==='warn'){ var wn=b.querySelector('.cfb-warn'); wn.classList.add('on'); clearTimeout(wt); wt=setTimeout(function(){ wn.classList.remove('on'); },1800); } });
   rows.forEach(function(r){ r.addEventListener('click',function(){ away=false; send({cfb:'go',n:+r.getAttribute('data-n')}); }); });
   sb.addEventListener('click',function(){ away=false; send(auto?{cfb:'stop'}:{cfb:'play'}); });
   function start(){ if(started||!loaded||!inView) return; started=true; setTimeout(function(){ send({cfb:'play'}); },600); }
