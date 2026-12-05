@@ -8,7 +8,7 @@ Run: python3 confirmo-v10/build.py (from ~/Claude/CxgCases)"""
 import os, re, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v10.1'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+K.VERSION = 'v10.2'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -58,9 +58,9 @@ body = K.top(
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 hero = (eq([[('hero-network', 'Final checkout: Select network, the token held in the button until the buyer goes on',
-               '<b>Network.</b> The pick waits in the button.'),
+               '<b>Network.</b> Picked, and nothing locked yet.'),
               ('hero-wallet', 'Final checkout: Wallet Connect, Trust Wallet connected, the button ready to pay',
-               '<b>Payment.</b> The wallet connected, one tap to pay.'),
+               '<b>Payment.</b> Wallet connected, one tap to pay.'),
               ('hero-paid', 'Final checkout: Paid, with the payment history', '<b>Paid.</b> Safe to close.')]],
            hmax=560, cls='cf-hero2')
         + '<p class="cf-cap">The checkout as it shipped. <a href="https://confirmo.com/resources/demo">Live demo at '
@@ -77,7 +77,7 @@ body += kit.section(
     kit.block('The checkout had 3 problems, and the backend was behind all of them.',
               'I was Confirmo’s first designer. An audit, the support tickets and workshops with every team turned up 78 '
               'problems, and one request above all: a back button.',
-              'It couldn’t go back because of one tap. One network tap fired 6 events, and none could be undone: it saved the '
+              'The checkout couldn’t go back because of one tap. One network tap fired 6 events, and none could be undone: it saved the '
               'pair, locked the rate for 15 minutes, created the invoice, linked an address to it, pushed the buyer to pay, and '
               'showed the address.'),
     TRIO,
@@ -105,26 +105,27 @@ body += kit.section(
                    ('bc-wallet', 'v2, breadcrumbs: pay from wallet, steps 1 and 2 ticked',
                     '<b>v2 · Failed.</b> Buyers kept tapping crumb 2 to go back.'),
                    ('hold-next', 'v3: network picked, the token held in the button, Next lit',
-                    '<b>v3 · Shipped.</b> Next waits until the buyer goes.')]], hmax=640)))
+                    '<b>v3 · Shipped.</b> Next waits until the buyer goes on.')]], hmax=640)))
 
 # ---------------------------------------------------------------- 3. the v4 button (v8.2: the 3 states on leader lines, the drawer)
 def stackrow():
-    """the cxd v4 layout: the button's 3 states stacked beside the screen it lives on, labels on leader lines"""
+    """the cxd v4 layout: the button's 3 states stacked beside the screen it lives on, labels on leader lines (one set of
+    labels at every width: no hidden copies)"""
     st = (('dock-asleep', 'The button asleep: select token', 'Asleep', 'Says what to pick.'),
           ('dock-waking', 'The button waking: the converted price, select network', 'Waking', 'Shows the converted price.'),
           ('dock-live', 'The button live: amount, token and network', 'Live', 'Amount, token and network, in one line.'))
     lab = lambda h, c, cls='': f'<div class="cf-lab {cls}"><b>{h}</b><span>{c}</span></div>'
     left = ''.join(f'<div class="cf-lrow">{lab(h, c)}</div>' for _, _, h, c in st)
-    mid = ''.join(f'<figure>{s(n, a)}<figcaption><b>{h}.</b> {c}</figcaption></figure>' for n, a, h, c in st)
+    mid = ''.join(f'<figure>{s(n, a)}</figure>' for n, a, h, c in st)
     return ('<div class="cf-btn"><div class="cf-lcol">' + left + '</div>'
             f'<div class="cf-stack">{mid}</div>'
             '<figure class="cf-scr">' + s('v4-breakdown', 'Payment screen with the full price breakdown open above the button')
-            + '<figcaption><b>Drawer control.</b> Opens the full breakdown.</figcaption></figure>'
+            + '</figure>'
             '<div class="cf-rcol">' + lab('Drawer control', 'Opens the full breakdown.', 'r') + '</div></div>')
 
 body += kit.section(
     kit.block('The forward button took on 3 jobs, and carried the whole checkout.',
-              'In v4, Next grew into the button the whole flow runs on. It guides the first picks, holds the network tap until '
+              'In v4, Next became the checkout’s main button. It guides the first picks, holds the network tap until '
               'the buyer chooses to go on, and keeps amount and token in sight to the end, because buyers had been sending '
               'wrong amounts and wrong tokens.'),
     kit.panel(stackrow()))
@@ -138,8 +139,8 @@ body += kit.section(
               'the button became the core of Confirmo’s first design system. Working isn’t enough for a payment. It has to '
               'look like a solid business stands behind it.'),
     kit.panel(eq([[('mp-green', 'White-label checkout in green: Manual Payment, the amount, address and price breakdown',
-                    '<b>White-label.</b> All hues derived from a single client primary input.')],
-                  [('ds-live', 'Design system board: the Confirmo button in 8 states, buttons, line items, price breakdown and history, payment details, text, dialogs, controls',
+                    '<b>White-label.</b> Every colour comes from one client colour.')],
+                  [('ds-board', 'Design system board: the Confirmo button in 8 states, buttons, line items, price breakdown and history, payment details, controls',
                     '<b>Design system.</b> The button, its states, and the parts around it.')]],
                  hmax=640)))
 
@@ -151,7 +152,7 @@ growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by
           '11% key markets. v2, breadcrumbs: 12% and 16%. v3, Next: 15% and 24%. v4, finished: 27% and 43%.">'
           + ''.join(f'<div class="g {c}"><div class="bars">{bar(a, "all")}{bar(k, "key")}</div><p>{t}</p></div>'
                     for a, k, c, t in RUNGS) + '</div>'
-          '<p class="cf-key"><span><i class="all"></i>Globally</span><span><i class="key"></i>Key markets</span></p>')
+          '<p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
     kit.block('Every release climbed, on a backend that never changed.',
               'Success is the share of payments that reached the checkout and went through. It rose with every release, and '
@@ -173,6 +174,13 @@ body += kit.section(
                     '<b>v5.</b> Token and network, already picked.')]],
                  hmax=560)))
 
+def proto_html():
+    """the lifted prototype, minus what this page never shows: the hint and controls, and the thumbnails of the strip the
+    loop clicks (the strip's bare buttons stay: they are how the loop changes screens)"""
+    h = re.sub(r'<p class="hint">.*?</p>|<div class="ctl">.*?</div>', '', open(f'{D}/proto/proto.html').read(), flags=re.S)
+    a = h.index('<div class="steps">'); b = h.index('aria-label="Next">&rarr;</button></div>', a)
+    return h[:a] + re.sub(r'<div class="ph img"[^>]*>(?:<img [^>]*>)?</div>', '', h[a:b]) + h[b:]
+
 # ---------------------------------------------------------------- 7. AI: 2 wireframes + 2 finals (v7.2's slice, select and activated), then the prototype (v9)
 body += kit.section(
     kit.block('The head start bought time. AI bought more.',
@@ -188,7 +196,7 @@ body += kit.section(
                     '<b>Shipped.</b> Pick a token, with Refresh balances.'),
                    ('subs-done', 'Subscriptions, high fidelity: Pro Monthly activated, charged in USDC on Ethereum',
                     '<b>Shipped.</b> Activated, €29 a month.')]], hmax=520)),
-    kit.panel('<div class="protoband cf-proto">' + re.sub(r'<p class="hint">.*?</p>|<div class="ctl">.*?</div>', '', open(f'{D}/proto/proto.html').read(), flags=re.S) + '</div>', cls='cf-protopanel'))
+    kit.panel('<div class="protoband cf-proto">' + proto_html() + '</div>', cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 8. the close: a recap, type-led (v9)
 body += kit.section(
@@ -206,7 +214,7 @@ CSS = """
 /* v4 button panel: labels | the 3 states stacked | the screen they live on | label (the cxd layout) */
 .cf-btn{--w:min(300px,24vw);display:grid;grid-template-columns:1fr var(--w) var(--w) 1fr;gap:0 clamp(16px,2.4vw,32px);max-width:1100px;margin-inline:auto;align-items:stretch}
 .cf-stack{display:flex;flex-direction:column;justify-content:space-between}
-.cf-stack figure,.cf-scr{margin:0}.cf-stack figcaption,.cf-scr figcaption{display:none}
+.cf-stack figure,.cf-scr{margin:0}
 .cf-lcol{display:flex;flex-direction:column;justify-content:space-between}
 .cf-lrow{position:relative;height:calc(var(--w) / 1.5056)}
 .cf-lab{position:absolute;right:0;left:0;top:35%;transform:translateY(-1.1em);display:flex;flex-direction:column;gap:6px;padding-right:28px;text-align:right}
@@ -215,9 +223,9 @@ CSS = """
 .cf-lab b{font-weight:600;color:var(--ink);font-size:16px}.cf-lab span{font-size:14px;color:var(--body)}
 .cf-rcol{position:relative}.cf-lab.r{top:80%;text-align:left;padding:0 0 0 28px}
 .cf-lab.r::after{left:-12px;right:auto}.cf-lab.r::before{left:16px;right:auto}
-@media (max-width:760px){.cf-btn{--w:calc((100vw - 76px) / 2);grid-template-columns:var(--w) var(--w);gap:0 12px}.cf-lcol,.cf-rcol{display:none}
-  .cf-stack figcaption,.cf-scr figcaption{display:block;margin-top:6px;font-size:12px;line-height:1.4;color:var(--body)}.cf-stack figcaption b,.cf-scr figcaption b{color:var(--ink);font-weight:600}
-  .cf-stack{gap:14px;justify-content:flex-start}}
+/* phone: the same labels, in two columns: labels | the states, then the screen | its label */
+@media (max-width:760px){.cf-btn{--w:calc((100vw - 76px) / 2);grid-template-columns:var(--w) var(--w);gap:24px 12px}
+  .cf-stack,.cf-lcol{gap:14px;justify-content:flex-start}.cf-lab b{font-size:14px}.cf-lab span{font-size:12px}}
 /* one height per row: figures grow in proportion to their aspect ratio (flex set inline), capped at --hm tall */
 .cf-eq{--g:clamp(16px,2.4vw,32px);display:flex;gap:clamp(24px,3vw,40px) var(--g);margin-inline:auto;
   max-width:calc(var(--hm) * var(--sum) + var(--gn) * var(--g))}
