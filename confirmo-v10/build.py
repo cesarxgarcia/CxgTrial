@@ -312,9 +312,9 @@ CSS = """
   background:rgba(96,48,216,.07);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
 .cring::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-  /* the light follows the scroll (his call 2026-12-05): --sa turns the light a little, --so slides the two glints along the edge;
-     both come from where the ring sits in the window, so scrolling back runs it back */
-  background:linear-gradient(calc(115deg + var(--sa,0deg)),rgba(96,48,216,.42) 0%,rgba(255,255,255,.9) calc(14% + var(--so,0%)),rgba(96,48,216,.32) calc(30% + var(--so,0%)),rgba(96,48,216,.28) calc(70% + var(--so,0%)),rgba(255,255,255,.8) calc(86% + var(--so,0%)),rgba(96,48,216,.42) 100%);
+  /* the light runs around the rect with the scroll (his calls 2026-12-05): a conic edge with two glints, opposite; --ca turns
+     it from where the ring sits in the window, so scrolling down sends the glints round and scrolling back runs them back */
+  background:conic-gradient(from calc(290deg + var(--ca,0deg)),rgba(255,255,255,.9) 0deg,rgba(96,48,216,.32) 30deg,rgba(96,48,216,.28) 150deg,rgba(255,255,255,.8) 180deg,rgba(96,48,216,.3) 210deg,rgba(96,48,216,.34) 330deg,rgba(255,255,255,.9) 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cring{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
 :root[data-theme="dark"] .cring{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
@@ -445,10 +445,10 @@ CSS = """
   .cf-proto .ph{content-visibility:visible}}
 """
 RING_JS = r"""
-/* the rings' glints move gently with the scroll, as if the light source shifted a little */
+/* the rings' glints run around each rect with the scroll: a quarter turn across the window, gently (his word) */
 (function(){ var rs=[].slice.call(document.querySelectorAll('.cring')); if(!rs.length) return; var on=false;
   function f(){ on=false; var H=innerHeight; rs.forEach(function(r){ var b=r.getBoundingClientRect(); if(b.bottom<-200||b.top>H+200) return;
-    var t=Math.max(-1,Math.min(1,((b.top+b.height/2)/H-.5)*2)); r.style.setProperty('--sa',(t*-12).toFixed(2)+'deg'); r.style.setProperty('--so',(t*-6).toFixed(2)+'%'); }); }
+    var t=Math.max(-1,Math.min(1,((b.top+b.height/2)/H-.5)*2)); r.style.setProperty('--ca',(t*-45).toFixed(2)+'deg'); }); }
   addEventListener('scroll',function(){ if(!on){ on=true; requestAnimationFrame(f); } },{passive:true}); addEventListener('resize',f); f(); })();
 """
 CFB_JS = r"""
