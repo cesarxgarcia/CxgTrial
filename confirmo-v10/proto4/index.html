@@ -10,6 +10,10 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
 @media (hover:hover){.live,.live *{cursor:none!important}}
 .cur{position:absolute;left:0;top:0;z-index:61;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26)}
 .cur.press::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(96,48,216,.3);animation:press .5s cubic-bezier(.2,.7,.2,1) forwards}
+/* over the purple button the accent circle would vanish: there it turns to light glass */
+.cur{transition:background .15s,box-shadow .15s}
+.cur.lt{background:rgba(255,255,255,.26);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.cur.lt.press::after{background:rgba(255,255,255,.4)}
 @keyframes press{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center}
 .bar button{font:500 13px/1 'Inter',sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #cfcbdb;background:#fff;color:#1a1a1a;cursor:pointer}
@@ -235,6 +239,7 @@ svg { display: block; flex: none; }
 .gloss{position:absolute;inset:0;background:rgba(255,255,255,.22);clip-path:inset(0 100% 0 0);opacity:0}
 .tap{position:absolute;left:0;top:0;z-index:60;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;
   background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26);will-change:transform,opacity}
+.tap.lt{background:rgba(255,255,255,.26);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
 .notr,.notr *{transition:none!important}
 .wash{position:absolute;inset:0;z-index:70;background:#fff;opacity:0;pointer-events:none;transition:opacity .48s cubic-bezier(.4,0,.2,1)}
 .wash.on{opacity:1}
@@ -486,7 +491,7 @@ function at(x,y,s){ return 'translate('+x+'px,'+y+'px) scale('+s+')'; }
 /* the ghost of a thumb, as on Subscriptions: in from the lower right, then the pulse */
 /* from: travel on from the last tap point instead of fading in from the lower right */
 var lastPt=null;
-function finger(e,then,from,o){ o=o||{}; var p=pt(e), x=p[0], y=p[1], dx=x-402*.72, dy=y-874*.8, d=Math.hypot(dx,dy)||1, x0=x-dx/d*78, y0=y-dy/d*78;
+function finger(e,then,from,o){ o=o||{}; tap.classList.toggle('lt',!!(e.closest&&e.closest('.cbw'))); var p=pt(e), x=p[0], y=p[1], dx=x-402*.72, dy=y-874*.8, d=Math.hypot(dx,dy)||1, x0=x-dx/d*78, y0=y-dy/d*78;
   tap.getAnimations().forEach(function(a){a.cancel();}); lastPt=[x,y];
   var kf=from?[{transform:at(from[0],from[1],.85),opacity:.85},{transform:at(x,y,.85),opacity:.85}]
              :[{transform:at(x0,y0,.8),opacity:0},{opacity:.7,offset:.55},{transform:at(x,y,.85),opacity:.85}];
@@ -739,6 +744,7 @@ document.getElementById('rs').onclick=function(){ SCRUB=false; auto=false; pp.te
 /* over the screen, the mouse is a purple circle, as on Subscriptions */
 var cur=null;
 phone.addEventListener('pointermove',function(ev){ if(ev.pointerType!=='mouse') return; if(!cur){ cur=document.createElement('i'); cur.className='cur'; phone.appendChild(cur); }
+  var bw=q('.cbw'), br=bw&&bw.getBoundingClientRect(); cur.classList.toggle('lt',!!br&&ev.clientX>=br.left&&ev.clientX<=br.right&&ev.clientY>=br.top&&ev.clientY<=br.bottom);
   var r=phone.getBoundingClientRect(); cur.style.transform='translate('+(ev.clientX-r.left)+'px,'+(ev.clientY-r.top)+'px)'; });
 phone.addEventListener('pointerleave',function(){ if(cur){ cur.remove(); cur=null; } });
 phone.addEventListener('pointerdown',function(ev){ if(ev.pointerType!=='mouse'||!cur) return; cur.classList.remove('press'); void cur.offsetWidth; cur.classList.add('press'); });
