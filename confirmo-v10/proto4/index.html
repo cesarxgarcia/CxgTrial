@@ -626,7 +626,7 @@ function paintIn(b){ var L=b[2]; if(L._live) return; L._live=true; L.querySelect
      content dissolves in (one after the other, so the two never sit on top of each other); the token and chevron stay */
   var ov=document.createElement('div'); ov.className='old'; old.forEach(function(c){ if(!(c.classList&&(c.classList.contains('stk')||c.classList.contains('net')))) ov.appendChild(c.cloneNode(true)); });
   /* the network holder's empty glass stays under the new one until the logo has dissolved in over it */
-  var on=b[1].querySelector(':scope>.net').cloneNode(true); on.classList.add('onet'); L.querySelector('.paint').after(on);   /* the rim stroke blends (lighten): not copied, the new one stays */
+  var on=b[1].querySelector(':scope>.net').cloneNode(true); on.classList.add('onet'); L.querySelector(':scope>.net:not(.onet)').before(on);   /* right under the new one, above the token, as the holder sits */   /* the rim stroke blends (lighten): not copied, the new one stays */
   L.querySelector('.paint').after(ov); b[1].classList.add('mute');
   ov.animate([{opacity:1},{opacity:0}],{duration:170,delay:0,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=function(){ ov.remove(); };
   kids.forEach(function(c){ if(c.classList.contains('tok')||c.classList.contains('cact')||c.classList.contains('stk')) return;
