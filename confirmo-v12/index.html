@@ -706,7 +706,7 @@ window.CFP_SCREENS={"css":".c137v{position:relative;flex:none;align-self:stretch
     q(v,'.c110h img').classList.add('spin'); q(v,'.c173h').setAttribute('data-act','cancel');
     var c=q(v,'.c175v'); c.setAttribute('data-fx','cta'); c.style.justifyContent='center'; q(c,'.c72h').innerHTML='<span class="cf">Confirming<span class="dots"></span></span>';
     var n=0, dots=q(c,'.dots'); timers.push(setInterval(function(){ n=(n+1)%4; dots.textContent=['','.','..','...'][n]; },420));
-    later(function(){ go({scr:'done'},'push'); },3000);   /* half of the 6s it was (his call 2026-12-05) */
+    later(function(){ go({scr:'done'},'push'); },2000);   /* 2s (his call 2026-12-05; was 6s) */
     return done(v); }
   function vDone(){
     var v=bodyOf('06'); specs(v);
