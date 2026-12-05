@@ -134,7 +134,7 @@ def btn_proto():
           ('live', 'The button live: amount, token and Solana network', 'Live', 'Amount, token and network, in one line.'),
           ('drawer', 'The button on the payment screen, the breakdown folded to the price', 'Drawer control', 'Opens the full breakdown.'))
     rows = ''.join(f'<button type="button" class="cfb-row{" on" if i == 0 else ""}" data-n="{i + 1}">'
-                   f'<img class="cfb-stub" src="img/stub-{k}.webp" alt="{a}" width="1206" height="492" loading="lazy">'
+                   f'<span class="cfb-cut"><img class="cfb-stub" src="img/stub-{k}.webp" alt="{a}" width="1206" height="492" loading="lazy"></span>'
                    f'<span class="cfb-tx"><span class="cfb-t">{h}</span><span class="cfb-b">{c}</span></span></button>'
                    for i, (k, a, h, c) in enumerate(st))
     return ('<div class="cfb"><div class="cfb-stage"><div class="cfb-phone"><iframe class="cfb-if" src="proto4/index.html" '
@@ -371,7 +371,8 @@ CSS = """
 @keyframes cfpress{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .cf-tap{position:absolute;left:0;top:0;z-index:60;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;
   background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26);will-change:transform,opacity}
-/* v11.1: the v4 loop panel (section 3), the Subscriptions prototype's layout with the button's states as stubs */
+/* v11.1: the v4 loop panel (section 3), the Subscriptions prototype's layout with the button's states as stubs; each stub
+   is as wide as the phone, so it reads as a true slice of it */
 .cfb{--accent:#6030d8;position:relative;display:grid;grid-template-columns:367px minmax(0,1fr);column-gap:38px;align-items:start}
 :root[data-theme="dark"] .cfb{--accent:#c0abf5}
 .cfb-stage{grid-column:1;grid-row:1;width:367px}
@@ -380,14 +381,20 @@ CSS = """
 :root[data-theme="dark"] .cfb-phone{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px -22px rgba(0,0,0,.8)}
 .cfb-if{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
 .cfb-side{grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;position:relative}
-.cfb-list{position:relative;display:flex;flex-direction:column;max-width:680px}
+.cfb-list{position:relative;display:flex;flex-direction:column;max-width:720px}
 .cfb-hl{position:absolute;left:16px;right:0;top:0;height:120px;border-radius:14px;pointer-events:none;
   background:color-mix(in srgb,var(--accent) 7%,transparent);transition:top .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
 :root[data-theme="dark"] .cfb-hl{background:color-mix(in srgb,var(--accent) 12%,transparent)}
-.cfb-row{all:unset;position:relative;z-index:1;box-sizing:border-box;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:28px;align-items:center;
-  padding:16px 22px 16px 40px;cursor:pointer;border-left:2px solid var(--rule);transition:border-color .36s cubic-bezier(.2,.7,.2,1)}
+.cfb-hl{display:none}   /* his call 2026-12-05: no block on the state in play, the rail is enough */
+.cfb-row{all:unset;position:relative;z-index:1;box-sizing:border-box;display:grid;grid-template-columns:367px minmax(0,1fr);column-gap:28px;align-items:center;
+  padding:16px 16px 16px 28px;cursor:pointer;border-left:2px solid var(--rule);transition:border-color .36s cubic-bezier(.2,.7,.2,1)}
 .cfb-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.cfb-stub{display:block;width:100%;height:auto;border-radius:0 0 14px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 18px -12px rgba(0,0,0,.3)}
+.cfb-cut{position:relative;display:block}
+/* the razor cut: a hairline across the top that runs a little past both edges and fades, like the chart's baseline */
+.cfb-cut::before{content:"";position:absolute;z-index:2;left:-16px;right:-16px;top:0;height:1px;pointer-events:none;
+  background:color-mix(in srgb,var(--ink) 45%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.cfb-stub{display:block;width:100%;height:auto;border-radius:0 0 20.19px 20.19px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 18px -12px rgba(0,0,0,.3)}
 .cfb-tx{display:flex;flex-direction:column;gap:4px}
 .cfb-t{font:600 18px/1.3 Inter,sans-serif;letter-spacing:-.01em;color:var(--soft);transition:color .36s cubic-bezier(.2,.7,.2,1)}
 .cfb-b{font:400 15px/1.45 Inter,sans-serif;color:var(--soft);opacity:.8;transition:opacity .36s cubic-bezier(.2,.7,.2,1)}
@@ -405,8 +412,9 @@ CSS = """
   .cfb-stage{align-self:center;width:min(367px,100%)}
   .cfb-side{display:flex;flex-direction:column;gap:24px;padding-top:32px}
   .cfb-sb{position:static;align-self:flex-start}
-  .cfb-row{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:14px 14px 14px 24px}.cfb-hl{left:10px}
-  .cfb-t{font-size:16px}.cfb-b{font-size:14px}.cfb-stub{border-radius:0 0 9px 9px}}
+  .cfb-row{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:14px 0 14px 14px;margin-left:-16px;justify-items:start}
+  .cfb-cut,.cfb-tx{width:min(367px,100%)}
+  .cfb-t{font-size:16px}.cfb-b{font-size:14px}}
 /* the live prototype: the variables its lifted rules read, on the case's palette */
 .cf-proto{--accent:#6030d8;--line:var(--rule);--mut:var(--soft);--h-sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;--h-mono:"IBM Plex Mono",ui-monospace,monospace;--h-key:12px;--h-textW:820px;--paper:#fff}
 :root[data-theme="dark"] .cf-proto{--accent:#c0abf5}
