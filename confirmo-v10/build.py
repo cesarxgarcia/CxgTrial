@@ -132,7 +132,7 @@ def btn_proto():
     st = (('asleep', 'The button asleep: select token', 'Asleep', 'Says what to pick.'),
           ('waking', 'The button awake: the converted price, select network', 'Awake', 'Shows the converted price.'),
           ('live', 'The button live: amount, token and Solana network', 'Live', 'Amount, token and network, in one line.'),
-          ('drawer', 'The button on the payment screen, the breakdown folded to the price', 'Drawer control', 'Opens the full breakdown.'))
+          ('drawer', 'The button on the payment screen: amount, token and network, with the (i) that opens the breakdown', 'Drawer control', 'Opens the full breakdown.'))
     rows = ''.join(f'<button type="button" class="cfb-row{" on" if i == 0 else ""}" data-n="{i + 1}">'
                    f'<span class="cfb-cut"><img class="cfb-stub" src="img/stub-{k}.webp" alt="{a}" width="1206" height="492" loading="lazy"></span>'
                    f'<span class="cfb-tx"><span class="cfb-t">{h}</span><span class="cfb-b">{c}</span></span></button>'
@@ -398,7 +398,12 @@ CSS = """
 .cfb-cut::before{content:"";position:absolute;z-index:2;left:-16px;right:-16px;top:0;height:1px;pointer-events:none;
   background:color-mix(in srgb,var(--ink) 45%,transparent);
   -webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
-.cfb-stub{display:block;width:100%;height:auto;border-radius:0 0 20.19px 20.19px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 18px -12px rgba(0,0,0,.3)}
+/* the stubs are the button alone (his call 2026-12-05), at the phone's scale: each image is the 370px button plus 24px of
+   its own glow all round, 418px of the phone's 402, so it sits centred and as wide as the button on the screen */
+.cfb-stub{display:block;width:calc(100% * 418 / 402);max-width:none;height:auto;margin-left:calc(100% * -8 / 402)}
+.cfb-cut::before{display:none}
+/* on desktop the list is placed by script so the last stub's button sits level with the button on the screen */
+@media (min-width:761px){.cfb-side{justify-content:flex-start}}
 .cfb-tx{display:flex;flex-direction:column;gap:4px}
 .cfb-t{font:600 18px/1.3 Inter,sans-serif;letter-spacing:-.01em;color:var(--soft);transition:color .36s cubic-bezier(.2,.7,.2,1)}
 .cfb-b{font:400 15px/1.45 Inter,sans-serif;color:var(--soft);opacity:.8;transition:opacity .36s cubic-bezier(.2,.7,.2,1)}
@@ -445,6 +450,13 @@ CFB_JS = r"""
   addEventListener('message',function(e){ if(e.source!==f.contentWindow) return; var d=e.data||{};
     if(d.cfb==='state'){ n=d.n; light(); } else if(d.cfb==='mode'){ auto=d.auto; label(); }
     else if(d.cfb==='warn'){ var wn=b.querySelector('.cfb-warn'); wn.classList.add('on'); clearTimeout(wt); wt=setTimeout(function(){ wn.classList.remove('on'); },1800); } });
+  /* the last stub's button level with the button on the screen: its centre is at 701 of the frame's 874 */
+  function align(){ var L=b.querySelector('.cfb-list'), ph=b.querySelector('.cfb-phone'), st=rows[rows.length-1].querySelector('.cfb-stub');
+    if(matchMedia('(max-width:760px)').matches){ L.style.marginTop=''; return; }
+    L.style.marginTop='0px'; var y=ph.getBoundingClientRect().top+ph.offsetHeight*701/874, r=st.getBoundingClientRect();
+    L.style.marginTop=Math.round(y-(r.top+r.height/2))+'px'; }
+  addEventListener('resize',align); rows.forEach(function(r){ var i=r.querySelector('img'); if(!i.complete) i.addEventListener('load',align); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(align); align();
   rows.forEach(function(r){ r.addEventListener('click',function(){ away=false; send({cfb:'go',n:+r.getAttribute('data-n')}); }); });
   sb.addEventListener('click',function(){ away=false; send(auto?{cfb:'stop'}:{cfb:'play'}); });
   function start(){ if(started||!loaded||!inView) return; started=true; setTimeout(function(){ send({cfb:'play'}); },600); }
