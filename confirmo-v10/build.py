@@ -65,7 +65,7 @@ hero = (eq([[('hero-network', 'Final checkout: Select network, the token held in
               ('hero-wallet', 'Final checkout: Wallet Connect, Trust Wallet connected, the button ready to pay',
                ''),
               ('hero-paid', 'Final checkout: Paid, with the payment history', '')]],
-           hmax=560, cls='cf-hero2')
+           hmax=798, cls='cf-hero2')   # as large as the panel allows, same gaps and padding; capped at the proto's 367px (his call 2026-12-05)
         + '<p class="cf-cap cf-demo"><a class="cf-tag" href="https://confirmo.com/resources/demo" target="_blank" rel="noopener">'
           'Live demo at confirmo.com'
           '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M4 11L11 4M5.5 4H11v5.5" '
@@ -314,7 +314,7 @@ CSS = """
   /* a very thin glass slab over the component: clear (no frost), a slight purple tint, a hairline edge that catches the light */
   background:rgba(96,48,216,.07);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
-.cring::before,.cf-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+.cring::before,.cf-glass::before,.cfp .cfp-hl::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
   /* the light runs around the rect with the scroll (his calls 2026-12-05): a conic edge with two glints, opposite; --ca turns
      it from where the ring sits in the window, so scrolling down sends the glints round and scrolling back runs them back */
   background:conic-gradient(from calc(290deg + var(--ca,0deg)),rgba(255,255,255,.9) 0deg,rgba(96,48,216,.32) 30deg,rgba(96,48,216,.28) 150deg,rgba(255,255,255,.8) 180deg,rgba(96,48,216,.3) 210deg,rgba(96,48,216,.34) 330deg,rgba(255,255,255,.9) 360deg);
@@ -328,6 +328,8 @@ CSS = """
 /* a plate under the components (his words 2026-12-05): the rings' glass, glow and edge, but the edge stays still (no scroll) */
 .cf-glass .cs-shot{filter:none;position:relative;z-index:1}
 .cf-glass::before{z-index:2;pointer-events:none}
+/* the plates' edge is quieter than the rings' (his call 2026-12-05): softer glints, the rim a touch lighter */
+.cf-glass::before,.cfp .cfp-hl::before{background:conic-gradient(from 290deg,rgba(255,255,255,.5) 0deg,rgba(96,48,216,.24) 30deg,rgba(96,48,216,.2) 150deg,rgba(255,255,255,.42) 180deg,rgba(96,48,216,.22) 210deg,rgba(96,48,216,.25) 330deg,rgba(255,255,255,.5) 360deg)}
 .cf-glass .cf-dk{position:absolute;inset:0;display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-glass .cf-dk{display:block}:root:not([data-theme="light"]) .cf-glass .cs-shot:not(.cf-dk){visibility:hidden}}
 :root[data-theme="dark"] .cf-glass .cf-dk{display:block}:root[data-theme="dark"] .cf-glass .cs-shot:not(.cf-dk){visibility:hidden}
@@ -349,6 +351,10 @@ CSS = """
   background:color-mix(in srgb,var(--accent) 7%,transparent);
   transition:top .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
 :root[data-theme="dark"] .cf-pl-hl{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+/* the selected step sits on the DS plate (his call 2026-12-05): the rings' glass, glow and a still shimmer edge */
+.cfp .cfp-hl{background:rgba(96,48,216,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cfp .cfp-hl{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
+:root[data-theme="dark"] .cfp .cfp-hl{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
 .cf-pl-row{position:relative;z-index:1}
 .cf-pl-row:not(.br)+.cf-pl-row.br{margin-top:33px}   /* the air the divider had, without the divider */
 .cf-pl-row{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:16px 22px 16px 40px;cursor:pointer;
