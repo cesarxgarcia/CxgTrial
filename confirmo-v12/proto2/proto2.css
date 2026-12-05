@@ -50,6 +50,9 @@
 .cfp-cur{position:absolute;left:0;top:0;z-index:61;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;
   background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26)}
 .cfp-cur.press::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(96,48,216,.3);animation:cfppress .5s cubic-bezier(.2,.7,.2,1) forwards}
+/* on the dark Confirm button the circle turns light, as on the v4 proto (his call 2026-12-05) */
+.cfp-cur.lt,.cfp-tap.lt{background:rgba(255,255,255,.26);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.cfp-cur.lt.press::after{background:rgba(255,255,255,.4)}
 @keyframes cfppress{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 /* phone: the screen, the control and the states under it, then Try it; inside the page's gutter */
 @media (max-width:760px){

@@ -196,7 +196,7 @@
     q(v,'.c110h img').classList.add('spin'); q(v,'.c173h').setAttribute('data-act','cancel');
     var c=q(v,'.c175v'); c.setAttribute('data-fx','cta'); c.style.justifyContent='center'; q(c,'.c72h').innerHTML='<span class="cf">Confirming<span class="dots"></span></span>';
     var n=0, dots=q(c,'.dots'); timers.push(setInterval(function(){ n=(n+1)%4; dots.textContent=['','.','..','...'][n]; },420));
-    later(function(){ go({scr:'done'},'push'); },2000);   /* 2s (his call 2026-12-05; was 6s) */
+    later(function(){ go({scr:'done'},'push'); },2500);   /* 2.5s (his call 2026-12-05; was 6s) */
     return done(v); }
   function vDone(){
     var v=bodyOf('06'); specs(v);
@@ -428,6 +428,7 @@
     var x=r.left+r.width/2-s.left, y=r.top+r.height/2-s.top, dx=x-s.width*0.72, dy=y-s.height*0.8, d=Math.hypot(dx,dy);
     if(d<1){ dx=-0.6; dy=-0.8; d=1; }
     var x0=x-dx/d*DIST, y0=y-dy/d*DIST, g=dot=el('i','cfp-tap'); stage.appendChild(g);
+    if(t.closest&&t.closest('[data-act="confirm"]')) g.classList.add('lt');   /* light on the dark Confirm button, as on the v4 proto (his call) */
     g.animate([{transform:at(x0,y0,.8),opacity:0},{opacity:.7,offset:.55},{transform:at(x,y,.85),opacity:.85}],{duration:GLIDE,easing:'cubic-bezier(.25,.1,.25,1)',fill:'forwards'})
       .onfinish=function(){ if(dot!==g) return; if(mode!=='playing'){ ghostOff(); return; }
         g.animate([{transform:at(x,y,.85),opacity:.85},{transform:at(x,y,1),opacity:1,offset:.2},{transform:at(x,y,1.35),opacity:0}],{duration:750,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})
@@ -500,7 +501,9 @@
   var cur=null;
   stage.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; host.classList.add('nocur');
     if(!cur){ cur=el('i','cfp-cur'); stage.appendChild(cur); }
-    var s=stage.getBoundingClientRect(); cur.style.transform='translate('+(e.clientX-s.left)+'px,'+(e.clientY-s.top)+'px)'; });
+    var s=stage.getBoundingClientRect(); cur.style.transform='translate('+(e.clientX-s.left)+'px,'+(e.clientY-s.top)+'px)';
+    var cf=qa(root,'.view [data-act="confirm"]').filter(shown)[0], b=cf&&cf.getBoundingClientRect();
+    cur.classList.toggle('lt',!!b&&e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom); });   /* light over the dark Confirm button */
   stage.addEventListener('pointerleave',function(){ if(cur){ cur.remove(); cur=null; } });
   stage.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'||!cur) return; cur.classList.remove('press'); void cur.offsetWidth; cur.classList.add('press'); });
 })();

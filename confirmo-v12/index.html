@@ -119,6 +119,9 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 .cfp-cur{position:absolute;left:0;top:0;z-index:61;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;
   background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26)}
 .cfp-cur.press::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(96,48,216,.3);animation:cfppress .5s cubic-bezier(.2,.7,.2,1) forwards}
+/* on the dark Confirm button the circle turns light, as on the v4 proto (his call 2026-12-05) */
+.cfp-cur.lt,.cfp-tap.lt{background:rgba(255,255,255,.26);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.cfp-cur.lt.press::after{background:rgba(255,255,255,.4)}
 @keyframes cfppress{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 /* phone: the screen, the control and the states under it, then Try it; inside the page's gutter */
 @media (max-width:760px){
@@ -440,7 +443,7 @@ html{overflow-x:clip}
 @font-face{font-family:'IBM Plex Mono';font-weight:700;font-display:swap;src:url(fonts/IBMPlexMono-700.woff2) format('woff2')}</style>
 </head><body>
 <div class="cs">
-<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v12 · 5 Dec 21:06</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
+<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v12 · 5 Dec 21:08</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
 <main>
 <header class="cs-top">
   <h1>3x payment success.<br><em>$135M recovered.</em></h1>
@@ -706,7 +709,7 @@ window.CFP_SCREENS={"css":".c137v{position:relative;flex:none;align-self:stretch
     q(v,'.c110h img').classList.add('spin'); q(v,'.c173h').setAttribute('data-act','cancel');
     var c=q(v,'.c175v'); c.setAttribute('data-fx','cta'); c.style.justifyContent='center'; q(c,'.c72h').innerHTML='<span class="cf">Confirming<span class="dots"></span></span>';
     var n=0, dots=q(c,'.dots'); timers.push(setInterval(function(){ n=(n+1)%4; dots.textContent=['','.','..','...'][n]; },420));
-    later(function(){ go({scr:'done'},'push'); },2000);   /* 2s (his call 2026-12-05; was 6s) */
+    later(function(){ go({scr:'done'},'push'); },2500);   /* 2.5s (his call 2026-12-05; was 6s) */
     return done(v); }
   function vDone(){
     var v=bodyOf('06'); specs(v);
@@ -938,6 +941,7 @@ window.CFP_SCREENS={"css":".c137v{position:relative;flex:none;align-self:stretch
     var x=r.left+r.width/2-s.left, y=r.top+r.height/2-s.top, dx=x-s.width*0.72, dy=y-s.height*0.8, d=Math.hypot(dx,dy);
     if(d<1){ dx=-0.6; dy=-0.8; d=1; }
     var x0=x-dx/d*DIST, y0=y-dy/d*DIST, g=dot=el('i','cfp-tap'); stage.appendChild(g);
+    if(t.closest&&t.closest('[data-act="confirm"]')) g.classList.add('lt');   /* light on the dark Confirm button, as on the v4 proto (his call) */
     g.animate([{transform:at(x0,y0,.8),opacity:0},{opacity:.7,offset:.55},{transform:at(x,y,.85),opacity:.85}],{duration:GLIDE,easing:'cubic-bezier(.25,.1,.25,1)',fill:'forwards'})
       .onfinish=function(){ if(dot!==g) return; if(mode!=='playing'){ ghostOff(); return; }
         g.animate([{transform:at(x,y,.85),opacity:.85},{transform:at(x,y,1),opacity:1,offset:.2},{transform:at(x,y,1.35),opacity:0}],{duration:750,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})
@@ -1010,7 +1014,9 @@ window.CFP_SCREENS={"css":".c137v{position:relative;flex:none;align-self:stretch
   var cur=null;
   stage.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; host.classList.add('nocur');
     if(!cur){ cur=el('i','cfp-cur'); stage.appendChild(cur); }
-    var s=stage.getBoundingClientRect(); cur.style.transform='translate('+(e.clientX-s.left)+'px,'+(e.clientY-s.top)+'px)'; });
+    var s=stage.getBoundingClientRect(); cur.style.transform='translate('+(e.clientX-s.left)+'px,'+(e.clientY-s.top)+'px)';
+    var cf=qa(root,'.view [data-act="confirm"]').filter(shown)[0], b=cf&&cf.getBoundingClientRect();
+    cur.classList.toggle('lt',!!b&&e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom); });   /* light over the dark Confirm button */
   stage.addEventListener('pointerleave',function(){ if(cur){ cur.remove(); cur=null; } });
   stage.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'||!cur) return; cur.classList.remove('press'); void cur.offsetWidth; cur.classList.add('press'); });
 })();
