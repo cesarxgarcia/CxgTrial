@@ -797,7 +797,7 @@ function wire(){ var e=els(), lv=q('.lv'), drag=null, moved=false;
   var mt=R.querySelectorAll('.mid[data-m="B"] .tab'); mt[0].addEventListener('click',function(){ if(!auto&&S.paid) toPay('w'); }); mt[1].addEventListener('click',function(){ if(!auto&&S.paid) toPay('m'); });
   var cw=q('.btn-xl'); cw.addEventListener('pointerdown',function(){ cw.classList.add('down'); }); addEventListener('pointerup',function(){ cw.classList.remove('down'); });
   cw.addEventListener('click',function(){ if(!auto) warn(); });
-  var dis=[q('.nav-r'), q('.lines [data-l="c"] .b')].concat([].filter.call(q('[data-q="m"]').querySelectorAll('.i16'),function(i){ return !i.closest('[style*="background"]'); }));
+  var dis=[q('.nav-r')].concat([].filter.call(q('[data-q="m"]').querySelectorAll('.i16'),function(i){ return !i.closest('[style*="background"]'); }));
   dis.forEach(function(d){ if(!d) return; d.classList.add('dis'); d.addEventListener('click',function(){ if(!auto) warn(); }); });
   lv.addEventListener('wheel',function(ev){ ev.preventDefault(); mine(); scrollTo(S.tab,S.off[S.tab]+ev.deltaY,false); },{passive:false});
   /* a drag scrolls; a press that doesn't move is a tap, caught by the row's own click (no pointer capture) */
