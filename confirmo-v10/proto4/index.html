@@ -253,7 +253,7 @@ svg { display: block; flex: none; }
 /* Connect Wallet presses like the button: it sinks, its shadow tightens, it comes back on release */
 .btn-xl{cursor:pointer;transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s cubic-bezier(.2,.7,.2,1)}
 .btn-xl.down{transform:scale(.9692);box-shadow:0 2.4px 7.3px rgba(0,0,0,.2);transition:transform .14s cubic-bezier(.3,.6,.3,1),box-shadow .14s cubic-bezier(.3,.6,.3,1)}
-/* folded on the payment screen, the drawer keeps the row next to the button: Total to pay */
+/* the drawer's rows (the 'total' fold is not used: his call, Total to pay only on the stub) */
 .pdw .pd{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .pdw .pd-row{transition:opacity .2s linear}
 .ccopy.nostd .rc{height:0!important;opacity:0!important}
@@ -754,7 +754,7 @@ function push(){ if(!S.net||S.paid) return; S.paid=true; S.open=true; go(true);
   if(auto){ later(function(){ finger(els().btns[2],function(){ pressDown(); later(function(){ pressUp(); drawerTo(false); },150); },null,{dur:760,ease:'cubic-bezier(.45,0,.25,1)'}); },1500);
     later(function(){ if(!auto) return; mine(); post({cfb:'done'}); label('Your turn'); },3000); } }
 /* on the payment screen the button is the drawer control: a tap folds the breakdown to the price, another opens it */
-function drawerTo(o){ var w=q('.pdw'); S.open=o; w.style.transition='height .3s '+STD; drawer(o?'open':'total'); }
+function drawerTo(o){ var w=q('.pdw'); S.open=o; w.style.transition='height .3s '+STD; drawer(o?'open':'first'); }   /* folded: back to the price row, as before; Total to pay is on the stub alone (his call) */
 /* Exit: one step back, everything in reverse */
 function pop(){ if(!S.paid) return; S.paid=false; go(false); label('Live: tap the button'); }
 /* the payment timer counts down from the source screen's 08:24, one second at a time, from the first push on */
