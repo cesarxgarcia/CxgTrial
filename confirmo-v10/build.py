@@ -314,7 +314,7 @@ CSS = """
   /* a very thin glass slab over the component: clear (no frost), a slight purple tint, a hairline edge that catches the light */
   background:rgba(96,48,216,.07);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
-.cring::before,.cf-glass::before,.cfp .cfp-hl::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+.cring::before,.cf-glass::before,.cfp .cfp-hl::before,.cfb-pl::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
   /* the light runs around the rect with the scroll (his calls 2026-12-05): a conic edge with two glints, opposite; --ca turns
      it from where the ring sits in the window, so scrolling down sends the glints round and scrolling back runs them back */
   background:conic-gradient(from calc(290deg + var(--ca,0deg)),rgba(255,255,255,.9) 0deg,rgba(96,48,216,.32) 30deg,rgba(96,48,216,.28) 150deg,rgba(255,255,255,.8) 180deg,rgba(96,48,216,.3) 210deg,rgba(96,48,216,.34) 330deg,rgba(255,255,255,.9) 360deg);
@@ -329,7 +329,7 @@ CSS = """
 .cf-glass .cs-shot{filter:none;position:relative;z-index:1}
 .cf-glass::before{z-index:2;pointer-events:none}
 /* the plates' edge is quieter than the rings' (his call 2026-12-05): softer glints, the rim a touch lighter */
-.cf-glass::before,.cfp .cfp-hl::before{background:conic-gradient(from 290deg,rgba(255,255,255,.5) 0deg,rgba(96,48,216,.24) 30deg,rgba(96,48,216,.2) 150deg,rgba(255,255,255,.42) 180deg,rgba(96,48,216,.22) 210deg,rgba(96,48,216,.25) 330deg,rgba(255,255,255,.5) 360deg)}
+.cf-glass::before,.cfp .cfp-hl::before,.cfb-pl::before{background:conic-gradient(from 290deg,rgba(255,255,255,.5) 0deg,rgba(96,48,216,.24) 30deg,rgba(96,48,216,.2) 150deg,rgba(255,255,255,.42) 180deg,rgba(96,48,216,.22) 210deg,rgba(96,48,216,.25) 330deg,rgba(255,255,255,.5) 360deg)}
 .cf-glass .cf-dk{position:absolute;inset:0;display:none}
 /* each glass edge on its own layer: drawn once, not repainted by the animations around it */
 .cring,.cf-glass::before,.cfp .cfp-hl{will-change:transform}
@@ -426,6 +426,14 @@ CSS = """
 .cfb-hl{opacity:1}.cfb-end .cfb-hl{opacity:0}
 .cfb .cfb-hl{transition:top .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .36s cubic-bezier(.2,.7,.2,1)}
 @media (max-width:760px){.cfb-hl{left:-16px}}
+/* the state in play sits on the Subscriptions plate (his call 2026-12-05): same glass, glow and still edge; it slides with the bar and goes with it at the run's end */
+.cfb-pl{position:absolute;left:16px;right:0;top:0;height:0;border-radius:14px;pointer-events:none;z-index:0;will-change:transform;
+  background:rgba(96,48,216,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18);
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .36s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cfb-pl{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
+:root[data-theme="dark"] .cfb-pl{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
+.cfb-end .cfb-pl{opacity:0}
+@media (max-width:760px){.cfb-pl{left:-6px}}
 .cfb-row{all:unset;position:relative;z-index:1;box-sizing:border-box;display:grid;grid-template-columns:367px minmax(0,1fr);column-gap:28px;align-items:center;
   padding:16px 16px 16px 28px;cursor:pointer;border-left:2px solid var(--rule);transition:border-color .36s cubic-bezier(.2,.7,.2,1)}
 .cfb-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -487,7 +495,9 @@ CFB_JS = r"""
   var f=b.querySelector('.cfb-if'), sb=b.querySelector('.cfb-sb'), list=b.querySelector('.cfb-list'),
       rows=[].slice.call(b.querySelectorAll('.cfb-row')), hl=document.createElement('i'), wt=0, ended=false, n=1, auto=false, started=false, away=false, loaded=false, inView=false, touched=false;
   hl.className='cfb-hl'; list.insertBefore(hl,list.firstChild);
-  function light(){ if(ended) return; rows.forEach(function(r){ r.classList.toggle('on',+r.getAttribute('data-n')===n); }); var c=rows[n-1]; hl.style.top=c.offsetTop+'px'; hl.style.height=c.offsetHeight+'px'; }
+  var pl=document.createElement('i'); pl.className='cfb-pl'; list.insertBefore(pl,list.firstChild);   /* the glass plate under the state in play, as on Subscriptions */
+  function light(){ if(ended) return; rows.forEach(function(r){ r.classList.toggle('on',+r.getAttribute('data-n')===n); }); var c=rows[n-1]; hl.style.top=c.offsetTop+'px'; hl.style.height=c.offsetHeight+'px';
+    pl.style.transform='translateY('+c.offsetTop+'px)'; pl.style.height=c.offsetHeight+'px'; }
   function label(){ sb.innerHTML=auto?'<i class="cfb-dot"></i><span>Playing</span>':'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3A.6.6 0 0 0 3 1.8z"/></svg><span>Play</span>'; }
   function send(m){ if(f.contentWindow) f.contentWindow.postMessage(m,'*'); }
   addEventListener('message',function(e){ if(e.source!==f.contentWindow) return; var d=e.data||{};
