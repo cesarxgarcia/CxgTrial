@@ -1,0 +1,61 @@
+/* the prototype panel (proto2.js): the phone, the states beside it, the control, the Try it line */
+.cfp{--accent:#6030d8;position:relative;display:grid;grid-template-columns:367px minmax(0,1fr);column-gap:38px;align-items:start}
+:root[data-theme="dark"] .cfp{--accent:#c0abf5}
+.cfp-stage{grid-column:1;grid-row:1;position:relative;width:367px;--k:.91294}
+@media (hover:hover){.cfp-stage{cursor:none}}
+.cfp-phone{position:relative;width:100%;aspect-ratio:402/874;overflow:hidden;border-radius:calc(var(--k) * 22.11px);background:#fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 40px -22px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .cfp-phone{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px -22px rgba(0,0,0,.8)}
+.cfp-scr{width:402px;height:874px;transform-origin:0 0;transform:scale(var(--k))}
+.cfp-side{grid-column:2;grid-row:1;align-self:center;justify-self:start;max-width:440px}
+.cfp-list{position:relative;display:flex;flex-direction:column}
+/* the highlight: one soft block that travels to the state in play */
+.cfp-hl{position:absolute;left:16px;right:0;top:0;height:81px;border-radius:14px;pointer-events:none;
+  background:color-mix(in srgb,var(--accent) 7%,transparent);transition:top .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme="dark"] .cfp-hl{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.cfp-row{all:unset;position:relative;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:16px 22px 16px 40px;cursor:pointer;
+  border-left:2px solid var(--rule);transition:border-color .36s cubic-bezier(.2,.7,.2,1)}
+.cfp-row:not(.br)+.cfp-row.br{margin-top:33px}   /* the branches sit apart, in their own air */
+.cfp-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cfp-t{font:600 18px/1.3 Inter,sans-serif;letter-spacing:-.01em;color:var(--soft);transition:color .36s cubic-bezier(.2,.7,.2,1)}
+.cfp-b{font:400 15px/1.45 Inter,sans-serif;color:var(--soft);opacity:.8;transition:opacity .36s cubic-bezier(.2,.7,.2,1)}
+.cfp-row:hover .cfp-t,.cfp-row.on .cfp-t{color:var(--ink)}
+.cfp-row.on{border-left-color:var(--accent)}.cfp-row.on .cfp-b{opacity:1}
+/* the control: purple glass, top right */
+.cfp-sb{all:unset;box-sizing:border-box;position:absolute;top:0;right:0;z-index:5;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;
+  border-radius:999px;font:500 13px/1 Inter,sans-serif;cursor:pointer;border:1px solid rgba(96,48,216,.22);background:rgba(96,48,216,.08);color:#4a22b8;
+  -webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);transition:background .3s,border-color .3s}
+:root[data-theme="dark"] .cfp-sb{background:rgba(192,171,245,.1);border-color:rgba(192,171,245,.28);color:#d6c9fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.cfp-sb:hover{background:rgba(96,48,216,.13);border-color:rgba(96,48,216,.32)}
+.cfp-sb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cfp-sb svg{fill:currentColor;flex:none}.cfp-sb svg[fill="none"]{fill:none}
+.cfp-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:cfpdot 1.6s ease-in-out infinite}
+@keyframes cfpdot{50%{opacity:.35}}
+/* Try it, under a line the width of the panel */
+.cfp-try{grid-column:1/-1;grid-row:2;margin-top:48px;padding-top:36px;border-top:1px solid color-mix(in srgb,var(--accent) 24%,transparent);
+  display:grid;grid-template-columns:max-content max-content;column-gap:28px;row-gap:18px;align-items:center}
+.cfp-tt{grid-column:1;margin:0;font:600 20px/1.2 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.cfp-tph{grid-column:1;justify-self:center;display:block;color:var(--accent)}
+.cfp-tl{grid-column:2;margin:0;font:400 16px/1.5 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--body)}
+.cfp-tl span{display:block}.cfp-tl b{font-weight:600;color:var(--ink)}
+/* the run's thumb, the ripple that waits after it, and the mouse over the screen: each exists only while it shows */
+.cfp-tap{position:absolute;left:0;top:0;z-index:60;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;
+  background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26);will-change:transform,opacity}
+.cfp-idle{position:absolute;z-index:59;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;animation:cfpin .5s both}
+@keyframes cfpin{from{opacity:0}}
+.cfp-idle::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;transform:scale(.3);border:1.5px solid rgba(96,48,216,.26);background:rgba(96,48,216,.06);
+  animation:cfprip 4.7s infinite,cfpripo 4.7s infinite}   /* one ring at a time: 3.6s out, then a 1.1s beat */
+@keyframes cfprip{0%{transform:scale(.35);animation-timing-function:cubic-bezier(.33,0,.25,1)}75.86%,100%{transform:scale(1.35)}}
+@keyframes cfpripo{0%{opacity:0;animation-timing-function:cubic-bezier(.33,0,.25,1)}22.76%{opacity:.5;animation-timing-function:cubic-bezier(.33,0,.25,1)}75.86%,100%{opacity:0}}
+.cfp-cur{position:absolute;left:0;top:0;z-index:61;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;
+  background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26)}
+.cfp-cur.press::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(96,48,216,.3);animation:cfppress .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes cfppress{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+/* phone: the screen, the control and the states under it, then Try it; inside the page's gutter */
+@media (max-width:760px){
+  .cfp{display:flex;flex-direction:column;align-items:stretch;padding:0 var(--mb,22px)}
+  .cfp-stage{align-self:center;width:min(367px,100%)}
+  .cfp-side{display:flex;flex-direction:column;gap:24px;padding-top:32px;max-width:none}
+  .cfp-sb{position:static;align-self:flex-start}
+  .cfp-t{font-size:16px}.cfp-b{font-size:14px}.cfp-row{padding:14px 16px 14px 28px}.cfp-hl{left:10px}
+  .cfp-try{margin-top:40px;padding-top:28px}.cfp-tl{font-size:15px}}

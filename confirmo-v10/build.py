@@ -8,7 +8,7 @@ Run: python3 confirmo-v10/build.py (from ~/Claude/CxgCases)"""
 import os, re, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v10.4'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+K.VERSION = 'v11'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -37,7 +37,7 @@ def eq(groups, hmax, cls='', spacer=0, match=None):
             y0, y1 = (v / h for v in RINGS[n])
             img = (f'<div class="cf-rw">{img}<span class="cring" style="top:calc({y0 * 100:.2f}% - var(--rp));'
                    f'height:calc({(y1 - y0) * 100:.2f}% + 2 * var(--rp))"></span></div>')
-        return f'<figure style="flex:{w / h:.4f} 1 0%">{img}<figcaption>{c}</figcaption></figure>'
+        return f'<figure style="flex:{w / h:.4f} 1 0%">{img}' + (f'<figcaption>{c}</figcaption>' if c else '') + '</figure>'
     gn = len(items) - 1 + (len(groups) - 1 if spacer else 0)   # gaps, the spacer counts as one more item
     mw = (f';max-width:calc({match[1]}px * {ar(match[0]):.4f} + {sum(len(g) for g in match[0]) - 1} * var(--g))'
           if match else '')
@@ -51,32 +51,34 @@ RINGS = {'v1-wf': (125, 230), 'bc-wallet': (1160, 1332), 'hold-next': (1017, 124
 
 # ---------------------------------------------------------------- top: the synopsis, v4 in all its glory
 body = K.top(
-    '4x payment success.<br>$135M recovered.',
+    '3x payment success.<br>$135M recovered.',
     'Confirmo processes crypto payments for merchants. $750M a year reached its checkout, on a backend nobody could touch. '
-    'I redesigned the flow on top of it. Payment success rose 4x in key markets, from '
-    '11% to 43%, and 3x overall, from 9% to 27%: successful payments grew from $68M to $203M a year.',
+    'I redesigned the flow on top of it. Payment success rose 4x in key markets, from 11% to 43%, and 3x overall, from 9% '
+    'to 27%: successful payments grew from $68M to $203M a year.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 hero = (eq([[('hero-network', 'Final checkout: Select network, the token held in the button until the buyer goes on',
-               '<b>Network.</b> Picked, and nothing locked yet.'),
+               ''),
               ('hero-wallet', 'Final checkout: Wallet Connect, Trust Wallet connected, the button ready to pay',
-               '<b>Payment.</b> Wallet connected, one tap to pay.'),
-              ('hero-paid', 'Final checkout: Paid, with the payment history', '<b>Paid.</b> Safe to close.')]],
+               ''),
+              ('hero-paid', 'Final checkout: Paid, with the payment history', '')]],
            hmax=560, cls='cf-hero2')
-        + '<p class="cf-cap">The checkout as it shipped. <a href="https://confirmo.com/resources/demo">Live demo at '
-          'confirmo.com</a></p>')
+        + '<p class="cf-cap cf-demo"><a class="cf-tag" href="https://confirmo.com/resources/demo" target="_blank" rel="noopener">'
+          'Live demo at confirmo.com'
+          '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M4 11L11 4M5.5 4H11v5.5" '
+          'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>')
 body += kit.panel(hero) + '\n'
 
 # ---------------------------------------------------------------- 1. the 3 problems, v0 (v8.2)
 TRIO = ('<div class="pf-trio">'
-        '<div class="cs-panel"><b>The backend was off limits.</b><span>$750M a year ran through it.</span></div>'
+        '<div class="cs-panel"><b>The backend was off limits.</b><span>The whole company ran on it.</span></div>'
         '<div class="cs-panel"><b>The order was backwards.</b><span>How to pay came last. It should come first.</span></div>'
         '<div class="cs-panel"><b>The back button was missing.</b><span>By the payment screen, the invoice already existed.'
         '</span></div></div>')
 body += kit.section(
     kit.block('The checkout had 3 problems, and the backend was behind all of them.',
-              'I was Confirmo’s first designer. An audit, the support tickets and workshops with every team turned up 78 '
-              'problems, and one request above all: a back button.',
+              'I was Confirmo’s first designer, working directly with the CPO and the front-end team. An audit, the support '
+              'tickets and workshops with every team turned up 78 issues, and one request above all: a back button.',
               'The checkout couldn’t go back because of one tap. One network tap fired 6 events, and none could be undone: it saved the '
               'pair, locked the rate for 15 minutes, created the invoice, linked an address to it, pushed the buyer to pay, and '
               'showed the address.'),
@@ -86,7 +88,7 @@ body += kit.section(
                            s('v0-payment', 'Original checkout: payment screen with the total, a QR code, the address and Pay from wallet, all on one screen')], [
         '<b>Token.</b> One tap moves on.',
         '<b>Network.</b> One tap fires all 6 events.',
-        '<b>Payment.</b> No way back. Of the 9 in 10 payments lost, 8 were lost here.']), 'cs-3 cf-v0')))
+        '<b>Payment.</b> No way back. 80% of all payments were lost here.']), 'cs-3 cf-v0')))
 
 # ---------------------------------------------------------------- 2. the layer IS the forward button: v1 refused, v2 failed, v3 Next (v8.2's 2 sections in one; v9's ringed row)
 body += kit.section(
@@ -125,22 +127,24 @@ def stackrow():
 
 body += kit.section(
     kit.block('The forward button took on 3 jobs, and carried the whole checkout.',
-              'In v4, Next became the checkout’s main button. It guides the first picks, holds the network tap until '
-              'the buyer chooses to go on, and keeps amount and token in sight to the end, because buyers had been sending '
-              'wrong amounts and wrong tokens.'),
+              'The forward button shipped with Next in v3, on live traffic in our key markets, and I kept improving it with every release. '
+              'By v4 it guided the first picks, held the network tap until the buyer chose to go on, and kept amount and '
+              'token in sight to the end, because buyers had been sending wrong amounts and wrong tokens.'),
     kit.panel(stackrow()))
 
 # ---------------------------------------------------------------- 4. v4 overall: the finished look (v9)
 body += kit.section(
-    kit.block('v4 kept v3’s flow, and gave it a finished look.',
-              'v3’s test results were good, but our CEO wanted more of the brand in it. I disagreed, and compromised: the brand '
+    kit.block('v3 proved the mechanics. v4 fixed the dated look.',
+              'Live traffic proved v3’s mechanics worked. But it still ran on a dated look, and for new users the look is a key '
+              'factor in trusting a payment. Our CEO also wanted more of the brand in it. I disagreed, and compromised: the brand '
               'came back, the new mechanics stayed. That split the mechanics from the look, so in v4 the look could change on '
-              'its own. The purple and yellow frame gave way to a white ground, colour held back except for the timers, and '
-              'the button became the core of Confirmo’s first design system. Working isn’t enough for a payment. It has to '
-              'look like a solid business stands behind it.'),
+              'its own.',
+              'v4 polished and tuned every component until the checkout looked solid and finished, which v3 never did. The purple '
+              'and yellow frame gave way to a white ground, colour held back except for the timers. The button became the core '
+              'of Confirmo’s first design system, built for reuse and efficiency: a few components doing the job of many.'),
     kit.panel(eq([[('mp-green', 'White-label checkout in green: Manual Payment, the amount, address and price breakdown',
                     '<b>White-label.</b> Every colour comes from one client colour.')],
-                  [('ds-board', 'Design system board: the Confirmo button in 8 states, line items, buttons and controls',
+                  [('ds-board', 'Design system board: the Confirmo button in 8 states, buttons, line items and controls',
                     '<b>Design system.</b> The button, its states, and the parts around it.')]],
                  hmax=640)))
 
@@ -155,19 +159,20 @@ growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by
           '<p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
     kit.block('Every release climbed, on a backend that never changed.',
-              'Success is the share of payments that reached the checkout and went through. It rose with every release, and '
-              'most with v4, the finished release: to 27% across all markets, and to 43% in the 2 key markets, where every '
-              'release went first.'),
+              'Success is the share of payments that reached the checkout and went through. It rose with every release: '
+              'to 27% across all markets by v4, and to 43% in the 2 key markets, '
+              'where every release went first.'),
     kit.panel(growth, cls='cf-bare'))
 
 # ---------------------------------------------------------------- 6. Subscriptions, via v5 (v8.2)
 body += kit.section(
-    kit.block('Wallet first needed the backend. Subscriptions had it from day one.',
-              'The order was still backwards. v5 put it right: start with the wallet, not the token. The wallet shows which '
-              'tokens the buyer holds, so the checkout offers only those, on the right network. Nothing to pick, nothing to go '
-              'back to. It waited on a backend change that never came to the checkout.',
-              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It was built '
-              'wallet first from day one, on the checkout’s button, design system and white-label. That was its head start.'),
+    kit.block('Subscriptions started with what the checkout couldn’t have.',
+              'Subscriptions was Confirmo’s first new product in almost a decade, launched with Circle and Solana. It shared '
+              'the checkout’s mechanics: selecting, paying and confirming are the same action in both. So it could inherit '
+              'the checkout’s solutions, even the one the checkout never shipped.',
+              'That was v5, wallet first. The wallet shows which tokens the buyer holds, so only those are offered, on the '
+              'right network. Nothing to pick, nothing to go back to. It needed a backend change. When we set Subscriptions up, I proposed building it on v5, with the checkout’s button, design '
+              'system and white-label. That was its head start.'),
     kit.panel(eq([[('wallet-1', 'v5, the wallet-first checkout: select a wallet first, MetaMask and Trust Wallet detected',
                     '<b>v5.</b> The wallet comes first.'),
                    ('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
@@ -175,11 +180,9 @@ body += kit.section(
                  hmax=560)))
 
 def proto_html():
-    """the lifted prototype, minus what this page never shows: the hint and controls, and the thumbnails of the strip the
-    loop clicks (the strip's bare buttons stay: they are how the loop changes screens)"""
-    h = re.sub(r'<p class="hint">.*?</p>|<div class="ctl">.*?</div>', '', open(f'{D}/proto/proto.html').read(), flags=re.S)
-    a = h.index('<div class="steps">'); b = h.index('aria-label="Next">&rarr;</button></div>', a)
-    return h[:a] + re.sub(r'<div class="ph img"[^>]*>(?:<img [^>]*>)?</div>', '', h[a:b]) + h[b:]
+    """the prototype panel (proto2/): only what it shows, the phone, the states, the control and Try it. Its screens are
+    strings in proto2/screens.js, built by proto2.js when they come on stage (the old proto/ and proto-loop.js are unused)"""
+    return open(f'{D}/proto2/panel.html').read()
 
 # ---------------------------------------------------------------- 7. AI: 2 wireframes + 2 finals (v7.2's slice, select and activated), then the prototype (v9)
 body += kit.section(
@@ -188,15 +191,15 @@ body += kit.section(
               'screens went straight to high fidelity and looked finished, but I couldn’t vouch for them, so I stepped back: AI '
               'laid the PRD’s pieces out as a wireframe, and I built the flow from there.',
               'The time it saved went into a prototype I prompted too. Testers went off script, picked a token they had no '
-              'balance in, and got stuck. Refresh balances came from that, before launch.'),
+              'balance in, and got stuck. Refresh balances came from that, before launch. It was my last project at Confirmo.'),
     kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment, balances per chain',
                     '<b>Wireframe.</b> Select payment.'),
                    ('wf-3', 'Subscriptions wireframe: subscription activated', '<b>Wireframe.</b> Activated.')],
                   [('subs-hifi', 'Subscriptions, high fidelity: choose a token, with Refresh balances',
-                    '<b>Shipped.</b> Pick a token, with Refresh balances.'),
+                    '<b>Shipped.</b> Pick a token.'),
                    ('subs-done', 'Subscriptions, high fidelity: Pro Monthly activated, charged in USDC on Ethereum',
                     '<b>Shipped.</b> Activated, €29 a month.')]], hmax=520)),
-    kit.panel('<div class="protoband cf-proto">' + proto_html() + '</div>', cls='cf-protopanel'))
+    kit.panel(proto_html(), cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 8. the close: a recap, type-led (v9)
 body += kit.section(
@@ -207,9 +210,20 @@ body += kit.section(
 
 # ---------------------------------------------------------------- styles and scripts
 CSS = """
+.cs-top .cs-lede{max-width:none}
+.cs section{margin-top:clamp(64px,9vw,128px)}
 .cs-3 figcaption b{margin-right:0}
 .cf-cap{margin-top:clamp(20px,3vw,32px);text-align:center;font-size:14px;color:var(--body)}
 .cf-cap a,.cs-text a{color:var(--ink);text-underline-offset:3px}
+/* the live demo: a purple glass tag, like the prototype's control */
+.cf-cap.cf-demo{margin-top:clamp(36px,4.5vw,64px)}
+.cf-cap a.cf-tag{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font:500 13px/1 Inter,sans-serif;text-decoration:none;
+  border:1px solid rgba(96,48,216,.22);background:rgba(96,48,216,.08);color:#4a22b8;-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);transition:background .3s,border-color .3s}
+.cf-cap a.cf-tag:hover{background:rgba(96,48,216,.13);border-color:rgba(96,48,216,.32)}
+.cf-cap a.cf-tag:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cf-cap a.cf-tag svg{flex:none}
+:root[data-theme="dark"] .cf-cap a.cf-tag{background:rgba(192,171,245,.1);border-color:rgba(192,171,245,.28);color:#d6c9fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
 /* the 3 button crops are wide: on a phone, one per line so the button reads */
 /* v4 button panel: labels | the 3 states stacked | the screen they live on | label (the cxd layout) */
 .cf-btn{--w:min(300px,24vw);display:grid;grid-template-columns:1fr var(--w) var(--w) 1fr;gap:0 clamp(16px,2.4vw,32px);max-width:1100px;margin-inline:auto;align-items:stretch}
@@ -363,6 +377,6 @@ HEAD = """<script>/* the lifted prototype keys its dark rules to data-theme on t
 """
 K.ORDER = [('confirmo-v10' if a == 'confirmo' else a, n) for a, n in K.ORDER]
 K.write_case('confirmo-v10', 'Confirmo · Cesar Garcia', body, tint='#6030d8',
-             desc='4x payment success. $135M recovered.',
-             css_extra=open(f'{D}/proto/proto.css').read() + CSS, head_extra=HEAD,
-             tail_extra=open(f'{D}/proto/proto.js.html').read() + '<script>' + open(f'{D}/proto-loop.js').read() + '</script>')
+             desc='3x payment success. $135M recovered.',
+             css_extra=open(f'{D}/proto2/proto2.css').read() + CSS, head_extra=HEAD,
+             tail_extra='<script>' + open(f'{D}/proto2/screens.js').read() + open(f'{D}/proto2/proto2.js').read() + '</script>')
