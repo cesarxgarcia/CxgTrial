@@ -843,7 +843,7 @@ auto=false; (document.fonts?document.fonts.ready:Promise.resolve()).then(EMBED?f
 /* Live: the liquid runs on the button, nothing else. Drawer: Live set at once (no liquid), then the payment with the
    drawer open, then the drawer folds (his calls 2026-12-05) */
 function jump(n){ mine(); clear(); if(n===1){ fresh(); return; } ready(); if(n===2) return;
-  if(n===4){ selNet(); requestAnimationFrame(function(){ requestAnimationFrame(function(){ frame.classList.remove('notr'); later(function(){ push(); later(function(){ finger(els().btns[2],function(){ pressDown(); later(function(){ pressUp(); drawerTo(false); },150); },null,{dur:760,ease:'cubic-bezier(.45,0,.25,1)'}); },300); },300);   /* the fold is a tap on the button, as in the run (his call) */ }); }); return; }
+  if(n===4){ selNet(); requestAnimationFrame(function(){ requestAnimationFrame(function(){ frame.classList.remove('notr'); later(function(){ push(); later(pressDown,750); later(function(){ pressUp(); drawerTo(false); },900); },300);   /* no finger (his eye is already on the button): the button presses and the fold starts on its release, at the same beat as before (his call) */ }); }); return; }
   frame.classList.remove('notr'); void frame.offsetWidth; selNet(); }
 addEventListener('message',function(ev){ var d=ev.data||{}; if(!d.cfb) return;
   if(d.cfb==='play') run(); else if(d.cfb==='stop') mine(); else if(d.cfb==='go') jump(d.n); });
