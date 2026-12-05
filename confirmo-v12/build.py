@@ -232,7 +232,7 @@ body += kit.section(
 # ---------------------------------------------------------------- styles and scripts
 CSS = """
 /* v12 (his call 2026-12-05): a bit of lush from the live cxd page, the spartan look kept. The live page's colour and its
-   soft glow at the top; the hero's second line in its purple gradient; the image panels edge to edge */
+   soft glow at the top; the hero's second line in its purple gradient (edge-to-edge panels tried and removed, his call) */
 html:root{--bg:#f5f3fa;--glow:rgba(111,69,224,.05)}
 @media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#12101a;--glow:rgba(192,171,245,.07)}}
 html:root[data-theme="dark"]{--bg:#12101a;--glow:rgba(192,171,245,.07)}
@@ -244,9 +244,6 @@ html{overflow-x:clip}
   -webkit-text-fill-color:transparent;color:#6f45e0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cs h1 em{background-image:linear-gradient(115deg,#e8e0ff 10%,#c0abf5 78%)}}
 :root[data-theme="dark"] .cs h1 em{background-image:linear-gradient(115deg,#e8e0ff 10%,#c0abf5 78%)}
-/* edge to edge: the panel runs the full window; its padding grows by the same amount, so what sits inside keeps its width */
-main>.cs-panel:not(.cf-bare),main>section>.cs-panel:not(.cf-bare){margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;
-  padding-left:calc(50vw - 50% + clamp(24px,6vw,88px));padding-right:calc(50vw - 50% + clamp(24px,6vw,88px))}
 
 .cs-top .cs-lede{max-width:none}
 .cs section{margin-top:clamp(64px,9vw,128px)}

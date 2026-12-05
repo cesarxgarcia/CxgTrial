@@ -130,7 +130,7 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
   .cfp-try{margin-top:40px;padding-top:28px}.cfp-tl{font-size:15px}}
 
 /* v12 (his call 2026-12-05): a bit of lush from the live cxd page, the spartan look kept. The live page's colour and its
-   soft glow at the top; the hero's second line in its purple gradient; the image panels edge to edge */
+   soft glow at the top; the hero's second line in its purple gradient (edge-to-edge panels tried and removed, his call) */
 html:root{--bg:#f5f3fa;--glow:rgba(111,69,224,.05)}
 @media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#12101a;--glow:rgba(192,171,245,.07)}}
 html:root[data-theme="dark"]{--bg:#12101a;--glow:rgba(192,171,245,.07)}
@@ -142,9 +142,6 @@ html{overflow-x:clip}
   -webkit-text-fill-color:transparent;color:#6f45e0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cs h1 em{background-image:linear-gradient(115deg,#e8e0ff 10%,#c0abf5 78%)}}
 :root[data-theme="dark"] .cs h1 em{background-image:linear-gradient(115deg,#e8e0ff 10%,#c0abf5 78%)}
-/* edge to edge: the panel runs the full window; its padding grows by the same amount, so what sits inside keeps its width */
-main>.cs-panel:not(.cf-bare),main>section>.cs-panel:not(.cf-bare){margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;
-  padding-left:calc(50vw - 50% + clamp(24px,6vw,88px));padding-right:calc(50vw - 50% + clamp(24px,6vw,88px))}
 
 .cs-top .cs-lede{max-width:none}
 .cs section{margin-top:clamp(64px,9vw,128px)}
@@ -434,7 +431,7 @@ main>.cs-panel:not(.cf-bare),main>section>.cs-panel:not(.cf-bare){margin-left:ca
 @font-face{font-family:'IBM Plex Mono';font-weight:700;font-display:swap;src:url(fonts/IBMPlexMono-700.woff2) format('woff2')}</style>
 </head><body>
 <div class="cs">
-<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v12 · 5 Dec 20:42</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
+<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v12 · 5 Dec 20:46</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
 <main>
 <header class="cs-top">
   <h1>3x payment success.<br><em>$135M recovered.</em></h1>
