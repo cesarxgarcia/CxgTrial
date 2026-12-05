@@ -218,8 +218,9 @@ svg { display: block; flex: none; }
 .cbw .cbtn>.net>.stk,.cbw .cbtn .net-clip>.chain,.cbw .old .stk,.cbw .old .chain,.cbw .onet>.stk,.cbw .onet .chain{visibility:hidden}
 .iso .cbw .hold>.net,.iso .cbw .hold>.ccopy{visibility:hidden}
 .cbw .cbtn>.cbody,.cbw .old>.cbody{visibility:hidden}
-.ccopy .rw{height:0;opacity:0;overflow:hidden;transition:height .3s cubic-bezier(.2,.7,.2,1),opacity .3s cubic-bezier(.2,.7,.2,1)}
-.ccopy[data-c="1"] .ra,.ccopy[data-c="2"] .ra,.ccopy[data-c="2"] .rc{height:19px;opacity:1}
+.ccopy .rw{height:0;opacity:0;overflow:visible;transition:height .3s cubic-bezier(.2,.7,.2,1),opacity .14s linear}
+/* a new line is never cut: it dissolves in whole while its row opens and the block moves with it; closing, it goes first */
+.ccopy[data-c="1"] .ra,.ccopy[data-c="2"] .ra,.ccopy[data-c="2"] .rc{height:19px;opacity:1;transition:height .3s cubic-bezier(.2,.7,.2,1),opacity .3s cubic-bezier(.2,.7,.2,1) .04s}
 .hold .pipf{opacity:0;transition:opacity .38s cubic-bezier(0,0,.4,1) .06s}.hold[data-c="2"] .pipf{opacity:1}
 .hold .net>.stk{transition:opacity .38s cubic-bezier(0,0,.4,1) .06s}.hold[data-c="2"] .net>.stk{opacity:0}
 .ccopy .on{display:none}.ccopy[data-c="2"] .on{display:flex}.ccopy[data-c="2"] .sel{display:none}
