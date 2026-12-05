@@ -312,7 +312,9 @@ CSS = """
   background:rgba(96,48,216,.07);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
 .cring::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-  background:linear-gradient(115deg,rgba(96,48,216,.42) 0%,rgba(255,255,255,.9) 14%,rgba(96,48,216,.32) 30%,rgba(96,48,216,.28) 70%,rgba(255,255,255,.8) 86%,rgba(96,48,216,.42) 100%);
+  /* the light follows the scroll (his call 2026-12-05): --sa turns the light a little, --so slides the two glints along the edge;
+     both come from where the ring sits in the window, so scrolling back runs it back */
+  background:linear-gradient(calc(115deg + var(--sa,0deg)),rgba(96,48,216,.42) 0%,rgba(255,255,255,.9) calc(14% + var(--so,0%)),rgba(96,48,216,.32) calc(30% + var(--so,0%)),rgba(96,48,216,.28) calc(70% + var(--so,0%)),rgba(255,255,255,.8) calc(86% + var(--so,0%)),rgba(96,48,216,.42) 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cring{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
 :root[data-theme="dark"] .cring{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
@@ -437,6 +439,13 @@ CSS = """
   /* the lifted rules skip rendering screens off view (content-visibility:auto); here the prototype is one screen, keep it drawn */
   .cf-proto .ph{content-visibility:visible}}
 """
+RING_JS = r"""
+/* the rings' glints move gently with the scroll, as if the light source shifted a little */
+(function(){ var rs=[].slice.call(document.querySelectorAll('.cring')); if(!rs.length) return; var on=false;
+  function f(){ on=false; var H=innerHeight; rs.forEach(function(r){ var b=r.getBoundingClientRect(); if(b.bottom<-200||b.top>H+200) return;
+    var t=Math.max(-1,Math.min(1,((b.top+b.height/2)/H-.5)*2)); r.style.setProperty('--sa',(t*-12).toFixed(2)+'deg'); r.style.setProperty('--so',(t*-6).toFixed(2)+'%'); }); }
+  addEventListener('scroll',function(){ if(!on){ on=true; requestAnimationFrame(f); } },{passive:true}); addEventListener('resize',f); f(); })();
+"""
 CFB_JS = r"""
 /* v11.1, section 3: the v4 loop in its frame; the frame says which state is on and whether it plays; the page lights the
    state, and plays, pauses or jumps the loop */
@@ -478,7 +487,7 @@ K.ORDER = [('confirmo-v10' if a == 'confirmo' else a, n) for a, n in K.ORDER]
 K.write_case('confirmo-v10', 'Confirmo · Cesar Garcia', body, tint='#6030d8',
              desc='3x payment success. $135M recovered.',
              css_extra=open(f'{D}/proto2/proto2.css').read() + CSS, head_extra=HEAD,
-             tail_extra='<script>' + open(f'{D}/proto2/screens.js').read() + open(f'{D}/proto2/proto2.js').read() + CFB_JS + '</script>')
+             tail_extra='<script>' + open(f'{D}/proto2/screens.js').read() + open(f'{D}/proto2/proto2.js').read() + CFB_JS + RING_JS + '</script>')
 
 # v11.1: the v4 loop's embed build goes beside the page as proto4/ (built by _work/v4loop/build_loop.py)
 import shutil as _sh
