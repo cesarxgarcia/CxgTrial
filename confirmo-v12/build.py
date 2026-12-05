@@ -259,6 +259,14 @@ html{overflow-x:clip}
 .cf-cap a.cf-tag:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cf-cap a.cf-tag svg{flex:none}
 :root[data-theme="dark"] .cf-cap a.cf-tag{background:rgba(192,171,245,.1);border-color:rgba(192,171,245,.28);color:#d6c9fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+/* v12 (his call 2026-12-05): the Live demo tag on the rings' glass, with their shimmer edge, moving gently with the scroll */
+.cf-cap a.cf-tag{position:relative;border-color:transparent;background:rgba(96,48,216,.07);-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18);will-change:transform}
+.cf-cap a.cf-tag:hover{background:rgba(96,48,216,.12);border-color:transparent}
+.cf-cap a.cf-tag::before{inset:-1px;pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-cap a.cf-tag{border-color:transparent;background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
+:root[data-theme="dark"] .cf-cap a.cf-tag{border-color:transparent;background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
+:root[data-theme="dark"] .cf-cap a.cf-tag:hover{background:rgba(192,171,245,.13)}
 /* the 3 button crops are wide: on a phone, one per line so the button reads */
 /* v4 button panel: labels | the 3 states stacked | the screen they live on | label (the cxd layout) */
 .cf-btn{--w:min(300px,24vw);display:grid;grid-template-columns:1fr var(--w) var(--w) 1fr;gap:0 clamp(16px,2.4vw,32px);max-width:1100px;margin-inline:auto;align-items:stretch}
@@ -328,7 +336,7 @@ html{overflow-x:clip}
   /* a very thin glass slab over the component: clear (no frost), a slight purple tint, a hairline edge that catches the light */
   background:rgba(96,48,216,.07);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
-.cring::before,.cf-glass::before,.cfp .cfp-hl::before,.cfb-pl::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+.cring::before,.cf-glass::before,.cfp .cfp-hl::before,.cfb-pl::before,.cf-cap a.cf-tag::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
   /* the light runs around the rect with the scroll (his calls 2026-12-05): a conic edge with two glints, opposite; --ca turns
      it from where the ring sits in the window, so scrolling down sends the glints round and scrolling back runs them back */
   background:conic-gradient(from calc(290deg + var(--ca,0deg)),rgba(255,255,255,.9) 0deg,rgba(96,48,216,.32) 30deg,rgba(96,48,216,.28) 150deg,rgba(255,255,255,.8) 180deg,rgba(96,48,216,.3) 210deg,rgba(96,48,216,.34) 330deg,rgba(255,255,255,.9) 360deg);
@@ -497,7 +505,7 @@ html{overflow-x:clip}
 """
 RING_JS = r"""
 /* the rings' glints run around each rect with the scroll: a quarter turn across the window, gently (his word) */
-(function(){ var rs=[].slice.call(document.querySelectorAll('.cring')); if(!rs.length) return; var on=false;
+(function(){ var rs=[].slice.call(document.querySelectorAll('.cring,.cf-cap a.cf-tag')); if(!rs.length) return; var on=false;
   function f(){ on=false; var H=innerHeight; rs.forEach(function(r){ var b=r.getBoundingClientRect(); if(b.bottom<-200||b.top>H+200) return;
     var t=Math.max(-1,Math.min(1,((b.top+b.height/2)/H-.5)*2)); r.style.setProperty('--ca',(t*-45).toFixed(2)+'deg'); }); }
   addEventListener('scroll',function(){ if(!on){ on=true; requestAnimationFrame(f); } },{passive:true}); addEventListener('resize',f); f(); })();
