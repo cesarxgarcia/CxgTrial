@@ -37,6 +37,7 @@ def eq(groups, hmax, cls='', spacer=0, match=None):
             y0, y1 = (v / h for v in RINGS[n])
             img = (f'<div class="cf-rw">{img}<span class="cring" style="top:calc({y0 * 100:.2f}% - var(--rp));'
                    f'height:calc({(y1 - y0) * 100:.2f}% + 2 * var(--rp))"></span></div>')
+        if n == 'ds-board': img = f'<div class="cf-glass">{img}</div>'   # the board on the rings' shimmer glass (his call 2026-12-05)
         return f'<figure style="flex:{w / h:.4f} 1 0%">{img}' + (f'<figcaption>{c}</figcaption>' if c else '') + '</figure>'
     gn = len(items) - 1 + (len(groups) - 1 if spacer else 0)   # gaps, the spacer counts as one more item
     mw = (f';max-width:calc({match[1]}px * {ar(match[0]):.4f} + {sum(len(g) for g in match[0]) - 1} * var(--g))'
@@ -311,13 +312,22 @@ CSS = """
   /* a very thin glass slab over the component: clear (no frost), a slight purple tint, a hairline edge that catches the light */
   background:rgba(96,48,216,.07);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
-.cring::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+.cring::before,.cf-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
   /* the light runs around the rect with the scroll (his calls 2026-12-05): a conic edge with two glints, opposite; --ca turns
      it from where the ring sits in the window, so scrolling down sends the glints round and scrolling back runs them back */
   background:conic-gradient(from calc(290deg + var(--ca,0deg)),rgba(255,255,255,.9) 0deg,rgba(96,48,216,.32) 30deg,rgba(96,48,216,.28) 150deg,rgba(255,255,255,.8) 180deg,rgba(96,48,216,.3) 210deg,rgba(96,48,216,.34) 330deg,rgba(255,255,255,.9) 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cring{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
 :root[data-theme="dark"] .cring{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
+/* the design system board on the same glass, in place of its white frame (his call 2026-12-05); the board itself is captured
+   on a clear ground (_work/ds/cap-1205b.js, frame background cleared), corners as before (37 of 2285 x 1586) */
+.cf-glass{position:relative;border-radius:1.62% / 2.33%;background:rgba(96,48,216,.07);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
+.cf-glass .cs-shot{filter:none;position:relative;z-index:1}
+.cf-glass::before{z-index:2;pointer-events:none}
+/* dark: the components are drawn for a light ground, so the glass stays light (a milky pane) for them to read */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-glass{background:rgba(244,241,252,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px -12px rgba(0,0,0,.5)}}
+:root[data-theme="dark"] .cf-glass{background:rgba(244,241,252,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px -12px rgba(0,0,0,.5)}
 
 /* v8 prototype: the loop's states beside the one big screen (proto-loop.js), Failed and Support under a divider; no strip, no R and F */
 @media (min-width:761px){
@@ -451,7 +461,7 @@ CSS = """
 """
 RING_JS = r"""
 /* the rings' glints run around each rect with the scroll: a quarter turn across the window, gently (his word) */
-(function(){ var rs=[].slice.call(document.querySelectorAll('.cring')); if(!rs.length) return; var on=false;
+(function(){ var rs=[].slice.call(document.querySelectorAll('.cring,.cf-glass')); if(!rs.length) return; var on=false;
   function f(){ on=false; var H=innerHeight; rs.forEach(function(r){ var b=r.getBoundingClientRect(); if(b.bottom<-200||b.top>H+200) return;
     var t=Math.max(-1,Math.min(1,((b.top+b.height/2)/H-.5)*2)); r.style.setProperty('--ca',(t*-45).toFixed(2)+'deg'); }); }
   addEventListener('scroll',function(){ if(!on){ on=true; requestAnimationFrame(f); } },{passive:true}); addEventListener('resize',f); f(); })();
