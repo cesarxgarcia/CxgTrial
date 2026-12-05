@@ -8,7 +8,7 @@ Run: python3 confirmo-v10/build.py (from ~/Claude/CxgCases)"""
 import os, re, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v10.2'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+K.VERSION = 'v10.3'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
