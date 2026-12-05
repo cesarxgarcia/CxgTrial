@@ -839,8 +839,11 @@ phone.addEventListener('pointerleave',function(){ if(cur){ cur.remove(); cur=nul
 phone.addEventListener('pointerdown',function(ev){ if(ev.pointerType!=='mouse'||!cur) return; cur.classList.remove('press'); void cur.offsetWidth; cur.classList.add('press'); });
 auto=false; (document.fonts?document.fonts.ready:Promise.resolve()).then(EMBED?fresh:ready);
 /* on the case page: the page plays it, pauses it, and jumps to a state from its list */
+/* Live: the liquid runs on the button, nothing else. Drawer: Live set at once (no liquid), then the payment with the
+   drawer open, then the drawer folds (his calls 2026-12-05) */
 function jump(n){ mine(); clear(); if(n===1){ fresh(); return; } ready(); if(n===2) return;
-  frame.classList.remove('notr'); void frame.offsetWidth; selNet(); if(n===4) later(function(){ push(); later(function(){ drawerTo(false); },700); },500); }
+  if(n===4){ selNet(); requestAnimationFrame(function(){ requestAnimationFrame(function(){ frame.classList.remove('notr'); later(function(){ push(); later(function(){ drawerTo(false); },900); },300); }); }); return; }
+  frame.classList.remove('notr'); void frame.offsetWidth; selNet(); }
 addEventListener('message',function(ev){ var d=ev.data||{}; if(!d.cfb) return;
   if(d.cfb==='play') run(); else if(d.cfb==='stop') mine(); else if(d.cfb==='go') jump(d.n); });
 })();

@@ -331,6 +331,8 @@ CSS = """
 /* the plates' edge is quieter than the rings' (his call 2026-12-05): softer glints, the rim a touch lighter */
 .cf-glass::before,.cfp .cfp-hl::before{background:conic-gradient(from 290deg,rgba(255,255,255,.5) 0deg,rgba(96,48,216,.24) 30deg,rgba(96,48,216,.2) 150deg,rgba(255,255,255,.42) 180deg,rgba(96,48,216,.22) 210deg,rgba(96,48,216,.25) 330deg,rgba(255,255,255,.5) 360deg)}
 .cf-glass .cf-dk{position:absolute;inset:0;display:none}
+/* each glass edge on its own layer: drawn once, not repainted by the animations around it */
+.cring,.cf-glass::before,.cfp .cfp-hl{will-change:transform}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-glass .cf-dk{display:block}:root:not([data-theme="light"]) .cf-glass .cs-shot:not(.cf-dk){visibility:hidden}}
 :root[data-theme="dark"] .cf-glass .cf-dk{display:block}:root[data-theme="dark"] .cf-glass .cs-shot:not(.cf-dk){visibility:hidden}
 /* dark: as clear as the rings on the 3 v's (his call 2026-12-05) */
@@ -483,7 +485,7 @@ CFB_JS = r"""
    state, and plays, pauses or jumps the loop */
 (function(){ var b=document.querySelector('.cfb'); if(!b) return;
   var f=b.querySelector('.cfb-if'), sb=b.querySelector('.cfb-sb'), list=b.querySelector('.cfb-list'),
-      rows=[].slice.call(b.querySelectorAll('.cfb-row')), hl=document.createElement('i'), wt=0, ended=false, n=1, auto=false, started=false, away=false, loaded=false, inView=false;
+      rows=[].slice.call(b.querySelectorAll('.cfb-row')), hl=document.createElement('i'), wt=0, ended=false, n=1, auto=false, started=false, away=false, loaded=false, inView=false, touched=false;
   hl.className='cfb-hl'; list.insertBefore(hl,list.firstChild);
   function light(){ if(ended) return; rows.forEach(function(r){ r.classList.toggle('on',+r.getAttribute('data-n')===n); }); var c=rows[n-1]; hl.style.top=c.offsetTop+'px'; hl.style.height=c.offsetHeight+'px'; }
   function label(){ sb.innerHTML=auto?'<i class="cfb-dot"></i><span>Playing</span>':'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3A.6.6 0 0 0 3 1.8z"/></svg><span>Play</span>'; }
@@ -500,9 +502,10 @@ CFB_JS = r"""
   addEventListener('resize',align); rows.forEach(function(r){ var i=r.querySelector('img'); if(!i.complete) i.addEventListener('load',align); });
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(align); align();
   function wake(){ ended=false; b.classList.remove('cfb-end'); }
-  rows.forEach(function(r){ r.addEventListener('click',function(){ away=false; wake(); send({cfb:'go',n:+r.getAttribute('data-n')}); }); });
-  sb.addEventListener('click',function(){ away=false; if(!auto) wake(); send(auto?{cfb:'stop'}:{cfb:'play'}); });
-  function start(){ if(started||!loaded||!inView) return; started=true; setTimeout(function(){ send({cfb:'play'}); },600); }
+  /* a click on a row or on Play before the first run starts cancels that run: what he picks is what plays */
+  rows.forEach(function(r){ r.addEventListener('click',function(){ started=true; touched=true; away=false; wake(); send({cfb:'go',n:+r.getAttribute('data-n')}); }); });
+  sb.addEventListener('click',function(){ started=true; touched=true; away=false; if(!auto) wake(); send(auto?{cfb:'stop'}:{cfb:'play'}); });
+  function start(){ if(started||!loaded||!inView) return; started=true; setTimeout(function(){ if(!touched) send({cfb:'play'}); },600); }
   f.addEventListener('load',function(){ loaded=true; start(); });
   new IntersectionObserver(function(es){ inView=es[0].isIntersecting;
     if(inView){ if(!started) start(); else if(away){ away=false; send({cfb:'play'}); } }

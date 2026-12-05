@@ -410,7 +410,7 @@
   });
   function light(){ var k=num(), cur=null;
     rows.forEach(function(x){ var o=x[1].indexOf(k)>=0; x[0].classList.toggle('on',o); if(o) cur=x[0]; });
-    if(cur){ hl.style.top=cur.offsetTop+'px'; hl.style.height=cur.offsetHeight+'px'; } }
+    if(cur){ hl.style.transform='translateY('+cur.offsetTop+'px)'; hl.style.height=cur.offsetHeight+'px'; } }
   listeners.push(light); light(); window.addEventListener('resize',light);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(light);
 

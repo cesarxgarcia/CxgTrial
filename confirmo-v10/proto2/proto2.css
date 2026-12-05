@@ -11,7 +11,7 @@
 .cfp-list{position:relative;display:flex;flex-direction:column}
 /* the highlight: one soft block that travels to the state in play */
 .cfp-hl{position:absolute;left:16px;right:0;top:0;height:81px;border-radius:14px;pointer-events:none;
-  background:color-mix(in srgb,var(--accent) 7%,transparent);transition:top .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
+  background:color-mix(in srgb,var(--accent) 7%,transparent);transition:transform .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
 :root[data-theme="dark"] .cfp-hl{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .cfp-row{all:unset;position:relative;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:16px 22px 16px 40px;cursor:pointer;
   border-left:2px solid var(--rule);transition:border-color .36s cubic-bezier(.2,.7,.2,1)}
