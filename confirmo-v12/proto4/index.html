@@ -682,7 +682,8 @@ function pour(L,W,H,cx,cy){ var NX=SIM.NX, NY=SIM.NY, F=new Fluid(NX,NY), cv=L.q
     for(var j=0,k=0;j<NY;j++){ var vy=Math.abs(j+.5-sy)/(NY/2), lim=tc+2-dep*Math.pow(Math.min(1,vy),vp)+rough[j]*Math.min(1,dep/8);
       for(var i=0;i<NX;i++,k++){ var a=d[k]; if(a>1)a=1; var o=k*4, e=a<.08?0:a>.4?1:(a-.08)/.32; e=e*e*(3-2*e); if(dep>0&&i>sx) e*=Math.max(0,Math.min(1,(lim-i)/SIM.VS));
       var m=Math.min(1,e*(1-.5*i/NX)*(.5+.8*F.h[k]))*sat; D[o]=128-94*m; D[o+1]=84-78*m; D[o+2]=246-138*m; D[o+3]=e*255; } } ctx.putImageData(img,0,0); }
-  function fr(now){ if(!run.on) return; var el=now-t0, want=Math.min(Math.round(el*SIM.RATE),n+4);
+  function fr(){ if(!run.on) return; var el=Math.max(0,performance.now()-t0),   /* the page clock, not the frame timestamp: in some embedded views (the app's preview pane) that runs seconds behind, and the liquid never showed */
+      want=Math.min(Math.round(el*SIM.RATE),n+4);
     while(n<want){ F.step(force,n/60); n++; } draw(); if(el<SIM.END) requestAnimationFrame(fr); }
   /* scrub mode: no clock; frames are computed on demand, kept, and shown by step number */
   if(SCRUB){ var fs=[], N=Math.round(SIM.END*SIM.RATE); run.on=false;
