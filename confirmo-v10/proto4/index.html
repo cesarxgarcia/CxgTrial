@@ -1,0 +1,751 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confirmo v4 · tap loop</title>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/Inter-var.woff2) format('woff2')}
+html,body{margin:0;height:100%;background:#f4f3f8;font:13px/1.4 'Inter',sans-serif;color:#555}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 0;box-sizing:border-box}
+.row{display:flex;gap:40px;align-items:center}
+.phone{position:relative;border-radius:56px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #e4e1ec,0 24px 60px -30px rgba(40,20,90,.25)}
+.phone>.host{position:absolute;left:0;top:0;width:402px;height:874px;transform-origin:0 0}
+@media (hover:hover){.live,.live *{cursor:none!important}}
+.cur{position:absolute;left:0;top:0;z-index:61;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26)}
+.cur.press::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(96,48,216,.3);animation:press .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes press{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center}
+.bar button{font:500 13px/1 'Inter',sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #cfcbdb;background:#fff;color:#1a1a1a;cursor:pointer}
+.scr{display:flex;gap:8px;align-items:center;font:500 12px/1 'Inter',sans-serif;color:#555;margin-left:10px}
+.scr input{width:320px;accent-color:#7040F0}
+.scr b{min-width:96px!important;text-align:left!important}
+.bar b{font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace;color:#7040F0;min-width:180px;text-align:center}
+html,body{background:transparent!important;overflow:hidden}main{display:block!important;padding:0!important;min-height:0!important}.bar{display:none!important}.row{display:block!important}.phone{box-shadow:none!important}</style></head><body><main>
+<div class="row"><div class="phone live"><div class="host"></div></div></div>
+<div class="bar"><button id="pp">Pause</button><b id="st"></b><button id="rs">Restart</button><button id="iso">Hide button content</button><label class="scr">Scrub the paint <input id="scr" type="range" min="0" max="1070" step="1" value="0"><b id="scv">0 ms</b></label></div>
+</main>
+<template id="tpl"><style>:host{display:block;width:402px;height:874px;overflow:hidden}
+
+:host{white-space:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;text-indent:0;text-align:start;font-style:normal;font-variant:normal;line-height:normal;font-weight:400}
+:host {
+  --f00: #000000; --f42: #424242; --f69: #696969; --f99: #999999; --fb4: #B4B4B4; --feb: #EBEBEB; --ff8: #F8F8F8; --fff: #FFFFFF;
+  --main: #7040F0; --main-dark: #2F0B8E; --main-lite: #B8A0F8; --main-xlite: #F4F1FE; --secondary: #F8C808;
+  --negative: #D12525; --positive: #26A17B; --f0f2ff: #F0F2FF;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+svg { display: block; flex: none; }
+
+/* the artboard's 56px corner radius and the phone bezel are left out on purpose: a plain rectangle */
+.frame { position: relative; width: 402px; height: 874px; background: var(--fff);
+  font-family: 'Inter', sans-serif; font-optical-sizing: none; font-style: normal; font-weight: 400; color: var(--f00);
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.abs { position: absolute; }
+.row { display: flex; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1 0 0; min-width: 1px; }
+.nw { white-space: nowrap; }
+.num { font-feature-settings: "lnum" 1, "tnum" 1; }
+
+/* type: one class per named style; line heights are Figma's text-box height / line count */
+.t11 { font-size: 11px; line-height: 13px; }
+.t12 { font-size: 12px; line-height: 15px; letter-spacing: 0.24px; }                       /* 12/Regular, 2% */
+.t12m { font-size: 12px; line-height: 15px; letter-spacing: 0.12px; font-weight: 500; }    /* 12/Medium, 1% */
+.t12n { font-size: 12px; line-height: 15px; letter-spacing: 0.12px; }                      /* 12mono/Regular, 1% */
+.t13 { font-size: 13px; line-height: 16px; letter-spacing: 0.26px; }                       /* 13/Regular, 2% */
+.t13l { font-size: 13px; line-height: 16px; letter-spacing: 0.13px; font-weight: 300; }    /* 13mono/Light, 1% */
+.t13bn { font-size: 13px; line-height: 16px; letter-spacing: 0.13px; font-weight: 700; }   /* total: Bold on the 13mono tracking */
+.t14 { font-size: 14px; line-height: 17px; }
+.t14m { font-size: 14px; line-height: 17px; font-weight: 500; }
+.t14n { font-size: 14px; line-height: 17px; letter-spacing: -0.14px; }                     /* 14mono/Regular, -1% */
+.t14sb { font-size: 14px; line-height: 17px; letter-spacing: -0.14px; font-weight: 600; }  /* 14/SemiBold, -1% */
+.t16 { font-size: 16px; line-height: 19px; }
+.t16m { font-size: 16px; line-height: 19px; letter-spacing: 0.16px; font-weight: 500; }    /* 16/Medium, 1% */
+.t16sb { font-size: 16px; line-height: 19px; letter-spacing: -0.16px; font-weight: 600; }  /* 16/SemiBold, -1% */
+.t16b { font-size: 16px; line-height: 19px; letter-spacing: -0.16px; font-weight: 700; }   /* 16/Bold, -1% */
+.t16i { font-size: 16px; line-height: 19px; font-style: italic; }
+.t18sb { font-size: 18px; line-height: 22px; letter-spacing: -0.144px; font-weight: 600; } /* 18/SemiBold, -0.8% */
+.b { font-weight: 700; }
+.c42 { color: var(--f42); } .c69 { color: var(--f69); } .c99 { color: var(--f99); } .cb4 { color: var(--fb4); }
+.cmain { color: var(--main); } .cdark { color: var(--main-dark); } .cneg { color: var(--negative); } .cpos { color: var(--positive); } .cfff { color: var(--fff); }
+.tc { text-align: center; } .tr { text-align: right; }
+.ul { text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font; }
+/* CSS adds letter-spacing after the last glyph; Figma's box does not */
+.trk24 { margin-right: -0.24px; } .trk144 { margin-right: 0.144px; }
+
+/* ---------- iOS chrome: Figma's own SVG export of each instance (SF Pro cannot be shipped) ---------- */
+.ios-top { left: 0; top: 0; width: 402px; height: 62px; }
+.ios-bot { left: 0; top: 766px; width: 402px; height: 108px; }   /* instance at y 776; its blur overhangs 10 above */
+.ios-kb  { left: -14px; top: 448px; width: 430px; height: 426px; } /* instance at 0,474; its blur overhangs 14 / 26 */
+
+/* The keyboard's background is three blended fills (luminosity, plus-lighter, plus-darker) under Figma's
+   Glass effect. Chrome has no plus-darker and Glass is not in any export, so it renders as the export's
+   top fill, flat #E6E9ED, where the canvas shows the page through it. */
+
+/* ---------- Body ---------- */
+.body { left: 0; top: 62px; width: 402px; height: 714px; display: flex; flex-direction: column; padding: 0 16px; isolation: isolate; }
+.body-c { align-items: center; } .body-s { align-items: flex-start; }
+.z1 { z-index: 1; } .z2 { z-index: 2; } .z3 { z-index: 3; } .z4 { z-index: 4; } .z5 { z-index: 5; } .z6 { z-index: 6; } .z7 { z-index: 7; }
+.sec { position: relative; flex: none; width: 100%; }
+
+/* Top Nav */
+.nav { display: flex; gap: 16px; align-items: center; }
+.nav-l { display: flex; flex: 1 0 0; min-width: 1px; gap: 2px; align-items: center; }
+.nav-r { display: flex; flex: 1 0 0; min-width: 1px; gap: 8px; align-items: center; justify-content: flex-end; }
+.nav-in { display: flex; flex: none; gap: 2px; align-items: center; }
+.i16 { position: relative; flex: none; width: 16px; height: 16px; }
+.i24 { position: relative; flex: none; width: 24px; height: 24px; }
+.i40 { position: relative; flex: none; width: 40px; height: 40px; }
+.prog { display: flex; flex: 1 0 0; min-width: 1px; height: 40px; gap: 4px; align-items: center; justify-content: center; }
+.pill { flex: 1 0 0; height: 8px; max-width: 24px; min-width: 8px; border-radius: 16px; }
+.dim40 { opacity: 0.4; } .dim0 { opacity: 0; } .dim80 { opacity: 0.8; } .dim88 { opacity: 0.88; }
+
+/* notification line */
+.note { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 32px; padding: 4px 0; border-radius: 24px; }
+.note-in { display: flex; gap: 8px; align-items: center; width: 100%; min-height: 32px; padding: 2px 16px 4px; border-radius: 24px; }
+.note-neg { background: rgba(209, 37, 37, 0.08); box-shadow: inset 0 0 0 1px rgba(209, 37, 37, 0.08); color: var(--negative); }
+.note-pos { background: rgba(38, 161, 123, 0.08); box-shadow: inset 0 0 0 1px rgba(38, 161, 123, 0.08); color: var(--positive); }
+
+/* HeaderBody */
+.head { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; padding: 8px 16px 12px; }
+.head-pop { padding: 4px 8px 8px; }
+.w100 { width: 100%; }
+
+/* Tab switches */
+.tabs { display: flex; align-items: flex-end; justify-content: space-between; padding: 4px 8px; }
+.beam { position: absolute; height: 1px; background: var(--feb); }
+.beam-l { left: -16px; width: 16px; } .beam-m { left: 0; right: 0; } .beam-r { right: -16px; width: 16px; }
+.beam-b { bottom: -1px; } .beam-t { top: 0; }
+.tabset { display: flex; flex: none; gap: 20px; align-items: center; }
+.tab { position: relative; display: flex; flex: none; flex-direction: column; gap: 8px; align-items: flex-start; }
+.tab-on { position: absolute; left: -2px; right: -2px; bottom: -6px; height: 2px; border-radius: 2px; background: var(--secondary); }
+.lblm { display: flex; flex: none; gap: 2px; align-items: center; justify-content: center; }
+.lblm12 { gap: 12px; }
+
+/* lists */
+.list { display: flex; flex: 1 0 0; min-height: 1px; flex-direction: column; align-items: flex-start; padding: 8px 0; overflow: hidden; }
+.item { position: relative; flex: none; width: 100%; height: 80px; border-radius: 24px; overflow: hidden; }
+.item-sel { background: var(--ff8); }
+.item-info { position: absolute; left: 88px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; white-space: nowrap; }
+.item-ico { position: absolute; left: 8px; top: 8px; width: 64px; height: 64px; overflow: hidden; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); } /* smooth dropshadow */
+.r40 { border-radius: 40px; } .r16 { border-radius: 16px; }
+.fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.item-dot { position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; padding: 8px; }
+.stk { position: absolute; left: 0; top: 0; pointer-events: none; }
+.stk-soft-light { mix-blend-mode: soft-light; } .stk-lighten { mix-blend-mode: lighten; }
+
+/* Bottom Dock */
+.dock { display: flex; flex-direction: column; gap: 8px; align-items: center; padding: 8px 0 4px; background: var(--fff); }
+.pd { display: flex; flex: none; flex-direction: column; gap: 8px; align-items: flex-start; width: 370px; padding: 0 16px; }
+.pd-row { display: flex; flex: none; gap: 16px; align-items: center; width: 100%; white-space: nowrap; }
+.guide { display: flex; flex: 1 0 0; min-width: 1px; height: 17px; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 3px 0; }
+.guide-beam { flex: none; width: 100%; height: 1px; background: var(--feb); }
+.pair { display: flex; flex: none; gap: 4px; align-items: center; white-space: nowrap; }
+.line { display: flex; flex: none; align-items: center; justify-content: center; width: 100%; }
+
+/* ConfirmoButton. Offsets are from the button's own edge: Figma's strokes take no layout room. */
+.cbtn { position: relative; flex: none; width: 100%; height: 96px; border-radius: 24px; overflow: hidden; }
+.cbtn-lite { background: linear-gradient(90deg, #B8A0F8 0%, #7040F0 100%); }         /* Brand/Gradi Lite */
+.cbtn-dark { background: linear-gradient(90deg, #2F0B8E 24%, #7040F0 100%); }        /* Brand/Gradi Dark */
+.cbtn-sh { box-shadow: 0 4px 14px rgba(112, 64, 240, 0.24); }                        /* shadow/4 14 24 Main */
+.tok { position: absolute; left: 8px; top: 8px; width: 80px; height: 80px; }
+.tok-clip { position: absolute; left: 0; top: 0; width: 80px; height: 80px; border-radius: 40px; overflow: hidden; }
+.net { position: absolute; left: 64px; top: 42px; width: 48px; height: 48px; }
+.net-clip { position: absolute; left: 0; top: 0; width: 48px; height: 48px; border-radius: 8px; overflow: hidden; }
+.sh16 { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16); }                                 /* shadow/4 12 16 */
+/* the same shadow under a part-transparent fill: Figma casts it from the shape, and it shows through.
+   A box-shadow is cut out under its own box, so it is cast by a copy parked 600px to the left. */
+.sh16-cast { position: absolute; left: -600px; top: 0; width: 100%; height: 100%; border-radius: inherit; box-shadow: 600px 4px 12px rgba(0, 0, 0, 0.16); }
+.r8 { border-radius: 8px; }
+.empty { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--fff); opacity: 0.56; }
+.eth { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #333369; overflow: hidden; }
+.eth-g { position: absolute; left: 30%; right: 30%; top: 18.75%; bottom: 17.64%; }
+.eth-i { position: absolute; left: -1.13%; right: -1.13%; top: -0.98%; bottom: -0.86%; }
+.chain { position: absolute; left: 32px; top: 2px; width: 14px; height: 14px; }   /* 12px icon at 33,3 with its 1px ring */
+.cbody { position: absolute; left: 128px; top: 0; bottom: 0; display: flex; flex-direction: column; gap: 1px; align-items: flex-start; justify-content: center; color: var(--fff); white-space: nowrap; }
+.cmid { display: flex; flex: none; gap: 4px; align-items: center; justify-content: center; }
+.cact { position: absolute; right: 8px; top: 36.5px; display: flex; align-items: center; justify-content: flex-end; }
+.cbig { position: absolute; right: 16px; top: 28.5px; width: 40px; height: 40px; }
+
+/* buttons */
+.btn-m { display: flex; flex: none; gap: 8px; align-items: center; justify-content: center; height: 32px; }
+.btn-xl { position: relative; display: flex; flex: none; align-items: center; height: 80px; padding: 16px; border-radius: 64px; background: var(--f00); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32); } /* shadow/4 12 32 */
+.paypair { display: flex; flex: 1 0 0; min-height: 1px; flex-direction: column; align-items: center; padding: 88px 24px; }
+
+.ios-top .sbt{position:absolute;left:24px;top:20px;margin:0;font:600 17px/22px -apple-system,"SF Pro Text",Inter,sans-serif;letter-spacing:-.3px;color:#000;white-space:nowrap}
+.ios-top>svg{position:absolute;left:12px;top:0}
+
+:host{display:block}
+.frame{overflow:hidden}
+.view{position:absolute;left:0;top:0;width:402px;height:874px;will-change:transform}
+.lv{padding:0;display:block}
+.mids{position:relative;flex:1 0 0;min-height:1px;width:100%}
+.mid{position:absolute;inset:0;display:flex;flex-direction:column;will-change:transform}
+.mid[data-m="B"]{transform:translateX(402px)}
+/* the details come out from behind the button: no clip of their own, the button sits over them */
+.pdw{flex:none;overflow:visible;position:relative;z-index:1}
+.pdw .pd-row:first-child .guide{opacity:0;transition:opacity .36s cubic-bezier(.2,.7,.2,1)}
+.paid .pdw .pd-row:first-child .guide{opacity:1}
+.lines{display:grid;width:100%}
+.lines>.ln{grid-area:1/1;transition:opacity .36s cubic-bezier(.2,.7,.2,1)}
+.lines>[data-l="t"]{opacity:0}
+.paid .lines>[data-l="c"]{opacity:0}.paid .lines>[data-l="t"]{opacity:1}
+.cbtn .cact,.cbtn .cbig{transition:none}   /* the chevron and the (i) swap at once, no fade */
+.cbtn .cbig{opacity:0}
+.paid .cbtn .cbig{opacity:1}.paid .cbtn .cact{opacity:0}
+.pill{transition:background-color .32s cubic-bezier(.2,.7,.2,1)}
+/* the current-step pill breathes, as on the live cxd page: the yellow fades to nothing and back over the pending colour, one breath every 5s */
+.pill.breathe{position:relative;overflow:hidden}
+.pill.breathe::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--secondary);animation:breathe 5s infinite}
+@keyframes breathe{0%{opacity:0;animation-timing-function:cubic-bezier(.35,.15,.65,.85)}38%{opacity:1;animation-timing-function:cubic-bezier(.35,.15,.65,.85)}100%{opacity:0}}
+.track{display:flex;width:200%;height:100%;will-change:transform}
+.pane{flex:none;width:50%;height:100%;display:flex;flex-direction:column;padding:8px 0;box-sizing:border-box;will-change:transform}
+.item{transition:background .28s cubic-bezier(.2,.7,.2,1)}
+.item .item-dot{opacity:0;transition:opacity .28s cubic-bezier(.2,.7,.2,1)}
+.item.item-sel .item-dot{opacity:1}
+.tab p{transition:color .2s,font-weight .2s}
+.tab-on{transition:transform .32s cubic-bezier(.2,.7,.2,1),width .32s cubic-bezier(.2,.7,.2,1)}
+.lblm{transition:opacity .2s cubic-bezier(.2,.7,.2,1)}
+.cbw{position:relative;z-index:2;flex:none;width:100%;height:96px;transform-origin:50% 50%}
+.cbw .cbtn{position:absolute;left:0;top:0;transition:opacity .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s cubic-bezier(.2,.7,.2,1)}
+/* pressed: closer to the plane, so the shadow shrinks and lightens with it */
+.cbw.down .cbtn{transition:opacity .32s cubic-bezier(.2,.7,.2,1),box-shadow .14s cubic-bezier(.3,.6,.3,1)}
+.cbw.down .cbtn-sh{box-shadow:0 2.4px 8.5px rgba(112,64,240,.17)}
+.cbw .cbtn[data-s="1"],.cbw .cbtn[data-s="2"]{opacity:0}
+/* car paint: the dark gradient pours in as a thick, glossy layer: it pools on the left, then flows right */
+.cbw .cbtn[data-s="2"]{background:none}
+.mute>*{opacity:0!important}
+/* isolation for tuning the paint: the button shows only the token logo */
+.iso .cbw .cbtn>.net,.iso .cbw .cbtn>.cbody,.iso .cbw .cbtn>.cact,.iso .cbw .cbtn>.cbig,.iso .cbw .old>.net,.iso .cbw .old>.cbody,.iso .cbw .old>.cact{visibility:hidden!important}
+.old{position:absolute;inset:0;pointer-events:none}
+.hold{position:absolute;left:0;top:0;width:100%;height:96px;border-radius:24px;overflow:hidden;pointer-events:none}
+.cbw .cbtn>.net>.stk,.cbw .cbtn .net-clip>.chain,.cbw .old .stk,.cbw .old .chain,.cbw .onet>.stk,.cbw .onet .chain{visibility:hidden}
+.iso .cbw .hold>.net,.iso .cbw .hold>.ccopy{visibility:hidden}
+.cbw .cbtn>.cbody,.cbw .old>.cbody{visibility:hidden}
+.ccopy .rw{height:0;opacity:0;overflow:hidden;transition:height .3s cubic-bezier(.2,.7,.2,1),opacity .3s cubic-bezier(.2,.7,.2,1)}
+.ccopy[data-c="1"] .ra,.ccopy[data-c="2"] .ra,.ccopy[data-c="2"] .rc{height:19px;opacity:1}
+.hold .pipf{opacity:0;transition:opacity .38s cubic-bezier(0,0,.4,1) .06s}.hold[data-c="2"] .pipf{opacity:1}
+.hold .net>.stk{transition:opacity .38s cubic-bezier(0,0,.4,1) .06s}.hold[data-c="2"] .net>.stk{opacity:0}
+.ccopy .on{display:none}.ccopy[data-c="2"] .on{display:flex}.ccopy[data-c="2"] .sel{display:none}
+.paint{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.pw{position:absolute;inset:0;filter:drop-shadow(3px 0 4px rgba(24,4,90,.38))}
+.pc{position:absolute;inset:0}
+.pcv{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);opacity:0;filter:blur(1.6px)}
+.pf{position:absolute;left:0;top:0;bottom:0;width:370px;background:linear-gradient(90deg,#2F0B8E 24%,#7040F0 100%)}
+.sheen{position:absolute;left:0;right:0;top:5px;height:22px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0));opacity:0}
+.deep{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(30,4,104,.74),rgba(30,4,104,.4) 42%,rgba(30,4,104,0));opacity:0;transform-origin:50% 50%}
+.glw{position:absolute;inset:0;filter:blur(2.5px)}
+.gloss{position:absolute;inset:0;background:rgba(255,255,255,.22);clip-path:inset(0 100% 0 0);opacity:0}
+.tap{position:absolute;left:0;top:0;z-index:60;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;
+  background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26);will-change:transform,opacity}
+.notr,.notr *{transition:none!important}
+.wash{position:absolute;inset:0;z-index:70;background:#fff;opacity:0;pointer-events:none;transition:opacity .48s cubic-bezier(.4,0,.2,1)}
+.wash.on{opacity:1}
+</style><div class="frame"><div class="view" data-v="A"><div class="abs body body-s"><div class="sec nav z5"><div class="nav-l"><div class="nav-in"><div class="i16"><svg preserveAspectRatio="none" overflow="visible" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a22_icon___16___chevy_left">
+<path id="a22___244___128___175___182_" d="M5 8.5C5 8.34159 5.05703 8.19585 5.17742 8.0818L10.2022 3.16475C10.3099 3.05703 10.4493 3 10.6141 3C10.9435 3 11.197 3.24712 11.197 3.57661C11.197 3.73502 11.1273 3.88076 11.0259 3.98848L6.41302 8.5L11.0259 13.0115C11.1273 13.1192 11.197 13.2586 11.197 13.4234C11.197 13.7529 10.9435 14 10.6141 14C10.4493 14 10.3099 13.943 10.2022 13.8289L5.17742 8.9182C5.05703 8.79781 5 8.65841 5 8.5Z" fill="#999999"/>
+</g>
+</svg></div><p class="t14 c99 nw">Return</p></div></div><div class="prog"><div class="pill" style="background:var(--secondary)"></div><div class="pill" style="background:var(--main-xlite)"></div><div class="pill" style="background:var(--main-xlite)"></div><div class="pill" style="background:var(--main-xlite)"></div></div><div class="nav-r"><div class="nav-in"><div class="i16"><svg preserveAspectRatio="none" overflow="visible" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a23_icon___16___globe">
+<path id="a23___244___128___134___170_" d="M8 15C4.13627 15 1 11.8637 1 8C1 4.13627 4.13627 1 8 1C11.8637 1 15 4.13627 15 8C15 11.8637 11.8637 15 8 15ZM3.88235 3.54608C4.23922 3.8 4.66471 4.00588 5.15882 4.16373C5.46765 3.32647 5.87255 2.6402 6.34608 2.1598C5.41275 2.42745 4.57549 2.90784 3.88235 3.54608ZM9.65392 2.1598C10.1275 2.6402 10.5324 3.32647 10.8412 4.16373C11.3353 4.00588 11.7608 3.8 12.1176 3.54608C11.4245 2.90784 10.5873 2.42745 9.65392 2.1598ZM6.04412 4.3902C6.51078 4.47255 7.01176 4.52745 7.55392 4.54804V2.32451C6.96373 2.58529 6.42843 3.3402 6.04412 4.3902ZM8.45294 2.32451V4.54804C8.98823 4.52745 9.48922 4.47255 9.95588 4.3902C9.57157 3.3402 9.03627 2.58529 8.45294 2.32451ZM1.94706 7.54706H4.54118C4.57549 6.62745 4.69902 5.76961 4.89804 5.00098C4.23922 4.7951 3.68333 4.52059 3.27157 4.19804C2.52353 5.13137 2.04314 6.28431 1.94706 7.54706ZM11.4588 7.54706H14.0529C13.9569 6.28431 13.4765 5.13137 12.7284 4.19804C12.3167 4.52059 11.7608 4.7951 11.102 5.00098C11.301 5.76961 11.4245 6.62745 11.4588 7.54706ZM5.46078 7.54706H7.55392V5.44706C6.92941 5.41961 6.33922 5.35098 5.7902 5.23431C5.61176 5.93431 5.4951 6.72353 5.46078 7.54706ZM8.45294 7.54706H10.5392C10.5049 6.72353 10.3882 5.93431 10.2167 5.23431C9.66765 5.35098 9.07059 5.41961 8.45294 5.44706V7.54706ZM1.94706 8.44608C2.04314 9.72255 2.53039 10.8892 3.29216 11.8225C3.70392 11.5069 4.25294 11.2392 4.9049 11.0265C4.69902 10.2578 4.57549 9.38627 4.54118 8.44608H1.94706ZM5.46078 8.44608C5.48823 9.28333 5.61176 10.0794 5.79706 10.7931C6.33922 10.6833 6.93627 10.6078 7.55392 10.5873V8.44608H5.46078ZM8.45294 10.5873C9.07059 10.6078 9.66078 10.6833 10.2029 10.7931C10.3882 10.0794 10.5118 9.28333 10.5392 8.44608H8.45294V10.5873ZM11.102 11.0265C11.7471 11.2392 12.3029 11.5069 12.7147 11.8225C13.4696 10.8892 13.9569 9.72255 14.0529 8.44608H11.4588C11.4245 9.38627 11.301 10.2578 11.102 11.0265ZM8.45294 11.4863V13.6824C9.02941 13.4216 9.55784 12.6735 9.94216 11.6441C9.48235 11.5549 8.98137 11.5069 8.45294 11.4863ZM6.05784 11.6441C6.44216 12.6667 6.97059 13.4216 7.55392 13.6824V11.4863C7.01863 11.5069 6.51765 11.5549 6.05784 11.6441ZM10.8343 11.8637C10.5324 12.6873 10.1275 13.3598 9.66078 13.8333C10.5804 13.5725 11.4108 13.099 12.0971 12.4745C11.7471 12.2275 11.3216 12.0216 10.8343 11.8637ZM3.90294 12.4745C4.58922 13.099 5.41961 13.5725 6.33922 13.8333C5.87255 13.3598 5.46765 12.6873 5.16569 11.8637C4.67843 12.0216 4.25294 12.2275 3.90294 12.4745Z" fill="#999999"/>
+</g>
+</svg></div><p class="t14 c99 nw">En</p></div><div class="i16"><svg preserveAspectRatio="none" overflow="visible" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a24_icon___16___question_mark">
+<path id="a24___244___128___129___156_" d="M8 15C4.13627 15 0.999999 11.8637 0.999999 8C0.999999 4.13627 4.13627 0.999998 8 0.999998C11.8637 0.999998 15 4.13627 15 8C15 11.8637 11.8637 15 8 15ZM8 13.8333C11.2255 13.8333 13.8333 11.2255 13.8333 8C13.8333 4.77451 11.2255 2.16666 8 2.16666C4.77451 2.16666 2.16667 4.77451 2.16667 8C2.16667 11.2255 4.77451 13.8333 8 13.8333ZM7.85588 9.42059C7.50588 9.42059 7.30686 9.23529 7.30686 8.87843V8.78921C7.30686 8.11666 7.67745 7.75294 8.17157 7.4098C8.76863 6.99117 9.05686 6.7647 9.05686 6.29804C9.05686 5.77647 8.65196 5.41961 8.02745 5.41961C7.56765 5.41961 7.21078 5.65294 6.97059 6.05098L6.84706 6.21568C6.72353 6.38039 6.57255 6.49019 6.33921 6.49019C6.11274 6.49019 5.87255 6.32549 5.87255 6.01666C5.87255 5.9 5.89314 5.79019 5.92745 5.68039C6.11274 5.04902 6.88823 4.48627 8.06863 4.48627C9.23529 4.48627 10.251 5.10392 10.251 6.24313C10.251 7.06666 9.77745 7.4647 9.11176 7.90392C8.63137 8.21961 8.41176 8.46666 8.41176 8.85098V8.93333C8.41176 9.20098 8.19902 9.42059 7.85588 9.42059ZM7.84216 11.4657C7.44412 11.4657 7.10098 11.1431 7.10098 10.752C7.10098 10.3608 7.43725 10.0382 7.84216 10.0382C8.24706 10.0382 8.58333 10.3539 8.58333 10.752C8.58333 11.15 8.24019 11.4657 7.84216 11.4657Z" fill="#999999"/>
+</g>
+</svg></div></div></div><div class="mids z2"><div class="mid" data-m="A"><div class="sec head z4"><p class="t18sb c42 w100">Select token</p><div class="line"><p class="t12 c42 grow">Payment selection requires two steps. A crypto token and a network to carry it. You must send the token on the network you select.</p></div></div><div class="sec tabs z3"><div class="beam beam-l beam-b"></div><div class="beam beam-m beam-b"></div><div class="beam beam-r beam-b"></div><div class="tabset"><div class="tab"><p class="t16b nw">Token</p><div class="tab-on"></div></div><div class="tab dim40"><p class="t16m c69 nw">Network</p></div></div><div class="lblm"><div class="row"><p class="t16m c42 nw">Popular</p></div><div class="i24"><svg preserveAspectRatio="none" overflow="visible" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a25_icon___16___chevy_updown">
+<path id="a25___244___128___134___143_" d="M12.003 6.72351C12.1533 6.72351 12.2915 6.78362 12.4117 6.90383L15.8437 10.1976C15.9399 10.2877 16 10.414 16 10.5883C16 10.9008 15.7656 11.1412 15.453 11.1412C15.3208 11.1412 15.1826 11.0992 15.0503 10.979L12.003 7.99173L8.94966 10.979C8.82344 11.1052 8.67919 11.1412 8.54696 11.1412C8.23441 11.1412 8 10.9008 8 10.5883C8 10.414 8.06612 10.2877 8.15627 10.1976L11.5883 6.90383C11.7085 6.78362 11.8467 6.72351 12.003 6.72351ZM12.003 18.2998C11.8467 18.2998 11.7085 18.2337 11.5883 18.1195L8.15627 14.8257C8.06612 14.7295 8 14.6093 8 14.429C8 14.1164 8.23441 13.882 8.54696 13.882C8.67919 13.882 8.82344 13.9181 8.94966 14.0443L12.003 17.0315L15.0503 14.0443C15.1826 13.9241 15.3208 13.882 15.453 13.882C15.7656 13.882 16 14.1164 16 14.429C16 14.6093 15.9399 14.7295 15.8437 14.8257L12.4117 18.1195C12.2915 18.2337 12.1533 18.2998 12.003 18.2998Z" fill="#424242"/>
+</g>
+</svg></div></div></div><div class="sec list z2 lv"><div class="track"><div class="pane" data-p="tok"><div class="item"><div class="item-info"><p class="t16sb">USDC</p><p class="t14m cb4">6 networks</p></div><div class="item-ico r40"><div class="fill"><svg width="100%" height="100%" viewBox="8 16 64 64" fill="none" overflow="visible" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><g id="a1_icon___crypto___usdc">
+<rect width="64" height="64" transform="translate(8 16)" fill="#0B53BF"/>
+<g id="a1_Vector">
+<path d="M34.2399 29.12C26.0199 31.6 20 39.2399 20 48.2998C20 57.3598 26.0199 65.0197 34.2399 67.4796V71.5997C23.7599 69.0396 16 59.5797 16 48.2998C16 37.0199 23.7599 27.56 34.2399 25V29.12Z" fill="white"/>
+<path d="M40.7847 46.4092C44.3818 47.1726 48.5999 48.0678 48.5999 52.7598C48.5999 56.2718 46.1021 58.6581 41.9999 59.1883V62.2998H38V59.1461C33.7968 58.5233 31.3378 56.0276 31.08 52.0398H35.06C35.4999 54.2198 36.68 55.7998 40.2599 55.7998C42.9999 55.7998 44.6199 54.6798 44.6199 52.9998C44.6199 51.119 42.3158 50.5876 39.6597 49.975C36.0457 49.1416 31.78 48.1578 31.78 43.4199C31.78 40.1113 34.1806 37.8871 38 37.4007V34.3H41.9999V37.5155C45.4863 38.2003 47.5759 40.4991 47.9399 44.1399H43.8599C43.5399 42.1999 42.5199 40.7599 39.5599 40.7599C37.08 40.7599 35.78 41.7999 35.78 43.4199C35.78 45.3472 38.1107 45.8418 40.7847 46.4092Z" fill="white"/>
+<path d="M45.76 25V29.12C53.9801 31.6 59.9997 39.2399 59.9997 48.2999C59.9997 57.3598 53.9801 64.9998 45.76 67.4796V71.5997C56.2398 69.0396 64 59.5797 64 48.2999C64 37.0199 56.2398 27.56 45.76 25Z" fill="white"/>
+</g>
+</g><defs></defs></svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="39.5" stroke="url(#s2)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s2" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">USDT</p><p class="t14m cb4">7 networks</p></div><div class="item-ico r40"><div class="fill"><svg width="100%" height="100%" viewBox="8 96 64 64" fill="none" overflow="visible" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><g id="a3_icon___crypto___usdt">
+<rect width="64" height="64" transform="translate(8 96)" fill="#009393"/>
+<path id="a3_Vector_2" fill-rule="evenodd" clip-rule="evenodd" d="M57.0204 112V118.381H44.2423V122.806C53.2168 123.278 59.95 125.22 60 127.548L59.9997 132.4C59.9497 134.728 53.2168 136.669 44.2423 137.142V148H35.7575V137.142C26.783 136.669 20.0498 134.728 20 132.4L20.0002 127.548C20.0502 125.22 26.783 123.278 35.7575 122.806V118.381H22.9794V112H57.0204ZM40 133.809C49.5772 133.809 57.5823 132.167 59.5413 129.974C57.88 128.115 51.871 126.651 44.2423 126.249V130.881C42.8751 130.953 41.4556 130.991 40 130.991C38.5442 130.991 37.1249 130.953 35.7575 130.881V126.249C28.1288 126.651 22.1198 128.115 20.4585 129.974C22.4175 132.167 30.4226 133.809 40 133.809Z" fill="white"/>
+</g><defs></defs></svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="39.5" stroke="url(#s4)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s4" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">USDG</p><p class="t14m cb4">2 networks</p></div><div class="item-ico r40"><div class="fill"><svg width="100%" height="100%" viewBox="8 176 64 64" fill="none" overflow="visible" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><g id="a5_icon___crypto___usdg">
+<rect width="64" height="64" transform="translate(8 176)" fill="#314012"/>
+<path id="a5_Vector_3" d="M59 209.467C58.2641 219.302 50.0507 227.054 40.0268 227.054C29.5186 227.054 21 218.535 21 208.027C21 197.519 29.5186 189 40.0268 189C50.0343 189 58.2373 196.726 58.9964 206.539H49.8996C51.8854 202.149 52.0055 198.161 49.8339 196.339C46.6269 193.648 39.6365 196.7 34.2202 203.154C28.8039 209.609 27.0128 217.023 30.2198 219.714C33.3897 222.374 40.2562 219.424 45.6452 213.122L41.4559 211.44V209.467H48.3281H49.0645H59Z" fill="#C7E36C"/>
+</g><defs></defs></svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="39.5" stroke="url(#s6)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s6" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">Bitcoin</p><p class="t14m cb4">2 networks</p></div><div class="item-ico r40"><div class="fill"><svg width="100%" height="100%" viewBox="8 256 64 64" fill="none" overflow="visible" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><g id="a7_icon___crypto___btc">
+<rect width="64" height="64" transform="translate(8 256)" fill="#F7931A"/>
+<path id="a7_Vector_4" d="M55.9136 283.56C56.6011 278.971 53.1044 276.503 48.3267 274.857L49.8769 268.638L46.0934 267.697L44.5826 273.751C43.5885 273.501 42.5682 273.269 41.55 273.037L43.0718 266.944L39.2882 266L37.738 272.216C36.9147 272.028 36.1046 271.844 35.3207 271.647L35.3251 271.627L30.1052 270.324L29.0979 274.366C29.0979 274.366 31.9072 275.01 31.848 275.049C33.3807 275.433 33.6566 276.446 33.6107 277.252L31.8459 284.335C31.951 284.362 32.0867 284.401 32.24 284.46L31.8393 284.362L29.3651 294.285C29.1768 294.749 28.7016 295.448 27.6287 295.183C27.6682 295.237 24.8787 294.497 24.8787 294.497L23 298.828L27.9265 300.057C28.8418 300.286 29.7395 300.527 30.6219 300.753L29.0563 307.041L32.8377 307.983L34.3879 301.764C35.4214 302.042 36.4242 302.301 37.4052 302.546L35.8593 308.738L39.6429 309.68L41.2085 303.404C47.6633 304.626 52.5154 304.134 54.5582 298.296C56.2048 293.597 54.4772 290.884 51.0812 289.117C53.5554 288.548 55.4166 286.921 55.9136 283.56ZM47.2648 295.686C46.0978 300.387 38.1825 297.845 35.6163 297.208L37.6964 288.877C40.2626 289.518 48.4888 290.786 47.2648 295.686ZM48.4362 283.492C47.3699 287.769 40.7837 285.594 38.6488 285.062L40.5319 277.508C42.6667 278.04 49.5485 279.032 48.4362 283.492Z" fill="white"/>
+</g><defs></defs></svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="39.5" stroke="url(#s8)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s8" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">Ethereum</p><p class="t14m cb4">1 network</p></div><div class="item-ico r40"><div class="fill"><svg width="100%" height="100%" viewBox="8 336 64 64" fill="none" overflow="visible" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><g id="a9_icon___crypto___eth">
+<rect width="64" height="64" transform="translate(8 336)" fill="#333369"/>
+<g id="a9_Group_2">
+<path id="a9_Vector_5" d="M39.9792 388.709V378.496L27.3452 371.107L39.9792 388.709Z" fill="#F0CDC2" stroke="#1616B4" stroke-width="0.282694"/>
+<path id="a9_Vector_6" d="M40.0208 388.709V378.496L52.6549 371.107L40.0208 388.709Z" fill="#C9B3F5" stroke="#1616B4" stroke-width="0.282694"/>
+<path id="a9_Vector_7" d="M39.9791 375.957V362.922L27.2 368.644L39.9791 375.957Z" fill="#88AAF1" stroke="#1616B4" stroke-width="0.282694"/>
+<path id="a9_Vector_8" d="M40.0208 375.957V362.922L52.7999 368.644L40.0208 375.957Z" fill="#C9B3F5" stroke="#1616B4" stroke-width="0.282694"/>
+<path id="a9_Vector_9" d="M27.2 368.644L39.9789 348V362.922L27.2 368.644Z" fill="#F0CDC2" stroke="#1616B4" stroke-width="0.282694"/>
+<path id="a9_Vector_10" d="M52.7997 368.644L40.0208 348V362.922L52.7997 368.644Z" fill="#B8FAF6" stroke="#1616B4" stroke-width="0.282694"/>
+</g>
+</g><defs></defs></svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="39.5" stroke="url(#s10)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s10" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">Solana</p><p class="t14m cb4">2 networks</p></div><div class="item-ico r40"><div class="fill"><svg preserveAspectRatio="none" overflow="visible" width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a11_icon___crypto___sol">
+<rect width="64" height="64" fill="url(#a11_paint0_linear_0_740)"/>
+<path id="a11_Vector" d="M49.8118 41.3852L43.869 47.7569C43.7402 47.895 43.5845 48.0052 43.4114 48.0808C43.2384 48.1563 43.0516 48.1955 42.8628 48.1961H14.6903C14.5562 48.1953 14.4252 48.1557 14.3133 48.0819C14.2013 48.0082 14.1132 47.9035 14.0596 47.7806C14.006 47.6577 13.9892 47.5219 14.0114 47.3896C14.0335 47.2574 14.0936 47.1345 14.1843 47.0357L20.1198 40.664C20.2486 40.5259 20.4043 40.4157 20.5774 40.3402C20.7504 40.2646 20.9372 40.2254 21.126 40.2249H49.2985C49.4341 40.2222 49.5674 40.2596 49.6817 40.3324C49.7961 40.4053 49.8864 40.5103 49.9412 40.6343C49.9961 40.7583 50.013 40.8957 49.99 41.0293C49.967 41.1629 49.905 41.2867 49.8118 41.3852ZM43.869 28.5502C43.7397 28.4128 43.5839 28.303 43.4109 28.2275C43.238 28.1521 43.0515 28.1124 42.8628 28.111H14.6903C14.5559 28.1111 14.4245 28.1504 14.3121 28.224C14.1997 28.2977 14.1113 28.4025 14.0576 28.5256C14.0039 28.6488 13.9873 28.7849 14.0098 28.9174C14.0323 29.0499 14.0929 29.1729 14.1843 29.2714L20.1198 35.6475C20.2491 35.7849 20.4049 35.8946 20.5779 35.9701C20.7508 36.0456 20.9373 36.0852 21.126 36.0866H49.2985C49.4323 36.0853 49.5629 36.0453 49.6745 35.9713C49.786 35.8973 49.8737 35.7926 49.9269 35.6698C49.9802 35.547 49.9967 35.4114 49.9744 35.2795C49.9522 35.1475 49.8922 35.0248 49.8016 34.9262L43.869 28.5502ZM14.6903 23.9728H42.8628C43.0516 23.9722 43.2384 23.933 43.4114 23.8575C43.5845 23.7819 43.7402 23.6717 43.869 23.5336L49.8118 17.1605C49.8809 17.0866 49.933 16.9983 49.9643 16.9021C49.9955 16.8058 50.0053 16.7039 49.9928 16.6035C49.9803 16.503 49.9459 16.4066 49.892 16.3209C49.8381 16.2352 49.7661 16.1625 49.6809 16.1077C49.5669 16.0348 49.4338 15.9973 49.2985 16.0001H21.126C20.9372 16.0007 20.7504 16.0399 20.5774 16.1154C20.4043 16.191 20.2486 16.3012 20.1198 16.4392L14.1843 22.8124C14.0929 22.9109 14.0323 23.034 14.0098 23.1664C13.9873 23.2989 14.0039 23.435 14.0576 23.5582C14.1113 23.6813 14.1997 23.7861 14.3121 23.8598C14.4245 23.9334 14.5559 23.9727 14.6903 23.9728Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="a11_paint0_linear_0_740" x1="5.40195" y1="65.529" x2="64.5418" y2="5.89761" gradientUnits="userSpaceOnUse">
+<stop offset="0.08" stop-color="#9945FF"/>
+<stop offset="0.3" stop-color="#8752F3"/>
+<stop offset="0.5" stop-color="#5497D5"/>
+<stop offset="0.6" stop-color="#43B4CA"/>
+<stop offset="0.72" stop-color="#28E0B9"/>
+<stop offset="0.97" stop-color="#19FB9B"/>
+</linearGradient>
+</defs>
+</svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="39.5" stroke="url(#s12)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s12" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">Litecoin</p><p class="t14m cb4">1 network</p></div><div class="item-ico r40"><div class="fill"><svg preserveAspectRatio="none" overflow="visible" width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a13_icon___crypto___lite">
+<rect width="64" height="64" fill="#A5A8A9"/>
+<path id="a13_Vector" d="M31.8262 34.4351L28.3274 46.2417H47.0422C47.1911 46.2421 47.3378 46.277 47.4708 46.3438C47.6038 46.4106 47.7194 46.5074 47.8086 46.6266C47.8978 46.7457 47.958 46.884 47.9846 47.0304C48.0111 47.1769 48.0033 47.3275 47.9617 47.4704L46.3343 53.0767C46.2567 53.3445 46.094 53.5798 45.8709 53.7472C45.6478 53.9145 45.3764 54.0047 45.0975 54.0043H16.5126L21.3459 37.6817L16 39.3091L17.1798 35.4929L22.5339 33.8655L29.3201 10.9357C29.3947 10.667 29.5552 10.4301 29.777 10.2612C29.9989 10.0922 30.2699 10.0005 30.5488 9.99999H37.7906C37.9392 9.99946 38.0859 10.0334 38.2191 10.0992C38.3524 10.165 38.4685 10.2609 38.5585 10.3792C38.6484 10.4975 38.7096 10.6351 38.7373 10.7811C38.765 10.927 38.7585 11.0775 38.7182 11.2205L33.0224 30.6107L38.3683 28.9834L37.221 32.8646L31.8262 34.4351Z" fill="white"/>
+</g>
+</svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="39.5" stroke="url(#s14)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s14" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">Polygon</p><p class="t14m cb4">1 network</p></div><div class="item-ico r40"><div class="fill"><svg preserveAspectRatio="none" overflow="visible" width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a15_icon___crypto___pol">
+<rect width="64" height="64" fill="#6F41D8"/>
+<path id="a15_Vector" d="M42.1839 25.3859C41.4459 24.9559 40.4879 24.9559 39.676 25.3859L33.918 28.6939L30.008 30.8499L24.25 34.1558C23.512 34.5878 22.5541 34.5878 21.7421 34.1558L17.1661 31.5679C16.4281 31.1379 15.9121 30.3479 15.9121 29.4839V24.3799C15.9121 23.5179 16.3541 22.7279 17.1661 22.2959L21.6661 19.7799C22.4061 19.3479 23.3661 19.3479 24.178 19.7799L28.678 22.2959C29.418 22.7279 29.934 23.5179 29.934 24.3799V27.6879L33.844 25.4579V22.1519C33.8483 21.7225 33.7334 21.3004 33.512 20.9324C33.2906 20.5645 32.9714 20.2652 32.59 20.0679L24.25 15.3239C23.512 14.8919 22.5541 14.8919 21.7421 15.3239L13.2541 20.0679C12.8727 20.2652 12.5535 20.5645 12.3321 20.9324C12.1107 21.3004 11.9958 21.7225 12.0001 22.1519V31.7119C12.0001 32.5758 12.4421 33.3658 13.2541 33.7978L21.7421 38.5418C22.4801 38.9718 23.44 38.9718 24.25 38.5418L30.008 35.3058L33.918 33.0778L39.676 29.8439C40.414 29.4119 41.3719 29.4119 42.1839 29.8439L46.6859 32.3598C47.4259 32.7898 47.9399 33.5798 47.9399 34.4438V39.5478C47.9399 40.4098 47.4999 41.1998 46.6859 41.6318L42.1859 44.2198C41.4459 44.6518 40.4859 44.6518 39.676 44.2198L35.174 41.7038C34.434 41.2718 33.918 40.4818 33.918 39.6198V36.3118L30.008 38.5418V41.8478C30.008 42.7098 30.45 43.5018 31.262 43.9318L39.75 48.6758C40.4879 49.1078 41.4459 49.1078 42.2579 48.6758L50.7459 43.9318C51.4839 43.5018 51.9999 42.7118 51.9999 41.8478V32.2878C52.0042 31.8585 51.8893 31.4363 51.6679 31.0684C51.4465 30.7004 51.1273 30.4011 50.7459 30.2039L42.1859 25.3859H42.1839Z" fill="white"/>
+</g>
+</svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="39.5" stroke="url(#s16)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s16" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">Tron</p><p class="t14m cb4">2 networks</p></div><div class="item-ico r40"><div class="fill"><svg preserveAspectRatio="none" overflow="visible" width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a17_icon___crypto___tron">
+<rect width="64" height="64" fill="#EA0029"/>
+<path id="a17_Vector" d="M41.6117 17.0235L13 13L28.96 52.5646L51 24.4L41.6117 17.0682V17.0235ZM45.68 23.8188L36.3812 25.7859L41.2094 20.3318L45.68 23.8188ZM38.214 19.4376L32.2682 26.1882L20.4212 16.9341L38.2588 19.4376H38.214ZM28.7364 44.2046L18.6329 19.2141L30.8823 28.7812L28.7364 44.2046ZM31.5529 44.6071L33.6988 29.3624L45.4117 26.8587L31.5529 44.6071Z" fill="white"/>
+</g>
+</svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="39.5" stroke="url(#s18)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s18" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div></div><div class="pane" data-p="net"><div class="item"><div class="item-info"><p class="t16sb">Ethereum</p><p class="t14m cb4">Processing fee 0.412306 USDC</p></div><div class="item-ico r16"><div class="fill"><div class="eth"><div class="eth-g"><div class="eth-i"><svg preserveAspectRatio="none" overflow="visible" width="100%" height="100%" viewBox="0 0 32.7249 51.8217" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a12_Group_2">
+<path id="a12_Vector" d="M16.3365 51.3824V38.6159L0.544083 29.3806L16.3365 51.3824Z" fill="#F0CDC2" stroke="#1616B4" stroke-width="0.282694"/>
+<path id="a12_Vector_2" d="M16.3887 51.3824V38.6159L32.1814 29.3806L16.3887 51.3824Z" fill="#C9B3F5" stroke="#1616B4" stroke-width="0.282694"/>
+<path id="a12_Vector_3" d="M16.3365 35.4422V19.1488L0.36262 26.3012L16.3365 35.4422Z" fill="#88AAF1" stroke="#1616B4" stroke-width="0.282694"/>
+<path id="a12_Vector_4" d="M16.3887 35.4422V19.1488L32.3626 26.3015L16.3887 35.4422Z" fill="#C9B3F5" stroke="#1616B4" stroke-width="0.282694"/>
+<path id="a12_Vector_5" d="M0.36262 26.3015L16.3363 0.496887V19.1488L0.36262 26.3015Z" fill="#F0CDC2" stroke="#1616B4" stroke-width="0.282694"/>
+<path id="a12_Vector_6" d="M32.3623 26.3016L16.3887 0.496929V19.1488L32.3623 26.3016Z" fill="#B8FAF6" stroke="#1616B4" stroke-width="0.282694"/>
+</g>
+</svg></div></div></div></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="15.5" stroke="url(#s13)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s13" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">Solana</p><p class="t14m cb4">Processing fee 0.000846 USDC</p></div><div class="item-ico r16"><div class="fill"><svg preserveAspectRatio="none" overflow="visible" width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a14_icon___crypto___sol">
+<rect width="64" height="64" fill="url(#a14_paint0_linear_0_740)"/>
+<path id="a14_Vector" d="M49.8118 41.3852L43.869 47.7569C43.7402 47.895 43.5845 48.0052 43.4114 48.0808C43.2384 48.1563 43.0516 48.1955 42.8628 48.1961H14.6903C14.5562 48.1953 14.4252 48.1557 14.3133 48.0819C14.2013 48.0082 14.1132 47.9035 14.0596 47.7806C14.006 47.6577 13.9892 47.5219 14.0114 47.3896C14.0335 47.2574 14.0936 47.1345 14.1843 47.0357L20.1198 40.664C20.2486 40.5259 20.4043 40.4157 20.5774 40.3402C20.7504 40.2646 20.9372 40.2254 21.126 40.2249H49.2985C49.4341 40.2222 49.5674 40.2596 49.6817 40.3324C49.7961 40.4053 49.8864 40.5103 49.9412 40.6343C49.9961 40.7583 50.013 40.8957 49.99 41.0293C49.967 41.1629 49.905 41.2867 49.8118 41.3852ZM43.869 28.5502C43.7397 28.4128 43.5839 28.303 43.4109 28.2275C43.238 28.1521 43.0515 28.1124 42.8628 28.111H14.6903C14.5559 28.1111 14.4245 28.1504 14.3121 28.224C14.1997 28.2977 14.1113 28.4025 14.0576 28.5256C14.0039 28.6488 13.9873 28.7849 14.0098 28.9174C14.0323 29.0499 14.0929 29.1729 14.1843 29.2714L20.1198 35.6475C20.2491 35.7849 20.4049 35.8946 20.5779 35.9701C20.7508 36.0456 20.9373 36.0852 21.126 36.0866H49.2985C49.4323 36.0853 49.5629 36.0453 49.6745 35.9713C49.786 35.8973 49.8737 35.7926 49.9269 35.6698C49.9802 35.547 49.9967 35.4114 49.9744 35.2795C49.9522 35.1475 49.8922 35.0248 49.8016 34.9262L43.869 28.5502ZM14.6903 23.9728H42.8628C43.0516 23.9722 43.2384 23.933 43.4114 23.8575C43.5845 23.7819 43.7402 23.6717 43.869 23.5336L49.8118 17.1605C49.8809 17.0866 49.933 16.9983 49.9643 16.9021C49.9955 16.8058 50.0053 16.7039 49.9928 16.6035C49.9803 16.503 49.9459 16.4066 49.892 16.3209C49.8381 16.2352 49.7661 16.1625 49.6809 16.1077C49.5669 16.0348 49.4338 15.9973 49.2985 16.0001H21.126C20.9372 16.0007 20.7504 16.0399 20.5774 16.1154C20.4043 16.191 20.2486 16.3012 20.1198 16.4392L14.1843 22.8124C14.0929 22.9109 14.0323 23.034 14.0098 23.1664C13.9873 23.2989 14.0039 23.435 14.0576 23.5582C14.1113 23.6813 14.1997 23.7861 14.3121 23.8598C14.4245 23.9334 14.5559 23.9727 14.6903 23.9728Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="a14_paint0_linear_0_740" x1="5.40195" y1="65.529" x2="64.5418" y2="5.89761" gradientUnits="userSpaceOnUse">
+<stop offset="0.08" stop-color="#9945FF"/>
+<stop offset="0.3" stop-color="#8752F3"/>
+<stop offset="0.5" stop-color="#5497D5"/>
+<stop offset="0.6" stop-color="#43B4CA"/>
+<stop offset="0.72" stop-color="#28E0B9"/>
+<stop offset="0.97" stop-color="#19FB9B"/>
+</linearGradient>
+</defs>
+</svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="15.5" stroke="url(#s15)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s15" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">Arbitrum</p><p class="t14m cb4">Processing fee 0.008127 USDC</p></div><div class="item-ico r16"><div class="fill"><svg width="100%" height="100%" viewBox="24 337 64 64" fill="none" overflow="visible" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><g id="a11_icon___crypto___arbitrum">
+<rect width="64" height="64" transform="translate(24 337)" fill="#05163D"/>
+<g id="a11_Group_3">
+<g id="a11_Vector_9">
+<path d="M58.9444 371.88L57.015 377.151C56.9585 377.292 56.9585 377.461 57.015 377.602L60.3185 386.675L64.1491 384.464L59.5562 371.871C59.4527 371.588 59.048 371.588 58.9444 371.88Z" fill="#12AAFF"/>
+<path d="M62.7924 363.005C62.6889 362.713 62.2842 362.713 62.1713 363.005L60.2418 368.276C60.1854 368.426 60.1854 368.586 60.2418 368.727L65.663 383.589L69.4936 381.377L62.7924 363.005Z" fill="#12AAFF"/>
+</g>
+<g id="a11_Vector_10">
+<path d="M56.2728 351.532C56.1881 351.485 56.094 351.456 55.9999 351.456C55.9058 351.456 55.8116 351.485 55.7269 351.532L41.1387 359.955C40.9693 360.049 40.8658 360.228 40.8658 360.426V377.282C40.8658 377.48 40.9693 377.659 41.1387 377.753L47.2119 381.26L46.3512 383.607L39.9058 379.88C38.974 379.344 38.3999 378.346 38.3999 377.273V360.426C38.3999 359.353 38.9834 358.365 39.9058 357.828L54.494 349.405C54.9552 349.141 55.4822 349 55.9999 349C56.5175 349 57.0352 349.141 57.5058 349.405L72.094 357.819C73.0258 358.355 73.5999 359.353 73.5999 360.426V377.273C73.5999 378.355 73.0258 379.344 72.094 379.88L57.5058 388.304C57.0446 388.567 56.527 388.708 55.9999 388.708C55.4729 388.708 54.9552 388.577 54.494 388.304L47.8762 384.482L49.7751 382.74L55.7269 386.176C55.8116 386.224 55.9058 386.252 55.9999 386.252C56.094 386.252 56.1881 386.224 56.2728 386.176L70.8611 377.744C71.0305 377.649 71.134 377.471 71.134 377.273V360.426C71.134 360.228 71.0305 360.049 70.8611 359.955L56.2728 351.532Z" fill="#9DCCED"/>
+</g>
+<g id="a11_Vector_11">
+<path d="M54.7647 359.231H51.0659C50.7929 359.231 50.5389 359.401 50.4447 359.664L42.52 381.406L46.3506 383.617L55.0848 359.674C55.16 359.457 55 359.231 54.7647 359.231Z" fill="white"/>
+<path d="M61.2397 359.231H57.5408C57.2679 359.231 57.0138 359.401 56.9196 359.664L47.875 384.483L51.7056 386.695L61.5502 359.674C61.6349 359.457 61.4655 359.231 61.2397 359.231Z" fill="white"/>
+</g>
+</g>
+</g><defs></defs></svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="15.5" stroke="url(#s16)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s16" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">Polygon</p><p class="t14m cb4">Processing fee 0.002491 USDC</p></div><div class="item-ico r16"><div class="fill"><svg preserveAspectRatio="none" overflow="visible" width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a17_icon___crypto___pol">
+<rect width="64" height="64" fill="#6F41D8"/>
+<path id="a17_Vector" d="M42.1839 25.3859C41.4459 24.9559 40.4879 24.9559 39.676 25.3859L33.918 28.6939L30.008 30.8499L24.25 34.1558C23.512 34.5878 22.5541 34.5878 21.7421 34.1558L17.1661 31.5679C16.4281 31.1379 15.9121 30.3479 15.9121 29.4839V24.3799C15.9121 23.5179 16.3541 22.7279 17.1661 22.2959L21.6661 19.7799C22.4061 19.3479 23.3661 19.3479 24.178 19.7799L28.678 22.2959C29.418 22.7279 29.934 23.5179 29.934 24.3799V27.6879L33.844 25.4579V22.1519C33.8483 21.7225 33.7334 21.3004 33.512 20.9324C33.2906 20.5645 32.9714 20.2652 32.59 20.0679L24.25 15.3239C23.512 14.8919 22.5541 14.8919 21.7421 15.3239L13.2541 20.0679C12.8727 20.2652 12.5535 20.5645 12.3321 20.9324C12.1107 21.3004 11.9958 21.7225 12.0001 22.1519V31.7119C12.0001 32.5758 12.4421 33.3658 13.2541 33.7978L21.7421 38.5418C22.4801 38.9718 23.44 38.9718 24.25 38.5418L30.008 35.3058L33.918 33.0778L39.676 29.8439C40.414 29.4119 41.3719 29.4119 42.1839 29.8439L46.6859 32.3598C47.4259 32.7898 47.9399 33.5798 47.9399 34.4438V39.5478C47.9399 40.4098 47.4999 41.1998 46.6859 41.6318L42.1859 44.2198C41.4459 44.6518 40.4859 44.6518 39.676 44.2198L35.174 41.7038C34.434 41.2718 33.918 40.4818 33.918 39.6198V36.3118L30.008 38.5418V41.8478C30.008 42.7098 30.45 43.5018 31.262 43.9318L39.75 48.6758C40.4879 49.1078 41.4459 49.1078 42.2579 48.6758L50.7459 43.9318C51.4839 43.5018 51.9999 42.7118 51.9999 41.8478V32.2878C52.0042 31.8585 51.8893 31.4363 51.6679 31.0684C51.4465 30.7004 51.1273 30.4011 50.7459 30.2039L42.1859 25.3859H42.1839Z" fill="white"/>
+</g>
+</svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="15.5" stroke="url(#s18)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s18" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">Optimism</p><p class="t14m cb4">Processing fee 0.006583 USDC</p></div><div class="item-ico r16"><div class="fill"><svg preserveAspectRatio="none" overflow="visible" width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a19_icon___crypto___optimism">
+<rect width="64" height="64" fill="#FF0420"/>
+<path id="a19_Vector" d="M18.6839 43.1607C16.1304 43.1607 14.0411 42.5607 12.4107 41.3589C10.8036 40.1374 10 38.3999 10 36.1482C10 35.6767 10.0536 35.0964 10.1607 34.4107C10.5075 32.5456 10.9041 30.6902 11.35 28.8464C12.8071 22.9482 16.5714 19.9999 22.6393 19.9999C24.2911 19.9999 25.7714 20.2785 27.0786 20.8374C28.3875 21.3732 29.4179 22.1874 30.1679 23.2821C30.9179 24.3535 31.2929 25.6392 31.2929 27.141C31.2929 27.591 31.2393 28.1589 31.1321 28.8464C30.8183 30.7155 30.4317 32.5717 29.9732 34.4107C29.2232 37.3482 27.9268 39.5464 26.0804 41.0053C24.2375 42.4428 21.7714 43.1607 18.6839 43.1607ZM19.1339 38.5285C20.3357 38.5285 21.3536 38.1749 22.1893 37.466C23.0464 36.7589 23.6589 35.6767 24.0232 34.2178C24.4587 32.4729 24.834 30.7135 25.1482 28.9428C25.2351 28.4866 25.2788 28.0233 25.2786 27.5589C25.2786 25.6089 24.2607 24.6321 22.2214 24.6321C21.0214 24.6321 19.9911 24.9857 19.1339 25.6946C18.2982 26.4017 17.6964 27.4839 17.3321 28.9428C16.9464 30.3803 16.5607 32.1392 16.175 34.2178C16.0876 34.663 16.0446 35.1158 16.0464 35.5696C16.0464 37.5428 17.075 38.5285 19.1339 38.5285ZM32.7696 42.8392C32.6675 42.8452 32.5653 42.8281 32.4707 42.7891C32.3761 42.7502 32.2915 42.6904 32.2232 42.6142C32.1698 42.5286 32.1338 42.4332 32.1172 42.3336C32.1007 42.2341 32.1039 42.1322 32.1268 42.0339L36.5661 21.1267C36.6057 20.8953 36.7321 20.6877 36.9196 20.5464C37.0917 20.4041 37.3071 20.3248 37.5304 20.3214H46.0875C48.4679 20.3214 50.375 20.816 51.8125 21.8017C53.2696 22.7874 54 24.2142 54 26.0803C54 26.616 53.9357 27.1732 53.8071 27.7517C53.2714 30.2178 52.1875 32.041 50.5571 33.2214C48.95 34.3999 46.7411 34.9892 43.9321 34.9892H39.5893L38.1089 42.0339C38.0661 42.2696 37.9482 42.4624 37.7554 42.6142C37.5625 42.766 37.3589 42.8392 37.1446 42.8392H32.7696ZM44.1571 30.5517C45.0571 30.5517 45.8393 30.3053 46.5054 29.8107C47.1911 29.3178 47.6411 28.6107 47.8554 27.6874C47.9196 27.3232 47.9518 27.0017 47.9518 26.7232C47.9518 26.1017 47.7696 25.6303 47.4054 25.3071C47.0411 24.9642 46.4196 24.7928 45.5393 24.7928H41.6804L40.4571 30.5517H44.1571Z" fill="white"/>
+</g>
+</svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="15.5" stroke="url(#s20)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s20" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div><div class="item"><div class="item-info"><p class="t16sb">BNB Smart Chain</p><p class="t14m cb4">Processing fee 0.031742 USDC</p></div><div class="item-ico r16"><div class="fill"><svg preserveAspectRatio="none" overflow="visible" width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a21_icon___crypto___bnb">
+<rect width="64" height="64" fill="#14151A"/>
+<path id="a21_Vector" d="M19.7201 16.0881L32 9.00005L44.2799 16.0881L39.7652 18.7066L32 14.2371L24.2348 18.7066L19.7201 16.0881ZM44.2799 25.0271L39.7652 22.4086L32 26.8781L24.2348 22.4086L19.7201 25.0271V30.2641L27.4853 34.7336V43.6726L32 46.2912L36.5147 43.6726V34.7336L44.2799 30.2641V25.0271ZM44.2799 39.2032V33.9662L39.7652 36.5846V41.8216L44.2799 39.2032ZM47.4853 41.0542L39.7201 45.5236V50.7606L52 43.6726V29.4965L47.4853 32.1152V41.0542ZM42.9707 20.5576L47.4853 23.1761V28.4131L52 25.7946V20.5576L47.4853 17.9391L42.9707 20.5576ZM27.4853 47.4199V52.657L32 55.2754L36.5147 52.657V47.4199L32 50.0384L27.4853 47.4199ZM19.7201 39.2032L24.2348 41.8216V36.5846L19.7201 33.9662V39.2032ZM27.4853 20.5576L32 23.1761L36.5147 20.5576L32 17.9391L27.4853 20.5576ZM16.5147 23.1761L21.0293 20.5576L16.5147 17.9391L12 20.5576V25.7946L16.5147 28.4131V23.1761ZM16.5147 32.1152L12 29.4965V43.6726L24.2799 50.7606V45.5236L16.5147 41.0542V32.1152Z" fill="#F0B90B"/>
+</g>
+</svg></div><svg class="stk stk-soft-light" width="64" height="64" viewBox="0 0 64 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="63" height="63" rx="15.5" stroke="url(#s22)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s22" x1="59.3333" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div></div></div></div></div><div class="mid" data-m="B"><div class="sec head z5"><p class="t18sb c42 w100">Payment</p><div class="line"><p class="t12 c42 grow">Select <span class="b">USDC</span> on the <span class="b">Solana network</span> when making the payment. Funds sent on a different network will be lost.</p></div></div><div class="sec tabs z4"><div class="beam beam-l beam-b"></div><div class="beam beam-m beam-b"></div><div class="beam beam-r beam-b"></div><div class="tabset"><div class="tab"><p class="t16b nw">Wallet Connect</p><div class="tab-on"></div></div><div class="tab"><p class="t16m c69 nw">Manual Payment</p></div></div><div class="lblm dim0"><div class="row"><p class="t16m c42 nw">Popular</p></div><div class="i24"><svg preserveAspectRatio="none" overflow="visible" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a11_icon___16___chevy_updown">
+<path id="a11___244___128___134___143_" d="M12.003 6.72351C12.1533 6.72351 12.2915 6.78362 12.4117 6.90383L15.8437 10.1976C15.9399 10.2877 16 10.414 16 10.5883C16 10.9008 15.7656 11.1412 15.453 11.1412C15.3208 11.1412 15.1826 11.0992 15.0503 10.979L12.003 7.99173L8.94966 10.979C8.82344 11.1052 8.67919 11.1412 8.54696 11.1412C8.23441 11.1412 8 10.9008 8 10.5883C8 10.414 8.06612 10.2877 8.15627 10.1976L11.5883 6.90383C11.7085 6.78362 11.8467 6.72351 12.003 6.72351ZM12.003 18.2998C11.8467 18.2998 11.7085 18.2337 11.5883 18.1195L8.15627 14.8257C8.06612 14.7295 8 14.6093 8 14.429C8 14.1164 8.23441 13.882 8.54696 13.882C8.67919 13.882 8.82344 13.9181 8.94966 14.0443L12.003 17.0315L15.0503 14.0443C15.1826 13.9241 15.3208 13.882 15.453 13.882C15.7656 13.882 16 14.1164 16 14.429C16 14.6093 15.9399 14.7295 15.8437 14.8257L12.4117 18.1195C12.2915 18.2337 12.1533 18.2998 12.003 18.2998Z" fill="#424242"/>
+</g>
+</svg></div></div></div><div class="sec paypair z3"><div class="btn-xl" style="width:100%"><p class="t18sb cfff tc grow"><span class="trk144">Connect Wallet</span></p><svg class="stk stk-lighten" width="322" height="80" viewBox="0 0 322 80" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="320" height="78" rx="39" stroke="url(#s12)" stroke-opacity="0.8" stroke-width="2"/><defs><linearGradient id="s12" x1="298.5208" y1="0" x2="288.5956" y2="93.5389" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div></div></div></div><div class="sec dock z1"><div class="pdw"><div class="pd"><div class="pd-row"><p class="t13 c69">Purchase price</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">24.08</p><p class="num">EUR</p></div></div><div class="pd-row"><p class="t13 c69">Processing fees</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">00.000846</p><p class="num">USDC</p></div></div><div class="pd-row"><p class="t13 c69">Exchange rate</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">1 EUR ~ 1.155900</p><p class="num">USDC</p></div></div><div class="pd-row"><p class="t13 b cdark">Total to pay</p><div class="guide"><div class="guide-beam"></div></div><div class="pair t13l c99"><p class="num tr">(24.08</p><p class="num">EUR)</p></div><div class="pair t13bn cdark"><p class="num tr">27.834918</p><p class="num">USDC</p></div></div></div></div><div class="cbw"><div data-s="0" class="cbtn cbtn-lite"><div class="tok r40"><div class="sh16-cast"></div><div class="tok-clip"><div class="empty r8"></div></div><svg class="stk stk-soft-light" width="80" height="80" viewBox="0 0 80 80" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="78" height="78" rx="39" stroke="url(#s19)" stroke-opacity="0.8" stroke-width="2"/><defs><linearGradient id="s19" x1="74.1667" y1="0" x2="40" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="net r8"><div class="sh16-cast"></div><div class="net-clip"><div class="empty"></div><div class="chain"><svg preserveAspectRatio="none" overflow="visible" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a20_chain_Icon">
+<rect x="1" y="1" width="12" height="12" rx="6" fill="#696969" style="mix-blend-mode:multiply"/>
+<rect x="0.5" y="0.5" width="13" height="13" rx="6.5" stroke="white" stroke-opacity="0.8"/>
+<path id="a20___244___128___137___163_" d="M6.70703 8.14746C6.42871 8.08887 6.20312 7.96289 6.05371 7.81348C5.30078 7.06055 5.30078 5.99707 6.05078 5.25L7.09668 4.20117C7.84668 3.4541 8.90723 3.45117 9.66309 4.2041C10.416 4.95703 10.416 6.02344 9.66602 6.77051L8.86035 7.57031C8.94238 7.28027 8.89551 6.94629 8.78125 6.68555L9.15918 6.30762C9.625 5.8418 9.62793 5.18555 9.15332 4.71094C8.68457 4.24219 8.02832 4.24219 7.55957 4.71094L6.55762 5.70996C6.08887 6.17871 6.08887 6.83496 6.56055 7.30664C6.71875 7.46484 6.96191 7.57324 7.24902 7.60547L6.70703 8.14746ZM7.29297 5.58398C7.57129 5.64258 7.7998 5.77148 7.94629 5.91797C8.69922 6.6709 8.69922 7.73438 7.94922 8.48145L6.90332 9.53027C6.15625 10.2773 5.09277 10.2803 4.33984 9.52734C3.58691 8.77441 3.58398 7.70801 4.33398 6.96387L5.14258 6.16113C5.05762 6.45117 5.10449 6.78809 5.21875 7.04883L4.84375 7.42383C4.375 7.89258 4.375 8.5459 4.84668 9.02051C5.31543 9.48926 5.97168 9.48926 6.44336 9.02051L7.44238 8.02148C7.91113 7.55566 7.91113 6.89648 7.43945 6.4248C7.28125 6.2666 7.03809 6.1582 6.75098 6.12598L7.29297 5.58398Z" fill="white"/>
+</g>
+</svg></div></div><svg class="stk stk-soft-light" width="48" height="48" viewBox="0 0 48 48" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="47" height="47" rx="7.5" stroke="url(#s21)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s21" x1="44.5" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="cbody dim88"><p class="t16i dim40">select token</p></div></div><div data-s="1" class="cbtn cbtn-lite cbtn-sh"><div class="tok r40"><div class="fill r40 sh16"></div><div class="tok-clip"><svg preserveAspectRatio="none" overflow="visible" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a2_icon___crypto___usdc">
+<rect width="80" height="80" rx="13.3333" fill="#0B53BF"/>
+<g id="a2_Vector">
+<path d="M33.5199 18.9224C24.2724 21.7123 17.5 30.3073 17.5 40.4997C17.5 50.6921 24.2724 59.3095 33.5199 62.077V66.7121C21.7299 63.8319 13 53.1895 13 40.4997C13 27.8098 21.7299 17.1674 33.5199 14.2874V18.9224Z" fill="white"/>
+<path d="M40.8827 38.3728C44.9295 39.2315 49.6749 40.2386 49.6749 45.5172C49.6749 49.4682 46.8649 52.1527 42.2499 52.7492V56.2497H37.75V52.7017C33.0214 52.0011 30.255 49.1934 29.965 44.7072H34.4425C34.9374 47.1597 36.265 48.9372 40.2924 48.9372C43.3749 48.9372 45.1974 47.6772 45.1974 45.7872C45.1974 43.6712 42.6053 43.0734 39.6172 42.3843C35.5514 41.4466 30.7525 40.3399 30.7525 35.0098C30.7525 31.2876 33.4531 28.7854 37.75 28.2382V24.7498H42.2499V28.3673C46.1721 29.1377 48.5229 31.7239 48.9324 35.8197H44.3424C43.9824 33.6373 42.8349 32.0173 39.5049 32.0173C36.715 32.0173 35.2525 33.1873 35.2525 35.0098C35.2525 37.1779 37.8746 37.7344 40.8827 38.3728Z" fill="white"/>
+<path d="M46.48 14.2874V18.9224C55.7276 21.7123 62.4997 30.3073 62.4997 40.4997C62.4997 50.6921 55.7276 59.2871 46.48 62.077V66.7121C58.2698 63.8319 67 53.1895 67 40.4997C67 27.8098 58.2698 17.1674 46.48 14.2874Z" fill="white"/>
+</g>
+</g>
+</svg></div><svg class="stk stk-soft-light" width="80" height="80" viewBox="0 0 80 80" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="78" height="78" rx="39" stroke="url(#s3)" stroke-opacity="0.8" stroke-width="2"/><defs><linearGradient id="s3" x1="74.1667" y1="0" x2="40" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="net r8"><div class="sh16-cast"></div><div class="net-clip"><div class="empty"></div><div class="chain"><svg preserveAspectRatio="none" overflow="visible" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a4_chain_Icon">
+<rect x="1" y="1" width="12" height="12" rx="6" fill="#696969" style="mix-blend-mode:multiply"/>
+<rect x="0.5" y="0.5" width="13" height="13" rx="6.5" stroke="white" stroke-opacity="0.8"/>
+<path id="a4___244___128___137___163_" d="M6.70703 8.14746C6.42871 8.08887 6.20312 7.96289 6.05371 7.81348C5.30078 7.06055 5.30078 5.99707 6.05078 5.25L7.09668 4.20117C7.84668 3.4541 8.90723 3.45117 9.66309 4.2041C10.416 4.95703 10.416 6.02344 9.66602 6.77051L8.86035 7.57031C8.94238 7.28027 8.89551 6.94629 8.78125 6.68555L9.15918 6.30762C9.625 5.8418 9.62793 5.18555 9.15332 4.71094C8.68457 4.24219 8.02832 4.24219 7.55957 4.71094L6.55762 5.70996C6.08887 6.17871 6.08887 6.83496 6.56055 7.30664C6.71875 7.46484 6.96191 7.57324 7.24902 7.60547L6.70703 8.14746ZM7.29297 5.58398C7.57129 5.64258 7.7998 5.77148 7.94629 5.91797C8.69922 6.6709 8.69922 7.73438 7.94922 8.48145L6.90332 9.53027C6.15625 10.2773 5.09277 10.2803 4.33984 9.52734C3.58691 8.77441 3.58398 7.70801 4.33398 6.96387L5.14258 6.16113C5.05762 6.45117 5.10449 6.78809 5.21875 7.04883L4.84375 7.42383C4.375 7.89258 4.375 8.5459 4.84668 9.02051C5.31543 9.48926 5.97168 9.48926 6.44336 9.02051L7.44238 8.02148C7.91113 7.55566 7.91113 6.89648 7.43945 6.4248C7.28125 6.2666 7.03809 6.1582 6.75098 6.12598L7.29297 5.58398Z" fill="white"/>
+</g>
+</svg></div></div><svg class="stk stk-soft-light" width="48" height="48" viewBox="0 0 48 48" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="47" height="47" rx="7.5" stroke="url(#s5)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s5" x1="44.5" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="cbody dim88"><p class="t16sb">27.834072 USDC</p><p class="t16i dim40">select network</p></div><div class="cact dim40"><div class="i24"><svg preserveAspectRatio="none" overflow="visible" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a1_icon___24___chevyRight">
+<path id="a1_small_icon" d="M17.3281 12.3594C17.3281 12.7422 17.1953 13.0625 16.8672 13.375L10.9609 19.1641C10.7266 19.3984 10.4375 19.5156 10.0938 19.5156C9.40625 19.5156 8.84375 18.9609 8.84375 18.2734C8.84375 17.9219 8.98438 17.6094 9.24219 17.3516L14.3906 12.3516L9.24219 7.35938C8.98438 7.10938 8.84375 6.78906 8.84375 6.44531C8.84375 5.76562 9.40625 5.20312 10.0938 5.20312C10.4375 5.20312 10.7266 5.32031 10.9609 5.55469L16.8672 11.3438C17.1875 11.6484 17.3281 11.9688 17.3281 12.3594Z" fill="white"/>
+</g>
+</svg></div></div><svg class="stk stk-lighten" width="370" height="96" viewBox="0 0 370 96" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="368" height="94" rx="23" stroke="url(#s6)" stroke-opacity="0.8" stroke-width="2"/><defs><linearGradient id="s6" x1="343.0208" y1="0" x2="330.5952" y2="112.1335" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div data-s="2" class="cbtn cbtn-dark cbtn-sh"><div class="paint"><div class="pw"><div class="pc"><div class="pf"></div><canvas class="pcv" width="200" height="50"></canvas><div class="deep"></div><i class="sheen"></i><div class="glw"><i class="gloss"></i></div></div></div></div><div class="tok r40"><div class="fill r40 sh16"></div><div class="tok-clip"><svg preserveAspectRatio="none" overflow="visible" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a2_icon___crypto___usdc">
+<rect width="80" height="80" rx="13.3333" fill="#0B53BF"/>
+<g id="a2_Vector">
+<path d="M33.5199 18.9224C24.2724 21.7123 17.5 30.3073 17.5 40.4997C17.5 50.6921 24.2724 59.3095 33.5199 62.077V66.7121C21.7299 63.8319 13 53.1895 13 40.4997C13 27.8098 21.7299 17.1674 33.5199 14.2874V18.9224Z" fill="white"/>
+<path d="M40.8827 38.3728C44.9295 39.2315 49.6749 40.2386 49.6749 45.5172C49.6749 49.4682 46.8649 52.1527 42.2499 52.7492V56.2497H37.75V52.7017C33.0214 52.0011 30.255 49.1934 29.965 44.7072H34.4425C34.9374 47.1597 36.265 48.9372 40.2924 48.9372C43.3749 48.9372 45.1974 47.6772 45.1974 45.7872C45.1974 43.6712 42.6053 43.0734 39.6172 42.3843C35.5514 41.4466 30.7525 40.3399 30.7525 35.0098C30.7525 31.2876 33.4531 28.7854 37.75 28.2382V24.7498H42.2499V28.3673C46.1721 29.1377 48.5229 31.7239 48.9324 35.8197H44.3424C43.9824 33.6373 42.8349 32.0173 39.5049 32.0173C36.715 32.0173 35.2525 33.1873 35.2525 35.0098C35.2525 37.1779 37.8746 37.7344 40.8827 38.3728Z" fill="white"/>
+<path d="M46.48 14.2874V18.9224C55.7276 21.7123 62.4997 30.3073 62.4997 40.4997C62.4997 50.6921 55.7276 59.2871 46.48 62.077V66.7121C58.2698 63.8319 67 53.1895 67 40.4997C67 27.8098 58.2698 17.1674 46.48 14.2874Z" fill="white"/>
+</g>
+</g>
+</svg></div><svg class="stk stk-soft-light" width="80" height="80" viewBox="0 0 80 80" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="78" height="78" rx="39" stroke="url(#s3)" stroke-opacity="0.8" stroke-width="2"/><defs><linearGradient id="s3" x1="74.1667" y1="0" x2="40" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="net r8"><div class="fill r8 sh16"></div><div class="net-clip"><div class="eth"><svg preserveAspectRatio="none" overflow="visible" width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="solb_icon___crypto___sol">
+<rect width="64" height="64" fill="url(#solb_paint0_linear_0_740)"/>
+<path id="solb_Vector" d="M49.8118 41.3852L43.869 47.7569C43.7402 47.895 43.5845 48.0052 43.4114 48.0808C43.2384 48.1563 43.0516 48.1955 42.8628 48.1961H14.6903C14.5562 48.1953 14.4252 48.1557 14.3133 48.0819C14.2013 48.0082 14.1132 47.9035 14.0596 47.7806C14.006 47.6577 13.9892 47.5219 14.0114 47.3896C14.0335 47.2574 14.0936 47.1345 14.1843 47.0357L20.1198 40.664C20.2486 40.5259 20.4043 40.4157 20.5774 40.3402C20.7504 40.2646 20.9372 40.2254 21.126 40.2249H49.2985C49.4341 40.2222 49.5674 40.2596 49.6817 40.3324C49.7961 40.4053 49.8864 40.5103 49.9412 40.6343C49.9961 40.7583 50.013 40.8957 49.99 41.0293C49.967 41.1629 49.905 41.2867 49.8118 41.3852ZM43.869 28.5502C43.7397 28.4128 43.5839 28.303 43.4109 28.2275C43.238 28.1521 43.0515 28.1124 42.8628 28.111H14.6903C14.5559 28.1111 14.4245 28.1504 14.3121 28.224C14.1997 28.2977 14.1113 28.4025 14.0576 28.5256C14.0039 28.6488 13.9873 28.7849 14.0098 28.9174C14.0323 29.0499 14.0929 29.1729 14.1843 29.2714L20.1198 35.6475C20.2491 35.7849 20.4049 35.8946 20.5779 35.9701C20.7508 36.0456 20.9373 36.0852 21.126 36.0866H49.2985C49.4323 36.0853 49.5629 36.0453 49.6745 35.9713C49.786 35.8973 49.8737 35.7926 49.9269 35.6698C49.9802 35.547 49.9967 35.4114 49.9744 35.2795C49.9522 35.1475 49.8922 35.0248 49.8016 34.9262L43.869 28.5502ZM14.6903 23.9728H42.8628C43.0516 23.9722 43.2384 23.933 43.4114 23.8575C43.5845 23.7819 43.7402 23.6717 43.869 23.5336L49.8118 17.1605C49.8809 17.0866 49.933 16.9983 49.9643 16.9021C49.9955 16.8058 50.0053 16.7039 49.9928 16.6035C49.9803 16.503 49.9459 16.4066 49.892 16.3209C49.8381 16.2352 49.7661 16.1625 49.6809 16.1077C49.5669 16.0348 49.4338 15.9973 49.2985 16.0001H21.126C20.9372 16.0007 20.7504 16.0399 20.5774 16.1154C20.4043 16.191 20.2486 16.3012 20.1198 16.4392L14.1843 22.8124C14.0929 22.9109 14.0323 23.034 14.0098 23.1664C13.9873 23.2989 14.0039 23.435 14.0576 23.5582C14.1113 23.6813 14.1997 23.7861 14.3121 23.8598C14.4245 23.9334 14.5559 23.9727 14.6903 23.9728Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="solb_paint0_linear_0_740" x1="5.40195" y1="65.529" x2="64.5418" y2="5.89761" gradientUnits="userSpaceOnUse">
+<stop offset="0.08" stop-color="#9945FF"/>
+<stop offset="0.3" stop-color="#8752F3"/>
+<stop offset="0.5" stop-color="#5497D5"/>
+<stop offset="0.6" stop-color="#43B4CA"/>
+<stop offset="0.72" stop-color="#28E0B9"/>
+<stop offset="0.97" stop-color="#19FB9B"/>
+</linearGradient>
+</defs>
+</svg></div><div class="chain"><svg preserveAspectRatio="none" overflow="visible" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a5_chain_Icon">
+<rect x="1" y="1" width="12" height="12" rx="6" fill="#696969" style="mix-blend-mode:multiply"/>
+<rect x="0.5" y="0.5" width="13" height="13" rx="6.5" stroke="white" stroke-opacity="0.8"/>
+<path id="a5___244___128___137___163_" d="M6.70703 8.14746C6.42871 8.08887 6.20312 7.96289 6.05371 7.81348C5.30078 7.06055 5.30078 5.99707 6.05078 5.25L7.09668 4.20117C7.84668 3.4541 8.90723 3.45117 9.66309 4.2041C10.416 4.95703 10.416 6.02344 9.66602 6.77051L8.86035 7.57031C8.94238 7.28027 8.89551 6.94629 8.78125 6.68555L9.15918 6.30762C9.625 5.8418 9.62793 5.18555 9.15332 4.71094C8.68457 4.24219 8.02832 4.24219 7.55957 4.71094L6.55762 5.70996C6.08887 6.17871 6.08887 6.83496 6.56055 7.30664C6.71875 7.46484 6.96191 7.57324 7.24902 7.60547L6.70703 8.14746ZM7.29297 5.58398C7.57129 5.64258 7.7998 5.77148 7.94629 5.91797C8.69922 6.6709 8.69922 7.73438 7.94922 8.48145L6.90332 9.53027C6.15625 10.2773 5.09277 10.2803 4.33984 9.52734C3.58691 8.77441 3.58398 7.70801 4.33398 6.96387L5.14258 6.16113C5.05762 6.45117 5.10449 6.78809 5.21875 7.04883L4.84375 7.42383C4.375 7.89258 4.375 8.5459 4.84668 9.02051C5.31543 9.48926 5.97168 9.48926 6.44336 9.02051L7.44238 8.02148C7.91113 7.55566 7.91113 6.89648 7.43945 6.4248C7.28125 6.2666 7.03809 6.1582 6.75098 6.12598L7.29297 5.58398Z" fill="white"/>
+</g>
+</svg></div></div><svg class="stk stk-soft-light" width="48" height="48" viewBox="0 0 48 48" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="47" height="47" rx="7.5" stroke="url(#s6)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s6" x1="44.5" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="cbody dim88"><p class="t16sb">27.834918 USDC</p><div class="cmid"><p class="t16">on</p><p class="t16sb">Solana network</p></div><p class="t16">(SPL)</p></div><div class="cact"><div class="i24"><svg preserveAspectRatio="none" overflow="visible" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a1_icon___24___chevyRight">
+<path id="a1_small_icon" d="M17.3281 12.3594C17.3281 12.7422 17.1953 13.0625 16.8672 13.375L10.9609 19.1641C10.7266 19.3984 10.4375 19.5156 10.0938 19.5156C9.40625 19.5156 8.84375 18.9609 8.84375 18.2734C8.84375 17.9219 8.98438 17.6094 9.24219 17.3516L14.3906 12.3516L9.24219 7.35938C8.98438 7.10938 8.84375 6.78906 8.84375 6.44531C8.84375 5.76562 9.40625 5.20312 10.0938 5.20312C10.4375 5.20312 10.7266 5.32031 10.9609 5.55469L16.8672 11.3438C17.1875 11.6484 17.3281 11.9688 17.3281 12.3594Z" fill="white"/>
+</g>
+</svg></div></div><div class="cbig"><svg preserveAspectRatio="none" overflow="visible" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a1_big_icon">
+<g id="a1___244___128___133___181___Stroke_">
+<path d="M35.4688 20.0005C35.4688 11.5912 28.7578 4.74794 20.3996 4.53607L20.0005 4.53123C11.4725 4.53123 4.53123 11.4577 4.53123 20.0005L4.53607 20.3986C4.74486 28.6107 11.3893 35.2549 19.6014 35.4639L20.0005 35.4688C28.4097 35.4686 35.2522 28.7432 35.4639 20.3986L35.4688 20.0005ZM38 20.0005C37.9998 29.9246 29.9425 37.9998 20.0005 38C10.0747 38 2.00016 29.9262 2 20.0005C2 10.0582 10.0762 2 20.0005 2C29.9411 2.00016 38 10.0599 38 20.0005Z" fill="url(#a1_paint0_linear_0_395)" fill-opacity="0.8" style="mix-blend-mode:lighten"/>
+</g>
+<circle id="a1_Ellipse_1" cx="20" cy="20" r="16" fill="#F4F1FE"/>
+<path id="a1___244___128___133___181_" d="M19.9386 14.907C21.1965 14.907 22.1937 13.8792 22.1937 12.6213C22.1937 11.3327 21.1965 10.3356 19.9386 10.3356C18.6807 10.3356 17.6529 11.3327 17.6529 12.6213C17.6529 13.8792 18.6807 14.907 19.9386 14.907ZM17.1467 28.79H23.6357C24.4027 28.79 25.0163 28.2531 25.0163 27.4554C25.0163 26.7191 24.4027 26.1208 23.6357 26.1208H22.0096V18.9875C22.0096 17.9444 21.488 17.2541 20.5062 17.2541H17.4382C16.6711 17.2541 16.0575 17.8524 16.0575 18.5887C16.0575 19.371 16.6711 19.9233 17.4382 19.9233H18.9875V26.1208H17.1467C16.3643 26.1208 15.7661 26.7191 15.7661 27.4554C15.7661 28.2531 16.3643 28.79 17.1467 28.79Z" fill="#B8A0F8" stroke="#F4F1FE"/>
+</g>
+<defs>
+<linearGradient id="a1_paint0_linear_0_395" x1="35.375" y1="2" x2="20" y2="38" gradientUnits="userSpaceOnUse">
+<stop stop-color="#323232"/>
+<stop offset="0.269231" stop-color="#D4D4D4"/>
+<stop offset="0.600962" stop-color="#EBEBEB"/>
+<stop offset="1" stop-color="#333333"/>
+</linearGradient>
+</defs>
+</svg></div><svg class="stk stk-lighten" width="370" height="96" viewBox="0 0 370 96" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="368" height="94" rx="23" stroke="url(#s7)" stroke-opacity="0.8" stroke-width="2"/><defs><linearGradient id="s7" x1="343.0208" y1="0" x2="330.5952" y2="112.1335" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="hold"><div class="net r8"><div class="net-clip"><div class="chain"><svg preserveAspectRatio="none" overflow="visible" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a20_chain_Icon">
+<rect x="1" y="1" width="12" height="12" rx="6" fill="#696969" style="mix-blend-mode:multiply"/><rect class="pipf" x="1" y="1" width="12" height="12" rx="6" fill="#696969"/>
+<rect x="0.5" y="0.5" width="13" height="13" rx="6.5" stroke="white" stroke-opacity="0.8"/>
+<path id="a20___244___128___137___163_" d="M6.70703 8.14746C6.42871 8.08887 6.20312 7.96289 6.05371 7.81348C5.30078 7.06055 5.30078 5.99707 6.05078 5.25L7.09668 4.20117C7.84668 3.4541 8.90723 3.45117 9.66309 4.2041C10.416 4.95703 10.416 6.02344 9.66602 6.77051L8.86035 7.57031C8.94238 7.28027 8.89551 6.94629 8.78125 6.68555L9.15918 6.30762C9.625 5.8418 9.62793 5.18555 9.15332 4.71094C8.68457 4.24219 8.02832 4.24219 7.55957 4.71094L6.55762 5.70996C6.08887 6.17871 6.08887 6.83496 6.56055 7.30664C6.71875 7.46484 6.96191 7.57324 7.24902 7.60547L6.70703 8.14746ZM7.29297 5.58398C7.57129 5.64258 7.7998 5.77148 7.94629 5.91797C8.69922 6.6709 8.69922 7.73438 7.94922 8.48145L6.90332 9.53027C6.15625 10.2773 5.09277 10.2803 4.33984 9.52734C3.58691 8.77441 3.58398 7.70801 4.33398 6.96387L5.14258 6.16113C5.05762 6.45117 5.10449 6.78809 5.21875 7.04883L4.84375 7.42383C4.375 7.89258 4.375 8.5459 4.84668 9.02051C5.31543 9.48926 5.97168 9.48926 6.44336 9.02051L7.44238 8.02148C7.91113 7.55566 7.91113 6.89648 7.43945 6.4248C7.28125 6.2666 7.03809 6.1582 6.75098 6.12598L7.29297 5.58398Z" fill="white"/>
+</g>
+</svg></div></div><svg class="stk stk-soft-light" width="48" height="48" viewBox="0 0 48 48" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="47" height="47" rx="7.5" stroke="url(#s21)" stroke-opacity="0.8" stroke-width="1"/><defs><linearGradient id="s21" x1="44.5" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#323232"/><stop offset="0.269231" stop-color="#D4D4D4"/><stop offset="0.600962" stop-color="#EBEBEB"/><stop offset="1" stop-color="#333333"/></linearGradient></defs></svg></div><div class="cbody dim88 ccopy" data-c="0" data-a1="27.834072 USDC" data-a2="27.834918 USDC"><div class="rw ra"><p class="t16sb amt">27.834072 USDC</p></div><div class="rb"><p class="t16i dim40 sel">select token</p><div class="cmid on"><p class="t16">on</p><p class="t16sb">Solana network</p></div></div><div class="rw rc"><p class="t16">(SPL)</p></div></div></div></div><div class="lines"><div class="ln" data-l="c"><div class="line"><p class="t12 c42 tc nw"><span class="trk24">By using this service, you agree to our <span class="b">Cookie Policy</span>.</span></p></div></div><div class="ln" data-l="t"><div class="line"><p class="t12 c99 tc nw">Waiting payment <span class="b">08:24</span></p></div></div></div><div class="beam beam-l beam-t"></div><div class="beam beam-m beam-t"></div><div class="beam beam-r beam-t"></div></div></div></div><div class="abs ios-bot"><svg width="402" height="108" viewBox="0 0 402 108" fill="none" overflow="visible" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 10H402V52C402 82.9279 376.928 108 346 108H56C25.0721 108 0 82.9279 0 52V10Z" fill="#FBFBFB"/><circle cx="59" cy="50" r="24" fill="#EDEDEF"/><path d="M62 42.5L54.5 50L62 57.5" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="90" y="26" width="222" height="48" rx="24" fill="#EDEDEF"/><circle cx="115" cy="49" r="6.2" stroke="#1C1C1E" stroke-width="1.7"/><path d="M119.6 53.6L124 58" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round"/><text x="132" y="55.5" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="15.5" letter-spacing="-0.2" fill="#1C1C1E">confirmo.com</text><path d="M296.5 44.2A7.2 7.2 0 1 0 298.9 54.4" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" fill="none"/><path d="M296.8 40.5V45.2H292.1" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="344" cy="50" r="24" fill="#EDEDEF"/><circle cx="336.5" cy="50" r="2" fill="#1C1C1E"/><circle cx="344" cy="50" r="2" fill="#1C1C1E"/><circle cx="351.5" cy="50" r="2" fill="#1C1C1E"/><rect x="131.5" y="95" width="139" height="5" rx="2.5" fill="#000"/></svg></div><div class="abs ios-top"><p class="sbt">9:41</p><svg width="402" height="62" viewBox="0 0 402 62" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g id="iph_Levels">
+<path id="iph_Cellular_Connection" fill-rule="evenodd" clip-rule="evenodd" d="M307.865 27.0329C307.865 26.3999 307.388 25.8867 306.798 25.8867H305.732C305.143 25.8867 304.665 26.3999 304.665 27.0329V36.9669C304.665 37.5999 305.143 38.1131 305.732 38.1131H306.798C307.388 38.1131 307.865 37.5999 307.865 36.9669V27.0329ZM300.431 28.332H301.498C302.087 28.332 302.564 28.8575 302.564 29.5057V36.9394C302.564 37.5876 302.087 38.1131 301.498 38.1131H300.431C299.842 38.1131 299.364 37.5876 299.364 36.9394V29.5057C299.364 28.8575 299.842 28.332 300.431 28.332ZM296.099 30.981H295.033C294.444 30.981 293.966 31.5132 293.966 32.1697V36.9244C293.966 37.5809 294.444 38.1131 295.033 38.1131H296.099C296.688 38.1131 297.166 37.5809 297.166 36.9244V32.1697C297.166 31.5132 296.688 30.981 296.099 30.981ZM290.798 33.4263H289.732C289.143 33.4263 288.665 33.9509 288.665 34.598V36.9414C288.665 37.5885 289.143 38.1131 289.732 38.1131H290.798C291.388 38.1131 291.865 37.5885 291.865 36.9414V34.598C291.865 33.9509 291.388 33.4263 290.798 33.4263Z" fill="currentColor"/>
+<path id="iph_Wifi" fill-rule="evenodd" clip-rule="evenodd" d="M323.436 28.3022C325.924 28.3023 328.316 29.2244 330.118 30.8779C330.254 31.0055 330.471 31.0039 330.604 30.8743L331.902 29.6108C331.97 29.545 332.007 29.456 332.007 29.3633C332.006 29.2706 331.967 29.182 331.899 29.117C327.168 24.7423 319.704 24.7423 314.973 29.117C314.905 29.1819 314.866 29.2705 314.865 29.3632C314.864 29.4559 314.902 29.545 314.97 29.6108L316.268 30.8743C316.401 31.0041 316.618 31.0057 316.754 30.8779C318.557 29.2243 320.949 28.3022 323.436 28.3022ZM323.433 32.5225C324.79 32.5224 326.099 33.0342 327.105 33.9583C327.241 34.0894 327.456 34.0866 327.588 33.9519L328.876 32.6326C328.944 32.5634 328.981 32.4695 328.98 32.3719C328.979 32.2744 328.94 32.1813 328.871 32.1135C325.807 29.2227 321.062 29.2227 317.998 32.1135C317.929 32.1813 317.889 32.2744 317.889 32.372C317.888 32.4696 317.925 32.5635 317.993 32.6326L319.28 33.9519C319.413 34.0866 319.627 34.0894 319.763 33.9583C320.769 33.0348 322.077 32.5231 323.433 32.5225ZM325.957 35.316C325.959 35.4214 325.922 35.523 325.855 35.5968L323.678 38.0515C323.615 38.1236 323.528 38.1642 323.437 38.1642C323.346 38.1642 323.259 38.1236 323.195 38.0515L321.018 35.5968C320.951 35.5229 320.914 35.4213 320.916 35.316C320.918 35.2106 320.959 35.1108 321.029 35.0402C322.419 33.7263 324.455 33.7263 325.845 35.0402C325.915 35.1109 325.956 35.2107 325.957 35.316Z" fill="currentColor"/>
+<g id="iph_Battery">
+<rect id="iph_Border" opacity="0.35" x="339.507" y="26" width="24" height="12" rx="3.8" stroke="currentColor"/>
+<path id="iph_Cap" opacity="0.4" d="M365.007 30.2812V34.3567C365.812 34.0116 366.335 33.2086 366.335 32.319C366.335 31.4294 365.812 30.6264 365.007 30.2812Z" fill="currentColor"/>
+<rect id="iph_Capacity" x="341.007" y="27.5" width="21" height="9" rx="2.5" fill="currentColor"/>
+</g>
+</svg></div><div class="wash"></div></div></template>
+<template id="dot"><div class="item-dot"><div class="i24"><svg preserveAspectRatio="none" overflow="visible" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a14_icon___24___checkOval">
+<path id="a14_selected" d="M11.6426 20.9297C6.70312 20.9297 2.67773 16.9043 2.67773 11.9648C2.67773 7.0166 6.70312 3 11.6426 3C16.5908 3 20.6074 7.0166 20.6074 11.9648C20.6074 16.9043 16.5908 20.9297 11.6426 20.9297ZM10.6582 16.2627C10.957 16.2627 11.2119 16.1221 11.3965 15.832L15.5273 9.32812C15.6328 9.14355 15.7471 8.94141 15.7471 8.74805C15.7471 8.33496 15.3867 8.07129 15 8.07129C14.7715 8.07129 14.543 8.21191 14.376 8.47559L10.623 14.5049L8.83887 12.2021C8.61914 11.9121 8.42578 11.833 8.1709 11.833C7.77539 11.833 7.46777 12.1582 7.46777 12.5537C7.46777 12.7559 7.54688 12.9492 7.67871 13.125L9.88477 15.832C10.1133 16.1396 10.3594 16.2627 10.6582 16.2627Z" fill="#7040F0"/>
+</g>
+</svg></div></div></template>
+<script>
+(function(){
+var host=document.querySelector('.live .host'), phone=document.querySelector('.live'), R=host.attachShadow({mode:'open'});
+var refs=[].map.call(document.querySelectorAll('.ref'),function(p){ var h=p.querySelector('.host'); h.attachShadow({mode:'open'}).appendChild(document.getElementById(p.getAttribute('data-r')).content.cloneNode(true)); return [h,p]; });
+var STD='cubic-bezier(.2,.7,.2,1)', T=[], ISO=false, SCRUB=false, SA=[], LR=null, paused=false, st=document.getElementById('st');
+var EMBED=true;
+function fit(){ var k=EMBED?innerWidth/402:Math.min(1,(innerHeight-110)/874,(innerWidth-32)/402); [[host,phone]].concat(refs).forEach(function(x){ x[0].style.transform='scale('+k+')'; x[1].style.width=402*k+'px'; x[1].style.height=874*k+'px'; x[1].style.borderRadius=EMBED?'0':56*k+'px'; }); }
+addEventListener('resize',fit); fit();
+var q, frame, A, tap;
+function reset(){
+  R.innerHTML=''; R.appendChild(document.getElementById('tpl').content.cloneNode(true));
+  q=function(s,r){ return (r||R).querySelector(s); }; frame=q('.frame'); A=q('.view');
+  var d=document.getElementById('dot').content;
+  R.querySelectorAll('.pane .item').forEach(function(it){ it.appendChild(d.cloneNode(true)); });
+  tap=document.createElement('i'); tap.className='tap'; frame.appendChild(tap); frame.classList.toggle('iso',ISO);
+}
+function later(f,ms){ T.push(setTimeout(f,ms)); }
+function clear(){ T.forEach(clearTimeout); T=[]; }
+function pt(e){ var r=e.getBoundingClientRect(), f=frame.getBoundingClientRect(), k=f.width/402; return [(r.left+r.width/2-f.left)/k,(r.top+r.height/2-f.top)/k]; }
+function at(x,y,s){ return 'translate('+x+'px,'+y+'px) scale('+s+')'; }
+/* the ghost of a thumb, as on Subscriptions: in from the lower right, then the pulse */
+/* from: travel on from the last tap point instead of fading in from the lower right */
+var lastPt=null;
+function finger(e,then,from,o){ o=o||{}; var p=pt(e), x=p[0], y=p[1], dx=x-402*.72, dy=y-874*.8, d=Math.hypot(dx,dy)||1, x0=x-dx/d*78, y0=y-dy/d*78;
+  tap.getAnimations().forEach(function(a){a.cancel();}); lastPt=[x,y];
+  var kf=from?[{transform:at(from[0],from[1],.85),opacity:.85},{transform:at(x,y,.85),opacity:.85}]
+             :[{transform:at(x0,y0,.8),opacity:0},{opacity:.7,offset:.55},{transform:at(x,y,.85),opacity:.85}];
+  tap.animate(kf,{duration:o.dur||(from?720:620),easing:o.ease||(from?'cubic-bezier(.45,0,.2,1)':'cubic-bezier(.25,.1,.25,1)'),fill:'forwards'})
+   .onfinish=function(){ later(function(){ then&&then(); tap.animate([{transform:at(x,y,.85),opacity:.85},{transform:at(x,y,1),opacity:1,offset:.2},{transform:at(x,y,1.35),opacity:0}],{duration:750,easing:STD,fill:'forwards'}); },o.beat||0); }; }
+/* a thumb swipe that scrolls a pane: up by px, then back */
+function swipe(pane,px,then){ var x=230, y0=560, y1=y0-Math.min(px,260);
+  tap.getAnimations().forEach(function(a){a.cancel();});
+  tap.animate([{transform:at(x,y0+40,.8),opacity:0},{transform:at(x,y0,.9),opacity:.8,offset:.35},{transform:at(x,y1,.9),opacity:.8,offset:.85},{transform:at(x,y1-10,.9),opacity:0}],{duration:900,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+  later(function(){ pane.style.transition='transform .62s cubic-bezier(.3,.6,.2,1)'; pane.style.transform='translateY(-'+px+'px)'; },300);
+  later(function(){ pane.style.transition='transform .7s '+STD; pane.style.transform='none'; },1500);
+  later(then,2300); }
+function label(t){ st.textContent=t; }
+var auto=true, S, pp=document.getElementById('pp');
+/* ---- the states: the autoplay and his clicks both call these ---- */
+function els(){ return {tok:q('[data-p="tok"]'), net:q('[data-p="net"]'), track:q('.track'), tabs:R.querySelectorAll('.tab'), on:q('.tab-on'),
+  btns:R.querySelectorAll('.cbw .cbtn'), title:q('.head p'), usdc:q('[data-p="tok"] .item'), eth:q('[data-p="net"] .item:nth-child(2)')}; }
+function fresh(){ clear(); if(TM){ clearInterval(TM); TM=null; } left=8*60+24; reset(); S={tab:'tok', tok:false, net:false, paid:false, off:{tok:0,net:0}}; wire(); label(auto?'Playing':'Your turn: tap USDC'); }
+function btn(n){ var b=els().btns, cc=q('.ccopy');
+  cc.setAttribute('data-c',Math.min(2,n)); q('.hold').setAttribute('data-c',Math.min(2,n)); cc.querySelector('.sel').textContent=n>=1?'select network':'select token';
+  cc.querySelector('.amt').textContent=cc.getAttribute(n>=2?'data-a2':'data-a1'); b[1].style.opacity=n>=1?'1':'0'; if(n>=2) paintIn(b); else paintOut(b); b[2].style.cursor=n>=2?'pointer':''; }
+/* the car paint. Phase 1: it pools on the left, thin to fully saturated. Phase 2: it flows right, slow to start like
+   thick paint, its rounded front glossy and raised; the gloss and sheen settle off when it has covered the button */
+/* the car paint is a real fluid: a grid simulation of a liquid with a free surface (semi-Lagrangian advection, pressure
+   solved only inside the paint, the empty button around it gives way). A source behind the token logo wells up and
+   spreads out concentrically; the top, bottom and left edges are walls, so it fills the back first, then the only way
+   left to go is right, and it overflows towards the chevron. Deep purple at the source, thinning towards the chevron.
+   When the source dies down the paint settles into the button's own gradient */
+var SIM={NX:200,NY:50,Q:700,DECAY:.8,BURST:1.4,BT:.12,EXT:10,RATE:.08,SAT:.6,R:5,VORT:.25,IT:40,DAMP:.86,CURL:3.2,DRAG:.55,DRAG0:.6,VD0:50,VP0:1.44,VR:138,VH:.5,VD:30,VT:.6,VP:1.8,VS:6,JET:13,JT:.28,JW:3.5,JL:90,END:1070};
+/* a staggered (MAC) grid: u on the vertical cell faces, v on the horizontal ones, so the volume the source adds is
+   exactly the volume the paint gains */
+function Fluid(NX,NY){ var N=NX*NY,A=Float32Array; this.NX=NX; this.NY=NY;
+  this.u=new A((NX+1)*NY); this.v=new A(NX*(NY+1)); this.u0=new A((NX+1)*NY); this.v0=new A(NX*(NY+1));
+  this.d=new A(N); this.d0=new A(N); this.h=new A(N); this.h0=new A(N); this.p=new A(N); this.dv=new A(N); this.s=new A(N); this.m=new Uint8Array(N); this.uc=new A(N); this.vc=new A(N); this.c=new A(N); }
+function samp(f,W,H,x,y){ if(x<0)x=0; if(x>W-1.001)x=W-1.001; if(y<0)y=0; if(y>H-1.001)y=H-1.001;
+  var i=x|0, j=y|0, sx=x-i, sy=y-j, a=i+j*W; return (1-sy)*((1-sx)*f[a]+sx*f[a+1])+sy*((1-sx)*f[a+W]+sx*f[a+W+1]); }
+Fluid.prototype.U=function(f,x,y){ return samp(f,this.NX+1,this.NY,x,y-.5); };
+Fluid.prototype.V=function(f,x,y){ return samp(f,this.NX,this.NY+1,x-.5,y); };
+Fluid.prototype.project=function(it){ var NX=this.NX,NY=this.NY,U1=NX+1,u=this.u,v=this.v,p=this.p,dv=this.dv,d=this.d,m=this.m,S=this.s,i,j,k,n,w=1.8;
+  for(k=0;k<NX*NY;k++) m[k]=d[k]>.3?1:0;
+  for(j=0;j<NY;j++) for(i=0;i<NX;i++){ k=i+j*NX;
+    if(m[k]) dv[k]=u[i+1+j*U1]-u[i+j*U1]+v[i+(j+1)*NX]-v[i+j*NX]-S[k]; else p[k]=0; }
+  for(n=0;n<it;n++) for(j=0;j<NY;j++) for(i=0;i<NX;i++){ k=i+j*NX; if(!m[k]) continue;
+    var sum=(i<NX-1?p[k+1]:0), c=1;   /* right: open (air) */
+    if(i>0){ sum+=p[k-1]; c++; } if(j>0){ sum+=p[k-NX]; c++; } if(j<NY-1){ sum+=p[k+NX]; c++; }
+    p[k]=(1-w)*p[k]+w*(sum-dv[k])/c; }
+  for(j=0;j<NY;j++){ u[j*U1]=0; for(i=1;i<=NX;i++){ var pl=p[i-1+j*NX], pr=i<NX?p[i+j*NX]:0; u[i+j*U1]-=pr-pl; } }
+  for(i=0;i<NX;i++){ v[i]=0; v[i+NY*NX]=0; for(j=1;j<NY;j++) v[i+j*NX]-=p[i+j*NX]-p[i+(j-1)*NX]; } };
+/* carry the paint's velocity a few cells out past its edge, so the front moves at the speed of the paint behind it */
+Fluid.prototype.extend=function(layers){ var NX=this.NX,NY=this.NY,U1=NX+1,m=this.m,i,j,k,L;
+  var ext=function(f,W,H,ok){ var nv=new Uint8Array(W*H), t=new Float32Array(W*H);
+    for(L=0;L<layers;L++){ for(k=0;k<W*H;k++) nv[k]=ok[k];
+      for(j=0;j<H;j++) for(i=0;i<W;i++){ k=i+j*W; if(ok[k]) continue; var s=0,c=0;
+        if(i>0&&ok[k-1]){ s+=f[k-1]; c++; } if(i<W-1&&ok[k+1]){ s+=f[k+1]; c++; } if(j>0&&ok[k-W]){ s+=f[k-W]; c++; } if(j<H-1&&ok[k+W]){ s+=f[k+W]; c++; }
+        if(c){ t[k]=s/c; nv[k]=1; } }
+      for(k=0;k<W*H;k++) if(nv[k]&&!ok[k]){ f[k]=t[k]; ok[k]=1; } } };
+  var ou=new Uint8Array(U1*NY), ov=new Uint8Array(NX*(NY+1));
+  for(j=0;j<NY;j++) for(i=0;i<=NX;i++) ou[i+j*U1]=((i>0&&m[i-1+j*NX])||(i<NX&&m[i+j*NX]))?1:0;
+  for(j=0;j<=NY;j++) for(i=0;i<NX;i++) ov[i+j*NX]=((j>0&&m[i+(j-1)*NX])||(j<NY&&m[i+j*NX]))?1:0;
+  ext(this.u,U1,NY,ou); ext(this.v,NX,NY+1,ov);
+  for(j=0;j<NY;j++) this.u[j*U1]=0; for(i=0;i<NX;i++){ this.v[i]=0; this.v[i+NY*NX]=0; } };
+Fluid.prototype.advect=function(){ var NX=this.NX,NY=this.NY,U1=NX+1,u=this.u,v=this.v,u0=this.u0,v0=this.v0,i,j,x,y;
+  u0.set(u); v0.set(v);
+  /* the paint itself moves in sub-steps when it is fast (the burst), never more than ~1.5 cells at a time */
+  var um=0; for(i=0;i<u.length;i++) um=Math.max(um,Math.abs(u[i])); for(i=0;i<v.length;i++) um=Math.max(um,Math.abs(v[i]));
+  var K=Math.min(6,Math.max(1,Math.ceil(um/1.5))), dt=1/K;
+  for(var q=0;q<K;q++){ this.d0.set(this.d); this.h0.set(this.h);
+    for(j=0;j<NY;j++) for(i=0;i<NX;i++){ x=i+.5; y=j+.5; var bx=x-dt*this.U(u0,x,y)-.5, by=y-dt*this.V(v0,x,y)-.5; this.d[i+j*NX]=samp(this.d0,NX,NY,bx,by); this.h[i+j*NX]=samp(this.h0,NX,NY,bx,by); } }
+  /* no recoil: once a cell is painted it stays painted */
+  for(i=0;i<NX*NY;i++) if(this.m[i]&&this.d[i]<.35) this.d[i]=.35;
+  for(j=0;j<NY;j++) for(i=1;i<=NX;i++){ x=i; y=j+.5; u[i+j*U1]=this.U(u0,x-u0[i+j*U1],y-this.V(v0,x,y)); }
+  for(j=1;j<NY;j++) for(i=0;i<NX;i++){ x=i+.5; y=j; v[i+j*NX]=this.V(v0,x-this.U(u0,x,y),y-v0[i+j*NX]); } };
+/* vorticity confinement, for a little curl at the front */
+Fluid.prototype.vort=function(eps){ var NX=this.NX,NY=this.NY,U1=NX+1,u=this.u,v=this.v,uc=this.uc,vc=this.vc,c=this.c,i,j,k;
+  for(j=0;j<NY;j++) for(i=0;i<NX;i++){ k=i+j*NX; uc[k]=.5*(u[i+j*U1]+u[i+1+j*U1]); vc[k]=.5*(v[k]+v[k+NX]); }
+  for(j=1;j<NY-1;j++) for(i=1;i<NX-1;i++){ k=i+j*NX; c[k]=.5*((vc[k+1]-vc[k-1])-(uc[k+NX]-uc[k-NX])); }
+  for(j=2;j<NY-2;j++) for(i=2;i<NX-2;i++){ k=i+j*NX; if(!this.m[k]) continue; var dx=.5*(Math.abs(c[k+1])-Math.abs(c[k-1])), dy=.5*(Math.abs(c[k+NX])-Math.abs(c[k-NX])), l=Math.sqrt(dx*dx+dy*dy)+1e-5,
+    fx=eps*(dy/l)*c[k], fy=-eps*(dx/l)*c[k]; u[i+j*U1]+=.5*fx; u[i+1+j*U1]+=.5*fx; v[k]+=.5*fy; v[k+NX]+=.5*fy; } };
+Fluid.prototype.step=function(force,t){ this.t=t;
+  force(this,t); this.project(SIM.IT); this.extend(SIM.EXT); this.advect(); this.vort(SIM.VORT);
+  for(var a=[this.u,this.v],q=0;q<2;q++) for(var k=0,f=a[q],dm=SIM.DAMP;k<f.length;k++) f[k]*=dm;
+  /* the top and bottom edges drag on the paint, so its middle runs ahead: the front comes in as a V from the start */
+  for(var j=0,NX=this.NX,U1=NX+1;j<this.NY;j++){ var dw=Math.min(j,this.NY-1-j)+.5, fj=1-(SIM.DRAG+SIM.DRAG0*Math.max(0,1-this.t/.35))*Math.exp(-dw/(8+6*Math.max(0,1-this.t/.35))); for(var i=0;i<=NX;i++) this.u[i+j*U1]*=fj; } };   /* thick paint: it stops when it is no longer pushed */
+function pour(L,W,H,cx,cy){ var NX=SIM.NX, NY=SIM.NY, F=new Fluid(NX,NY), cv=L.querySelector('.pcv'), ctx=cv.getContext('2d'), img=ctx.createImageData(NX,NY), D=img.data,
+    sx=cx/W*NX, sy=cy/H*NY, R=SIM.R, n=0, t0=performance.now(), run={on:true};
+  /* the source: a gush, then easing off; paint is added there, so it spreads out of it in every direction */
+  /* the curls: a slowly turning swirl field (divergence-free, so it moves paint around without adding or taking any),
+     strongest away from the source, so the overflowing front rolls over itself as it goes */
+  var cp=[Math.random()*6.28,Math.random()*6.28,Math.random()*6.28];
+  function curl(F,t,s){ var U1=NX+1, u=F.u, v=F.v, m=F.m, A=SIM.CURL*(.35+.65*s), i,j,x,y,w;
+    var psy=function(x,y){ return Math.cos(.31*x+4.1*t+cp[0])*Math.cos(.27*y*1.9+cp[1])*.6+Math.cos(.17*x-2.7*t+cp[2])*Math.cos(.21*y*1.9+1.3)*.4; };
+    for(j=0;j<NY;j++) for(i=1;i<NX;i++){ if(!m[i-1+j*NX]&&!m[i+j*NX]) continue; x=i; y=j+.5; w=Math.max(Math.exp(-t/.25),Math.min(1,Math.max(0,(x-sx-3)/12)));
+      u[i+j*U1]+=A*w*(-.31*.6*Math.sin(.31*x+4.1*t+cp[0])*0+(-.27*1.9*.6*Math.cos(.31*x+4.1*t+cp[0])*Math.sin(.27*y*1.9+cp[1]))+(-.21*1.9*.4*Math.cos(.17*x-2.7*t+cp[2])*Math.sin(.21*y*1.9+1.3))); }
+    for(j=1;j<NY;j++) for(i=0;i<NX;i++){ if(!m[i+(j-1)*NX]&&!m[i+j*NX]) continue; x=i+.5; y=j; w=Math.max(Math.exp(-t/.25),Math.min(1,Math.max(0,(x-sx-3)/12)));
+      v[i+j*NX]-=A*w*((-.31*.6*Math.sin(.31*x+4.1*t+cp[0])*Math.cos(.27*y*1.9+cp[1]))+(-.17*.4*Math.sin(.17*x-2.7*t+cp[2])*Math.cos(.21*y*1.9+1.3))); } }
+  /* the source: a gush, then easing off; paint is added there, so it spreads out of it in every direction. It pours in
+     two shades, a beat apart, so the curls show inside the paint as well as at its edge */
+  function force(F,t){ var s=Math.min(1,t/.04)*(SIM.BURST*Math.exp(-t/SIM.BT)+(1-SIM.BURST*.25)*Math.pow(Math.max(0,1-t/SIM.DECAY),1.4)), d=F.d, h=F.h, S=F.s, cells=[], sum=0, sh=.5+.5*Math.sin(t*13+cp[1]);
+    S.fill(0); curl(F,t,s); if(s<=0) return;
+    var jb=SIM.JET*Math.exp(-t/SIM.JT)*Math.min(1,t/.03), jy=sy+3*Math.sin(t*21+cp[0]), U1=NX+1;
+    if(jb>.02) for(var j=0;j<NY;j++){ var gy=Math.exp(-Math.pow(j+.5-jy,2)/(2*SIM.JW)); for(var i=Math.max(1,Math.floor(sx));i<=Math.min(NX,Math.floor(sx)+SIM.JL);i++){ var fx=1-(i-sx)/SIM.JL; if(F.m[i-1+j*NX]||F.m[Math.min(NX-1,i)+j*NX]) F.u[i+j*U1]+=jb*gy*fx*(.75+.5*Math.sin(j*1.7+t*30+cp[2])); } }
+    for(var j=Math.max(0,Math.floor(sy-2*R));j<=Math.min(NY-1,Math.ceil(sy+2*R));j++) for(var i=Math.max(0,Math.floor(sx-2*R));i<=Math.min(NX-1,Math.ceil(sx+2*R));i++){
+      var dx=i-sx, dy=j-sy, g=Math.exp(-(dx*dx+dy*dy)/(R*R*.5)); if(g<.05) continue; var k=i+j*NX; cells.push(k,g); sum+=g;
+      d[k]=Math.max(d[k],Math.min(1.3,g*3)); h[k]+=(sh-h[k])*Math.min(1,g*1.5); }
+    for(var c=0;c<cells.length;c+=2) S[cells[c]]=SIM.Q*s*cells[c+1]/sum; }
+  /* the paint starts light and saturates as it pours */
+  /* the burst's V: while it bursts, the paint's leading edge is cut into a rough V behind its centre tip. The cut's depth
+     starts as a sharp V (depth VD0, near-straight sides) and, as the tip travels, turns into the broad V| (a smaller
+     depth, rounder sides); by the time the tip is VR cells past the source it is the V|, which then fades as the
+     paint fills. The cut only ever opens, so nothing
+     that has shown is hidden again */
+  var rough=[]; for(var j=0;j<NY;j++) rough.push(1.6*Math.sin(j*.7+cp[0])+.9*Math.sin(j*1.9+cp[2]));
+  function draw(){ var d=F.d, z=Math.min(1,n/60/SIM.SAT), sat=.4+.6*z*z*(3-2*z), t=n/60, old=SIM.VD*Math.max(0,1-t/SIM.VT), dep=0, tc=0, jr=Math.round(sy), f, fe, vp;
+    if(old>0) for(var j=Math.max(0,jr-2);j<=Math.min(NY-1,jr+2);j++) for(var i=NX-1;i>=0;i--) if(d[i+j*NX]>.3){ tc=Math.max(tc,i); break; }
+    f=Math.min(1,Math.max(0,((tc-sx)/SIM.VR-SIM.VH)/(1-SIM.VH))); fe=f*f*(3-2*f); vp=SIM.VP0+(SIM.VP-SIM.VP0)*fe; dep=old>0?SIM.VD0*(1-fe)+old*fe:0; run.tc=tc; run.sx=sx;
+    for(var j=0,k=0;j<NY;j++){ var vy=Math.abs(j+.5-sy)/(NY/2), lim=tc+2-dep*Math.pow(Math.min(1,vy),vp)+rough[j]*Math.min(1,dep/8);
+      for(var i=0;i<NX;i++,k++){ var a=d[k]; if(a>1)a=1; var o=k*4, e=a<.08?0:a>.4?1:(a-.08)/.32; e=e*e*(3-2*e); if(dep>0&&i>sx) e*=Math.max(0,Math.min(1,(lim-i)/SIM.VS));
+      var m=Math.min(1,e*(1-.5*i/NX)*(.5+.8*F.h[k]))*sat; D[o]=128-94*m; D[o+1]=84-78*m; D[o+2]=246-138*m; D[o+3]=e*255; } } ctx.putImageData(img,0,0); }
+  function fr(now){ if(!run.on) return; var el=now-t0, want=Math.min(Math.round(el*SIM.RATE),n+4);
+    while(n<want){ F.step(force,n/60); n++; } draw(); if(el<SIM.END) requestAnimationFrame(fr); }
+  /* scrub mode: no clock; frames are computed on demand, kept, and shown by step number */
+  if(SCRUB){ var fs=[], N=Math.round(SIM.END*SIM.RATE); run.on=false;
+    run.show=function(k){ k=Math.max(0,Math.min(N,k)); while(fs.length<=k){ draw(); fs.push(new Uint8ClampedArray(D)); F.step(force,n/60); n++; } D.set(fs[k]); ctx.putImageData(img,0,0); };
+    run.show(0); return run; }
+  draw(); requestAnimationFrame(fr); return run; }
+function paintIn(b){ var L=b[2]; if(L._live) return; L._live=true; L.querySelectorAll('.onet,.old').forEach(function(e){ e.remove(); });
+  var pf=L.querySelector('.pf'), cv=L.querySelector('.pcv'), kids=[].filter.call(L.children,function(c){ return !c.classList.contains('paint')&&!c.classList.contains('cbig'); }), old=[].slice.call(b[1].children);
+  if(L._run) L._run.on=false; [pf,cv,L.querySelector('.sheen')].forEach(function(e){ e.getAnimations().forEach(function(a){a.cancel();}); }); L.style.transition='none'; L.style.opacity='1';
+  if(frame.classList.contains('notr')) return;
+  /* the source: the token logo's centre */
+  var W=L.offsetWidth, H=L.offsetHeight, sc=L.getBoundingClientRect().width/W, lr=L.getBoundingClientRect(), tr=(L.querySelector('.tok')||L).getBoundingClientRect(),
+      cx=(tr.left-lr.left)/sc+tr.height/sc/2, cy=(tr.top-lr.top+tr.height/2)/sc;
+  L._run=pour(L,W,H,cx,cy); LR=L._run;
+  cv.animate([{opacity:1},{opacity:1,offset:.74},{opacity:0}],{duration:SIM.END,fill:'forwards'});
+  pf.animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:SIM.END,easing:'ease-in-out'});
+  L.querySelector('.sheen').animate([{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:SIM.END});
+  /* the paint sits behind everything: the old button's content is copied above the paint and dissolves out, then the new
+     content dissolves in (one after the other, so the two never sit on top of each other); the token and chevron stay */
+  var ov=document.createElement('div'); ov.className='old'; old.forEach(function(c){ if(!(c.classList&&(c.classList.contains('stk')||c.classList.contains('net')))) ov.appendChild(c.cloneNode(true)); });
+  /* the network holder's empty glass stays under the new one until the logo has dissolved in over it */
+  var on=b[1].querySelector(':scope>.net').cloneNode(true); on.classList.add('onet'); L.querySelector('.paint').after(on);   /* the rim stroke blends (lighten): not copied, the new one stays */
+  L.querySelector('.paint').after(ov); b[1].classList.add('mute');
+  ov.animate([{opacity:1},{opacity:0}],{duration:170,delay:0,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=function(){ ov.remove(); };
+  kids.forEach(function(c){ if(c.classList.contains('tok')||c.classList.contains('cact')||c.classList.contains('stk')) return;
+    if(c.classList.contains('net')){ c.animate([{opacity:0},{opacity:1}],{duration:380,delay:60,easing:'cubic-bezier(0,0,.4,1)',fill:'backwards'}).onfinish=function(){ on.remove(); }; return; }
+    c.animate([{opacity:0},{opacity:1}],{duration:380,delay:190,easing:'cubic-bezier(0,0,.4,1)',fill:'backwards'}); });
+  later(function(){ b[1].classList.remove('mute'); },SIM.END+50); }
+function paintOut(b){ var L=b[2]; if(!L._live) return; L._live=false; L.style.transition='opacity .32s cubic-bezier(.2,.7,.2,1)'; L.style.opacity='0';
+  later(function(){ if(!L._live){ if(L._run) L._run.on=false; L.querySelectorAll('.pf,.pcv,.sheen').forEach(function(e){ e.getAnimations().forEach(function(a){a.cancel();}); }); } },360); }
+function selTok(){ var e=els(); if(S.paid) return; S.tok=true; e.usdc.classList.add('item-sel'); btn(S.net?2:1); pills(); label(auto?'USDC tapped':'Now the Network tab follows');
+  if(auto) later(function(){ toTab('net'); },500); else toTab('net'); }
+function toTab(t){ var e=els(); if(S.paid||S.tab===t) return; if(t==='net'&&!S.tok) return; S.tab=t;
+  /* the tab body slides side to side, as on Subscriptions; the underline follows */
+  e.track.style.transition='transform .32s '+STD; e.track.style.transform=t==='net'?'translateX(-50%)':'none';
+  var k=frame.getBoundingClientRect().width/402, dx=(e.tabs[1].getBoundingClientRect().left-e.tabs[0].getBoundingClientRect().left)/k;
+  e.on.style.transform=t==='net'?'translateX('+dx+'px)':'none'; e.on.style.width=(e.tabs[t==='net'?1:0].offsetWidth+4)+'px';
+  var p0=e.tabs[0].querySelector('p'), p1=e.tabs[1].querySelector('p');
+  p0.className=t==='net'?'t16m c69 nw':'t16b nw'; p1.className=t==='net'?'t16b nw':'t16m c69 nw'; e.tabs[1].classList.toggle('dim40',!S.tok);
+  q('.lblm').style.opacity=t==='net'?'0':''; e.title.textContent=t==='net'?'Select network':'Select token';
+  if(t==='tok'&&S.net){ S.net=false; e.eth.classList.remove('item-sel'); btn(1); }   /* a new token clears the network */
+  pills(); if(!auto) label(t==='net'?'Tap Solana':'Tap USDC'); }
+/* tap the picked token again to drop it: the network goes with it, the button goes back to "select token" */
+function deselTok(){ var e=els(); if(S.paid) return; S.tok=false; e.usdc.classList.remove('item-sel');
+  if(S.net){ S.net=false; e.eth.classList.remove('item-sel'); }
+  e.tabs[1].classList.toggle('dim40',true); btn(0); pills(); label('Tap USDC'); }
+/* deselect: the paint simply dissolves */
+function deselNet(){ var e=els(); S.net=false; e.eth.classList.remove('item-sel'); btn(1); pills(); label('Tap Solana'); }
+function selNet(){ var e=els(); if(S.paid||S.tab!=='net') return; S.net=true; e.eth.classList.add('item-sel'); btn(2); pills(); label(auto?'Solana tapped: live':'Live: tap the button'); }
+/* pills: the current step breathes yellow over the pending colour; done steps are purple */
+/* a gentle push on the button: it sinks on press and comes back on release; the release starts the transition */
+var pressed=false;
+function pressDown(){ var w=q('.cbw'); pressed=true; w.style.transition='transform .14s cubic-bezier(.3,.6,.3,1)'; w.style.transform='scale(.9692)'; w.classList.add('down'); }
+function pressUp(){ var w=q('.cbw'); pressed=false; w.style.transition='transform .32s cubic-bezier(.2,.7,.2,1)'; w.style.transform='none'; w.classList.remove('down'); }
+function post(m){ if(window.parent!==window) window.parent.postMessage(m,'*'); }
+function pills(){ post({cfb:'state',n:!S.tok?1:!S.net?2:!S.paid?3:4}); var st=!S.tok?[1,0,0,0]:!S.net?[2,1,0,0]:!S.paid?[2,2,0,0]:[2,2,1,0];
+  R.querySelectorAll('.prog .pill').forEach(function(p,i){ p.style.background=st[i]===2?'var(--main)':'var(--main-xlite)'; p.classList.toggle('breathe',st[i]===1); }); }
+function pdH(open){ var w=q('.pdw'), r=w.querySelector('.pd-row'); return open?w.firstElementChild.offsetHeight:r.offsetHeight; }
+/* to the payment: nav and drawer stay; the middle is pushed left; the price block pulls up from behind the button,
+   the cookie line dissolves into the timer, the button's [i] dissolves in over the chevron */
+function push(){ if(!S.net||S.paid) return; S.paid=true; S.open=true; go(true);
+  label(auto?'Payment: Connect wallet':'Payment: Exit goes back');
+  if(auto){ later(function(){ finger(els().btns[2],function(){ pressDown(); later(function(){ pressUp(); drawerTo(false); },150); },null,{dur:760,ease:'cubic-bezier(.45,0,.25,1)'}); },1500);
+    later(function(){ q('.wash').classList.add('on'); },4700); later(run,5300); } }
+/* on the payment screen the button is the drawer control: a tap folds the breakdown to the price, another opens it */
+function drawerTo(o){ var w=q('.pdw'); S.open=o; w.style.transition='height .3s '+STD; w.style.height=pdH(o)+'px'; }
+/* Exit: one step back, everything in reverse */
+function pop(){ if(!S.paid) return; S.paid=false; go(false); label('Live: tap the button'); }
+/* the payment timer counts down from the source screen's 08:24, one second at a time, from the first push on */
+var TM=null, left=8*60+24;
+function tick(){ if(TM) return; var e=q('.lines [data-l="t"] .b'); e.textContent=fmt(left);
+  TM=setInterval(function(){ left=Math.max(0,left-1); var x=q('.lines [data-l="t"] .b'); if(x) x.textContent=fmt(left); },1000); }
+function fmt(n){ return ('0'+Math.floor(n/60)).slice(-2)+':'+('0'+n%60).slice(-2); }
+function go(f){ var M='transform .26s '+STD, a=q('.mid[data-m="A"]'), b=q('.mid[data-m="B"]'), w=q('.pdw');
+  /* forward: the body first, the drawer when the body is 20% there; back: the drawer first, the body at 20% of it */
+  var bd=f?0:.06, dd=f?.052:0;
+  a.style.transition=M+' '+bd+'s'; b.style.transition=M+' '+bd+'s'; a.style.transform=f?'translateX(-402px)':'none'; b.style.transform=f?'none':'translateX(402px)';
+  w.style.transition='height .3s '+STD+' '+dd+'s'; w.style.height=pdH(f)+'px';
+  if(f) tick();
+  frame.classList.toggle('paid',f); q('.nav-l p').textContent=f?'Exit':'Return'; pills(); }
+/* ---- his hands: a click or a drag on the phone stops the run and hands it over ---- */
+function mine(){ if(!auto) return; auto=false; post({cfb:'mode',auto:false}); clear(); tap.getAnimations().forEach(function(a){a.cancel();}); tap.style.opacity='0';
+  ['tok','net'].forEach(function(p){ var x=els()[p]; x.style.transition='transform .3s '+STD; x.style.transform='translateY(-'+S.off[p]+'px)'; });
+  pp.textContent='Play'; label('Your turn'); }
+function scrollTo(p,y,anim){ var e=els()[p], lv=q('.lv'), max=Math.max(0,e.scrollHeight-lv.clientHeight); y=Math.max(0,Math.min(max,y)); S.off[p]=y;
+  e.style.transition=anim?'transform .3s '+STD:'none'; e.style.transform='translateY(-'+y+'px)'; }
+function wire(){ var e=els(), lv=q('.lv'), drag=null, moved=false;
+  frame.addEventListener('pointerdown',function(){ mine(); },true);
+  e.usdc.style.cursor='pointer'; e.eth.style.cursor='pointer';
+  e.tabs[0].style.cursor='pointer'; e.tabs[1].style.cursor='pointer';
+  e.tabs[0].addEventListener('click',function(){ if(!auto) toTab('tok'); });
+  e.tabs[1].addEventListener('click',function(){ if(!auto) toTab('net'); });
+  e.btns[2].addEventListener('click',function(){ if(auto||!S.net) return; if(S.paid) drawerTo(!S.open); else push(); });   /* on the payment screen it opens and folds the breakdown; Exit goes back */
+  q('.cbw').addEventListener('pointerdown',function(){ if(!auto&&S.net) pressDown(); });
+  addEventListener('pointerup',function(){ if(pressed) pressUp(); });
+  var back=q('.nav-l .nav-in'); back.style.cursor='pointer';
+  back.addEventListener('click',function(){ if(auto) return; if(S.paid) pop(); else if(S.tab==='net') toTab('tok'); });
+  q('.pdw').style.height=pdH(false)+'px'; pills();
+  lv.addEventListener('wheel',function(ev){ ev.preventDefault(); mine(); scrollTo(S.tab,S.off[S.tab]+ev.deltaY,false); },{passive:false});
+  /* a drag scrolls; a press that doesn't move is a tap, caught by the row's own click (no pointer capture) */
+  lv.style.touchAction='none';
+  lv.addEventListener('pointerdown',function(ev){ drag={y:ev.clientY,o:S.off[S.tab]}; moved=false; });
+  addEventListener('pointermove',function(ev){ if(!drag) return; var k=frame.getBoundingClientRect().width/402, d=(drag.y-ev.clientY)/k;
+    if(Math.abs(d)>6) moved=true; if(moved) scrollTo(S.tab,drag.o+d,false); });
+  addEventListener('pointerup',function(){ drag=null; setTimeout(function(){ moved=false; },0); });
+  e.usdc.addEventListener('click',function(){ if(moved) return; if(S.tok&&!auto) deselTok(); else selTok(); });
+  e.eth.addEventListener('click',function(){ if(moved) return; if(S.net&&!S.paid) deselNet(); else selNet(); });   /* tap again to deselect, for testing the paint */
+}
+/* the loop: no scrolling; the circle travels to USDC and taps, then to Solana and taps, then on from there to the
+   button and taps it; no circle on the payment screen */
+function run(){ SCRUB=false; auto=true; post({cfb:'mode',auto:true}); pp.textContent='Pause'; fresh();
+  later(function(){ var e=els(); finger(e.usdc,function(){ selTok();
+    later(function(){ finger(e.eth,function(){ selNet(); var from=lastPt;
+      later(function(){ finger(e.btns[2],function(){ pressDown(); later(function(){ pressUp(); push(); },150); },from,{dur:1411,ease:'cubic-bezier(.6,0,.3,1)',beat:380}); },500); },null,{dur:760,ease:'cubic-bezier(.45,0,.25,1)'}); },1600); }); },900);
+}
+/* the playhead: the first pull sets up the tap and the paint, paused; then every position is a still */
+var sl=document.getElementById('scr'), sv=document.getElementById('scv');
+sl.max=SIM.END;
+function scrubAt(ms){ if(!SCRUB){ SCRUB=true; auto=false; pp.textContent='Play'; ready(); frame.classList.remove('notr'); void frame.offsetWidth; selNet(); clear(); SA=R.getAnimations(); SA.forEach(function(a){ a.pause(); }); label('Scrubbing'); }
+  LR.show(Math.round(ms*SIM.RATE)); SA.forEach(function(a){ a.currentTime=ms; }); sv.textContent=Math.round(ms)+' ms · '+Math.round(ms/SIM.END*100)+'%'; }
+sl.oninput=function(){ scrubAt(+sl.value); };
+/* the button's content (network, amounts, action, chevron): hidden to see the paint alone, or shown */
+var ib=document.getElementById('iso');
+ib.onclick=function(){ ISO=!ISO; frame.classList.toggle('iso',ISO); ib.textContent=ISO?'Show button content':'Hide button content'; };
+pp.textContent='Play';
+pp.onclick=function(){ if(auto){ mine(); } else run(); };
+/* the proto opens with USDC picked, on the Network tab: set at once, no transitions */
+function ready(){ fresh(); frame.classList.add('notr'); selTok(); void frame.offsetWidth;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ frame.classList.remove('notr'); }); }); label('Tap Solana: the paint'); }
+document.getElementById('rs').onclick=function(){ SCRUB=false; auto=false; pp.textContent='Play'; fresh(); };   /* back to the start: nothing picked */
+/* over the screen, the mouse is a purple circle, as on Subscriptions */
+var cur=null;
+phone.addEventListener('pointermove',function(ev){ if(ev.pointerType!=='mouse') return; if(!cur){ cur=document.createElement('i'); cur.className='cur'; phone.appendChild(cur); }
+  var r=phone.getBoundingClientRect(); cur.style.transform='translate('+(ev.clientX-r.left)+'px,'+(ev.clientY-r.top)+'px)'; });
+phone.addEventListener('pointerleave',function(){ if(cur){ cur.remove(); cur=null; } });
+phone.addEventListener('pointerdown',function(ev){ if(ev.pointerType!=='mouse'||!cur) return; cur.classList.remove('press'); void cur.offsetWidth; cur.classList.add('press'); });
+auto=false; (document.fonts?document.fonts.ready:Promise.resolve()).then(EMBED?fresh:ready);
+/* on the case page: the page plays it, pauses it, and jumps to a state from its list */
+function jump(n){ mine(); clear(); if(n===1){ fresh(); return; } ready(); if(n===2) return;
+  frame.classList.remove('notr'); void frame.offsetWidth; selNet(); if(n===4) later(push,500); }
+addEventListener('message',function(ev){ var d=ev.data||{}; if(!d.cfb) return;
+  if(d.cfb==='play') run(); else if(d.cfb==='stop') mine(); else if(d.cfb==='go') jump(d.n); });
+})();
+</script></body></html>

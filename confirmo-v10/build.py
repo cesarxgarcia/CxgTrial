@@ -8,7 +8,7 @@ Run: python3 confirmo-v10/build.py (from ~/Claude/CxgCases)"""
 import os, re, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v11'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+K.VERSION = 'v11.1'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -125,12 +125,29 @@ def stackrow():
             + '</figure>'
             '<div class="cf-rcol">' + lab('Drawer control', 'Opens the full breakdown.', 'r') + '</div></div>')
 
+def btn_proto():
+    """v11.1: the v4 checkout as a live loop (proto4/, built by _work/v4loop/build_loop.py), laid out like the
+    Subscriptions prototype: the screen on the left; on the right the glass tag and the button's 4 states as stubs
+    (razor-cut top, round bottom, no Safari bar), each with its line; the one in play is lit, a click jumps to it"""
+    st = (('asleep', 'The button asleep: select token', 'Asleep', 'Says what to pick.'),
+          ('waking', 'The button waking: the converted price, select network', 'Waking', 'Shows the converted price.'),
+          ('live', 'The button live: amount, token and Solana network', 'Live', 'Amount, token and network, in one line.'),
+          ('drawer', 'The button on the payment screen, the breakdown folded to the price', 'Drawer control', 'Opens the full breakdown.'))
+    rows = ''.join(f'<button type="button" class="cfb-row{" on" if i == 0 else ""}" data-n="{i + 1}">'
+                   f'<img class="cfb-stub" src="img/stub-{k}.webp" alt="{a}" width="1206" height="492" loading="lazy">'
+                   f'<span class="cfb-tx"><span class="cfb-t">{h}</span><span class="cfb-b">{c}</span></span></button>'
+                   for i, (k, a, h, c) in enumerate(st))
+    return ('<div class="cfb"><div class="cfb-stage"><div class="cfb-phone"><iframe class="cfb-if" src="proto4/index.html" '
+            'title="The v4 checkout, a live prototype: tap the screen to try it" loading="lazy"></iframe></div></div>'
+            '<div class="cfb-side"><button type="button" class="cfb-sb"><i class="cfb-dot"></i><span>Playing</span></button>'
+            f'<div class="cfb-list">{rows}</div></div></div>')
+
 body += kit.section(
     kit.block('The forward button took on 3 jobs, and carried the whole checkout.',
               'The forward button shipped with Next in v3, on live traffic in our key markets, and I kept improving it with every release. '
               'By v4 it guided the first picks, held the network tap until the buyer chose to go on, and kept amount and '
               'token in sight to the end, because buyers had been sending wrong amounts and wrong tokens.'),
-    kit.panel(stackrow()))
+    kit.panel(btn_proto(), cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 4. v4 overall: the finished look (v9)
 body += kit.section(
@@ -354,6 +371,42 @@ CSS = """
 @keyframes cfpress{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .cf-tap{position:absolute;left:0;top:0;z-index:60;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;
   background:rgba(96,48,216,.15);box-shadow:0 0 0 1.5px rgba(96,48,216,.26);will-change:transform,opacity}
+/* v11.1: the v4 loop panel (section 3), the Subscriptions prototype's layout with the button's states as stubs */
+.cfb{--accent:#6030d8;position:relative;display:grid;grid-template-columns:367px minmax(0,1fr);column-gap:38px;align-items:start}
+:root[data-theme="dark"] .cfb{--accent:#c0abf5}
+.cfb-stage{grid-column:1;grid-row:1;width:367px}
+.cfb-phone{position:relative;width:100%;aspect-ratio:402/874;overflow:hidden;border-radius:20.19px;background:#fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 40px -22px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .cfb-phone{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px -22px rgba(0,0,0,.8)}
+.cfb-if{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+.cfb-side{grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;position:relative}
+.cfb-list{position:relative;display:flex;flex-direction:column;max-width:680px}
+.cfb-hl{position:absolute;left:16px;right:0;top:0;height:120px;border-radius:14px;pointer-events:none;
+  background:color-mix(in srgb,var(--accent) 7%,transparent);transition:top .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme="dark"] .cfb-hl{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.cfb-row{all:unset;position:relative;z-index:1;box-sizing:border-box;display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:28px;align-items:center;
+  padding:16px 22px 16px 40px;cursor:pointer;border-left:2px solid var(--rule);transition:border-color .36s cubic-bezier(.2,.7,.2,1)}
+.cfb-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cfb-stub{display:block;width:100%;height:auto;border-radius:0 0 14px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 18px -12px rgba(0,0,0,.3)}
+.cfb-tx{display:flex;flex-direction:column;gap:4px}
+.cfb-t{font:600 18px/1.3 Inter,sans-serif;letter-spacing:-.01em;color:var(--soft);transition:color .36s cubic-bezier(.2,.7,.2,1)}
+.cfb-b{font:400 15px/1.45 Inter,sans-serif;color:var(--soft);opacity:.8;transition:opacity .36s cubic-bezier(.2,.7,.2,1)}
+.cfb-row:hover .cfb-t,.cfb-row.on .cfb-t{color:var(--ink)}
+.cfb-row.on{border-left-color:var(--accent)}.cfb-row.on .cfb-b{opacity:1}
+.cfb-sb{all:unset;box-sizing:border-box;position:absolute;top:0;right:0;z-index:5;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;
+  border-radius:999px;font:500 13px/1 Inter,sans-serif;cursor:pointer;border:1px solid rgba(96,48,216,.22);background:rgba(96,48,216,.08);color:#4a22b8;
+  -webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);transition:background .3s,border-color .3s}
+:root[data-theme="dark"] .cfb-sb{background:rgba(192,171,245,.1);border-color:rgba(192,171,245,.28);color:#d6c9fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.cfb-sb:hover{background:rgba(96,48,216,.13);border-color:rgba(96,48,216,.32)}
+.cfb-sb svg{fill:currentColor;flex:none}
+.cfb-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:cfpdot 1.6s ease-in-out infinite}
+@media (max-width:760px){
+  .cfb{display:flex;flex-direction:column;align-items:stretch;padding:0 var(--mb,22px)}
+  .cfb-stage{align-self:center;width:min(367px,100%)}
+  .cfb-side{display:flex;flex-direction:column;gap:24px;padding-top:32px}
+  .cfb-sb{position:static;align-self:flex-start}
+  .cfb-row{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:14px 14px 14px 24px}.cfb-hl{left:10px}
+  .cfb-t{font-size:16px}.cfb-b{font-size:14px}.cfb-stub{border-radius:0 0 9px 9px}}
 /* the live prototype: the variables its lifted rules read, on the case's palette */
 .cf-proto{--accent:#6030d8;--line:var(--rule);--mut:var(--soft);--h-sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;--h-mono:"IBM Plex Mono",ui-monospace,monospace;--h-key:12px;--h-textW:820px;--paper:#fff}
 :root[data-theme="dark"] .cf-proto{--accent:#c0abf5}
@@ -367,6 +420,27 @@ CSS = """
   /* the lifted rules skip rendering screens off view (content-visibility:auto); here the prototype is one screen, keep it drawn */
   .cf-proto .ph{content-visibility:visible}}
 """
+CFB_JS = r"""
+/* v11.1, section 3: the v4 loop in its frame; the frame says which state is on and whether it plays; the page lights the
+   state, and plays, pauses or jumps the loop */
+(function(){ var b=document.querySelector('.cfb'); if(!b) return;
+  var f=b.querySelector('.cfb-if'), sb=b.querySelector('.cfb-sb'), list=b.querySelector('.cfb-list'),
+      rows=[].slice.call(b.querySelectorAll('.cfb-row')), hl=document.createElement('i'), n=1, auto=false, started=false, away=false, loaded=false, inView=false;
+  hl.className='cfb-hl'; list.insertBefore(hl,list.firstChild);
+  function light(){ rows.forEach(function(r){ r.classList.toggle('on',+r.getAttribute('data-n')===n); }); var c=rows[n-1]; hl.style.top=c.offsetTop+'px'; hl.style.height=c.offsetHeight+'px'; }
+  function label(){ sb.innerHTML=auto?'<i class="cfb-dot"></i><span>Playing</span>':'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3A.6.6 0 0 0 3 1.8z"/></svg><span>Play</span>'; }
+  function send(m){ if(f.contentWindow) f.contentWindow.postMessage(m,'*'); }
+  addEventListener('message',function(e){ if(e.source!==f.contentWindow) return; var d=e.data||{};
+    if(d.cfb==='state'){ n=d.n; light(); } else if(d.cfb==='mode'){ auto=d.auto; label(); } });
+  rows.forEach(function(r){ r.addEventListener('click',function(){ away=false; send({cfb:'go',n:+r.getAttribute('data-n')}); }); });
+  sb.addEventListener('click',function(){ away=false; send(auto?{cfb:'stop'}:{cfb:'play'}); });
+  function start(){ if(started||!loaded||!inView) return; started=true; setTimeout(function(){ send({cfb:'play'}); },600); }
+  f.addEventListener('load',function(){ loaded=true; start(); });
+  new IntersectionObserver(function(es){ inView=es[0].isIntersecting;
+    if(inView){ if(!started) start(); else if(away){ away=false; send({cfb:'play'}); } }
+    else if(auto){ away=true; send({cfb:'stop'}); } },{threshold:0.5}).observe(b.querySelector('.cfb-stage'));
+  window.addEventListener('resize',light); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(light); light(); })();
+"""
 HEAD = """<script>/* the lifted prototype keys its dark rules to data-theme on the root, as on the live page: follow the system */
 (function(){var m=matchMedia('(prefers-color-scheme: dark)');function s(){document.documentElement.setAttribute('data-theme',m.matches?'dark':'light')}s();if(m.addEventListener)m.addEventListener('change',s)})();</script>
 <style>@font-face{font-family:'Inter Proto';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/Inter-var.woff2) format('woff2')}
@@ -379,4 +453,10 @@ K.ORDER = [('confirmo-v10' if a == 'confirmo' else a, n) for a, n in K.ORDER]
 K.write_case('confirmo-v10', 'Confirmo · Cesar Garcia', body, tint='#6030d8',
              desc='3x payment success. $135M recovered.',
              css_extra=open(f'{D}/proto2/proto2.css').read() + CSS, head_extra=HEAD,
-             tail_extra='<script>' + open(f'{D}/proto2/screens.js').read() + open(f'{D}/proto2/proto2.js').read() + '</script>')
+             tail_extra='<script>' + open(f'{D}/proto2/screens.js').read() + open(f'{D}/proto2/proto2.js').read() + CFB_JS + '</script>')
+
+# v11.1: the v4 loop's embed build goes beside the page as proto4/ (built by _work/v4loop/build_loop.py)
+import shutil as _sh
+os.makedirs(f'{D}/proto4/fonts', exist_ok=True)
+_sh.copy(f'{D}/_work/v4loop/embed.html', f'{D}/proto4/index.html')
+_sh.copy(f'{D}/_work/v4loop/fonts/Inter-var.woff2', f'{D}/proto4/fonts/Inter-var.woff2')
