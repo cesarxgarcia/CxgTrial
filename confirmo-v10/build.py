@@ -8,7 +8,7 @@ Run: python3 confirmo-v10/build.py (from ~/Claude/CxgCases)"""
 import os, re, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
-K.VERSION = 'v10.3'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+K.VERSION = 'v10.4'   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -140,7 +140,7 @@ body += kit.section(
               'look like a solid business stands behind it.'),
     kit.panel(eq([[('mp-green', 'White-label checkout in green: Manual Payment, the amount, address and price breakdown',
                     '<b>White-label.</b> Every colour comes from one client colour.')],
-                  [('ds-board', 'Design system board: the Confirmo button in 8 states, buttons, line items, price breakdown and history, payment details, controls',
+                  [('ds-board', 'Design system board: the Confirmo button in 8 states, line items, buttons and controls',
                     '<b>Design system.</b> The button, its states, and the parts around it.')]],
                  hmax=640)))
 
