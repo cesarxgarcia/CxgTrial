@@ -114,7 +114,7 @@ def stackrow():
     """the cxd v4 layout: the button's 3 states stacked beside the screen it lives on, labels on leader lines (one set of
     labels at every width: no hidden copies)"""
     st = (('dock-asleep', 'The button asleep: select token', 'Asleep', 'Says what to pick.'),
-          ('dock-waking', 'The button waking: the converted price, select network', 'Waking', 'Shows the converted price.'),
+          ('dock-waking', 'The button awake: the converted price, select network', 'Awake', 'Shows the converted price.'),
           ('dock-live', 'The button live: amount, token and network', 'Live', 'Amount, token and network, in one line.'))
     lab = lambda h, c, cls='': f'<div class="cf-lab {cls}"><b>{h}</b><span>{c}</span></div>'
     left = ''.join(f'<div class="cf-lrow">{lab(h, c)}</div>' for _, _, h, c in st)
@@ -130,7 +130,7 @@ def btn_proto():
     Subscriptions prototype: the screen on the left; on the right the glass tag and the button's 4 states as stubs
     (razor-cut top, round bottom, no Safari bar), each with its line; the one in play is lit, a click jumps to it"""
     st = (('asleep', 'The button asleep: select token', 'Asleep', 'Says what to pick.'),
-          ('waking', 'The button waking: the converted price, select network', 'Waking', 'Shows the converted price.'),
+          ('waking', 'The button awake: the converted price, select network', 'Awake', 'Shows the converted price.'),
           ('live', 'The button live: amount, token and Solana network', 'Live', 'Amount, token and network, in one line.'),
           ('drawer', 'The button on the payment screen, the breakdown folded to the price', 'Drawer control', 'Opens the full breakdown.'))
     rows = ''.join(f'<button type="button" class="cfb-row{" on" if i == 0 else ""}" data-n="{i + 1}">'
