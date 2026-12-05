@@ -325,9 +325,9 @@ CSS = """
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px rgba(96,48,216,.18)}
 .cf-glass .cs-shot{filter:none;position:relative;z-index:1}
 .cf-glass::before{z-index:2;pointer-events:none}
-/* dark: the components are drawn for a light ground, so the glass stays light (a milky pane) for them to read */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-glass{background:rgba(244,241,252,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px -12px rgba(0,0,0,.5)}}
-:root[data-theme="dark"] .cf-glass{background:rgba(244,241,252,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px -12px rgba(0,0,0,.5)}
+/* dark: as clear as the rings on the 3 v's (his call 2026-12-05) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-glass{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
+:root[data-theme="dark"] .cf-glass{background:rgba(192,171,245,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
 
 /* v8 prototype: the loop's states beside the one big screen (proto-loop.js), Failed and Support under a divider; no strip, no R and F */
 @media (min-width:761px){
