@@ -71,7 +71,7 @@ A_ALT = ['First onboarding, page 1: 3 things you really need to know about pensi
          'First onboarding, page 5: choose how your money is managed', 'First onboarding, page 6: sign up, address, identity and bank details',
          'First onboarding, page 7: a few docs to agree to', 'First onboarding, page 8: set your monthly payment',
          'First onboarding, page 9: set up your standing order', 'First onboarding: you’re all set']
-sketch = ('<img class="pf-sk pf-lt" src="img/sketches-strip-pink.webp" width="3974" height="1210" alt="Day-one sketches for Penfold: notes, a 3D pot, '
+sketch = ('<img class="pf-sk pf-lt" src="img/sketches-strip-pink-clear.webp" width="3974" height="1210" alt="Day-one sketches for Penfold: notes, a 3D pot, '
           'dashboard layouts, the donut and transaction rows"><img class="pf-sk pf-dk" src="img/sketches-strip-dark-clear.webp" width="3974" height="1210" alt="" aria-hidden="true">')
 body += kit.section(
     block('Proof of concept to live product in 7 days.',
@@ -255,7 +255,6 @@ html{overflow-x:clip}
 .pf-sk{display:block;width:100%;height:auto}.pf-dk{display:none}
 :root[data-theme="dark"] .pf-lt{display:none}:root[data-theme="dark"] .pf-dk{display:block}
 .cs-panel.pf-flat{padding:clamp(16px,3vw,40px)}
-:root[data-theme="light"] .cs-panel.pf-flat,:root:not([data-theme]) .cs-panel.pf-flat{background:#fff}
 /* columns of stacked pages, as the live strips */
 .pf-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(8px,1.6vw,20px);margin-inline:auto;align-items:start}
 .pf-col{display:flex;flex-direction:column;min-width:0}
