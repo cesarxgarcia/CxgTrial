@@ -72,7 +72,7 @@ A_ALT = ['First onboarding, page 1: 3 things you really need to know about pensi
          'First onboarding, page 7: a few docs to agree to', 'First onboarding, page 8: set your monthly payment',
          'First onboarding, page 9: set up your standing order', 'First onboarding: you’re all set']
 sketch = ('<img class="pf-sk pf-lt" src="img/sketches-strip-pink.webp" width="3974" height="1210" alt="Day-one sketches for Penfold: notes, a 3D pot, '
-          'dashboard layouts, the donut and transaction rows"><img class="pf-sk pf-dk" src="img/sketches-strip-dark.webp" width="3974" height="1210" alt="" aria-hidden="true">')
+          'dashboard layouts, the donut and transaction rows"><img class="pf-sk pf-dk" src="img/sketches-strip-dark-clear.webp" width="3974" height="1210" alt="" aria-hidden="true">')
 body += kit.section(
     block('Proof of concept to live product in 7 days.',
           'If I had had more time, I’d’ve made a shorter onboarding. But I joined 7 days from a funding deadline that needed a '
@@ -211,14 +211,12 @@ WALL_ALT = ['Set up your pension', 'Welcome, getting started', 'Dashboard, yearl
 wall = ('<div class="pf-wall" role="group" aria-label="Penfold, twelve screens of the app">'
         + ''.join(s(f'wall-{i + 1:02d}', 'Penfold app: ' + a) for i, a in enumerate(WALL_ALT)) + '</div>')
 QS = open(f'{D}/_work/reviews.html').read().strip().split('\n')
-voices = ('<div class="voices"><div class="qs-head"><div class="pf-mono">App Store, April to June 2020 · 12 reviews, all five stars</div>'
-          '<div class="qs-dots" id="qs-dots" role="group" aria-label="Reviews"></div></div>'
-          '<div class="qs" id="qs" role="group" aria-roledescription="carousel" aria-label="App Store reviews"><div class="quote" aria-live="off">'
-          + ''.join(f'<blockquote class="qs-item" aria-label="{i + 1} of 12"{"" if i == 0 else " hidden"}>{q}</blockquote>' for i, q in enumerate(QS))
-          + '</div><div class="qs-nav">'
-          '<button type="button" class="qs-btn" data-d="-1" aria-label="Previous review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>'
-          '<button type="button" class="qs-btn" data-d="1" aria-label="Next review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>'
-          '</div></div></div>')
+REV = [QS[0], QS[1], QS[2]]   # 3 of the 12, fixed (his call 12-06: no carousel, 3 cards like Confirmo's 3 problems)
+def rev(line):
+    q = re.search(r'<p class="q">(.*?)</p>', line).group(1); w = re.search(r'<p class="who">(.*?)</p>', line).group(1)
+    return f'<div class="cs-panel"><b>{q}</b><span>{w}</span></div>'
+voices = ('<div class="pf-revs"><div class="pf-mono">App Store, April to June 2020 · 12 reviews, all five stars</div>'
+          '<div class="pf-trio">' + ''.join(rev(x) for x in REV) + '</div></div>')
 body += kit.section(
     block('From 0 to 3,000 savers, and £4M under management.',
           'For months the market challenged us, and we challenged everything else, be it the speed at which partners moved, or '
@@ -226,7 +224,7 @@ body += kit.section(
           'unwavering focus on the only non-negotiable: the excellence with which we served our users. To this day, Penfold is '
           'the best working experience I’ve had, and a true 0 → 1 that I’m tremendously proud of.'),
     kit.panel(wall),
-    kit.panel(voices, cls='pf-bare'))
+    voices)
 
 # ---------------------------------------------------------------- the close, type-led, as the live page closes
 STORES = ('<span class="pf-stores"><a href="https://apps.apple.com/gb/app/pensions-by-penfold/id1503716125" target="_blank" rel="noopener">'
@@ -353,29 +351,10 @@ html{overflow-x:clip}
 /* the wall: twelve screens, two rows of six */
 .pf-wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);max-width:1040px;margin-inline:auto}
 @media (max-width:700px){.pf-wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* the reviews, as on the live page: on the page, no panel */
-.cs-panel.pf-bare{background:transparent;padding:0}
+/* the reviews: 3 fixed cards in the trio style, under their source line */
+.pf-revs{margin-top:clamp(48px,6.7vw,96px)}
+.pf-revs .pf-trio{margin-top:20px}
 .pf-mono{font:500 12px/1.4 'Geist Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.voices{display:flex;flex-direction:column;gap:40px;padding:44px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.quote{padding:8px 0 8px 36px;border-left:2px solid var(--acc)}
-.quote .q{font-size:clamp(26px,2.8vw,40px);line-height:1.12;letter-spacing:-.03em;font-weight:500;padding-right:.08em}
-.quote .who{font-size:16px;line-height:1.5;font-weight:500;color:var(--body);margin-top:auto}
-.qs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
-.qs .quote{display:grid}
-.qs-item{grid-area:1/1;margin:0;display:flex;flex-direction:column;gap:20px}
-.qs-item[hidden]{display:flex;visibility:hidden}
-.qs-nav{display:flex;align-items:center;gap:12px;padding-bottom:8px}
-.qs-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--soft);background:transparent;color:var(--ink);display:grid;place-items:center;padding:0;margin:0;cursor:pointer;transition:border-color .15s,color .15s}
-.qs-btn svg{display:block;width:16px;height:16px}
-.qs-btn:hover{border-color:var(--acc);color:var(--acc)}
-.qs-btn:focus-visible,.qs-dot:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.qs-head{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.qs-dots{display:flex;gap:2px}
-.qs-dot{width:16px;height:16px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;border-radius:50%}
-.qs-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--soft);opacity:.45;transition:background .2s,opacity .2s,transform .2s}
-.qs-dot:hover::before{opacity:1}
-.qs-dot[aria-current="true"]::before{background:var(--acc);opacity:1;transform:scale(1.34)}
-@media (max-width:700px){.quote{padding:4px 0 4px 20px}.qs{grid-template-columns:minmax(0,1fr);gap:16px}.qs-nav{justify-content:flex-end}.qs-head{flex-direction:column;align-items:flex-start;gap:12px}}
 /* the close: the live page's 3 lines, then where Penfold is now, and the stores */
 .cs-last .cs-text h2{max-width:none}
 .pf-stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
@@ -389,19 +368,6 @@ JS = """<script>
 (function(){var w=document.getElementById("web"),b=document.getElementById("web-prev");function set(on){w.classList.toggle("prev",on);b.setAttribute("aria-pressed",on)}b.addEventListener("mouseenter",function(){set(true)});b.addEventListener("mouseleave",function(){set(false)});b.addEventListener("focus",function(){set(true)});b.addEventListener("blur",function(){set(false)});b.addEventListener("pointerup",function(e){if(e.pointerType!=="mouse")set(!w.classList.contains("prev"))})})();
 /* the Combine stepper */
 (function(){var r=document.getElementById('pf-iter');var t=r.querySelectorAll('[role=tab]'),s=r.querySelectorAll('.st-phone img');function go(i){t.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});s.forEach(function(e,j){e.hidden=j!==i})}t.forEach(function(b,i){b.addEventListener('mouseenter',function(){go(i)});b.addEventListener('click',function(){go(i)});b.addEventListener('keydown',function(e){var d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();var n=(i+d+t.length)%t.length;go(n);t[n].focus()}})});go(0)})();
-/* the reviews cycle every 6s while on screen; hovering or focusing them holds the one showing */
-(function(){var r=document.getElementById('qs'),q=r.querySelectorAll('.qs-item'),live=r.querySelector('.quote'),dots=document.getElementById('qs-dots'),i=0,held=false,seen=false,timer;
-var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function go(n){i=(n+q.length)%q.length;q.forEach(function(e,j){e.hidden=j!==i});dots.querySelectorAll('.qs-dot').forEach(function(d,j){d.setAttribute('aria-current',j===i)})}
-function tick(){clearTimeout(timer);if(still||held||!seen||document.hidden)return;timer=setTimeout(function(){go(i+1);tick()},6000)}
-function step(d){live.setAttribute('aria-live','polite');go(i+d);tick()}
-q.forEach(function(e,j){var d=document.createElement('button');d.type='button';d.className='qs-dot';d.setAttribute('aria-label','Review '+(j+1)+' of '+q.length);d.addEventListener('click',function(){step(j-i)});dots.appendChild(d)});
-r.querySelectorAll('.qs-btn').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.d)})});
-r.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();step(d)}});
-[r,dots].forEach(function(el){el.addEventListener('mouseenter',function(){held=true;tick()});el.addEventListener('mouseleave',function(){held=false;tick()})});
-r.addEventListener('focusin',function(){held=true;tick()});r.addEventListener('focusout',function(){held=false;live.setAttribute('aria-live','off');tick()});
-document.addEventListener('visibilitychange',tick);
-new IntersectionObserver(function(es){seen=es[0].isIntersecting;tick()},{threshold:.5}).observe(r);go(0)})();
 </script>"""
 K.write_case('penfold-live', 'Penfold · Cesar Garcia', body, tint='#FF5081',
              desc='Pensions took days. Ours took minutes.', css_extra=CSS, head_extra=HEAD, tail_extra=JS)
