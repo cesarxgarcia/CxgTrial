@@ -9,7 +9,7 @@ import os, re, sys
 sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K   # noqa: E402
 kit = K.kit
 K.VERSION = 'v13'
-POSTITS = True   # v13 word review: numbered post-its on every copy block (his call 2026-12-06); False removes them   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
+POSTITS = False   # v13 word review: numbered post-its on every copy block (his call 2026-12-06); False removes them   # the stamp stays until he ships to cxg live (his rule 2026-12-04)
 D = os.path.dirname(os.path.abspath(__file__))
 SZ = {}   # intrinsic sizes, read from the files
 from PIL import Image   # noqa: E402
@@ -56,9 +56,8 @@ RINGS = {'v1-wf': (125, 230), 'bc-wallet': (1160, 1332), 'hold-next': (1017, 124
 # ---------------------------------------------------------------- top: the synopsis, v4 in all its glory
 body = K.top(
     '3x payment success.<br><em>$135M recovered.</em>',   # v12: the second line in the live page's purple gradient
-    'Confirmo processes crypto payments for merchants. $750M a year reached its checkout, on a backend nobody could touch. '
-    'I redesigned the flow on top of it. Payment success rose 4x in key markets, from 11% to 43%, and 3x overall, from 9% '
-    'to 27%: successful payments grew from $68M to $203M a year.',
+    'I redesigned the checkout of Confirmo, a crypto payment processor handling $750M a year. Its backend couldn’t be '
+    'changed, so I iterated on top of it, release after release.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 hero = (eq([[('hero-network', 'Final checkout: Select network, the token held in the button until the buyer goes on',
@@ -77,12 +76,16 @@ body += kit.panel(hero) + '\n'
 TRIO = ('<div class="pf-trio">'
         '<div class="cs-panel"><b>The backend was off limits.</b><span>The whole company ran on it.</span></div>'
         '<div class="cs-panel"><b>The order was backwards.</b><span>How to pay came last. It should come first.</span></div>'
-        '<div class="cs-panel"><b>The back button was missing.</b><span>By the payment screen, the invoice already existed.'
+        '<div class="cs-panel"><b>Buyers got stuck.</b><span>By the payment screen, the invoice existed: no way back, and no way to change the pick.'
         '</span></div></div>')
 body += kit.section(
     kit.block('The checkout had 3 problems, and the backend was behind all of them.',
-              'I was Confirmo’s first designer, working directly with the CPO and the front-end team. An audit, the support '
-              'tickets and workshops with every team turned up 78 issues, and one request above all: a back button.',
+              'I was Confirmo’s first designer, working directly with the CPO and the front-end team. My research came from 3 '
+              'sides. My own audit of the checkout. Workshops with every team, which confirmed what I found, turned up other '
+              'areas that needed help, and lined the work up with what the business needed. And a deep dive into the support '
+              'tickets, which confirmed it all again and showed where the buyers’ pain came from. Together, they turned up 78 '
+              'issues. By far the biggest: buyers stuck at payment, with no way back and no way to change what they’d picked. '
+              'And one request above all: a back button.',
               'The checkout couldn’t go back because of one tap. One network tap fired 6 events, and none could be undone: it saved the '
               'pair, locked the rate for 15 minutes, created the invoice, linked an address to it, pushed the buyer to pay, and '
               'showed the address.'),
@@ -97,15 +100,19 @@ body += kit.section(
 # ---------------------------------------------------------------- 2. the layer IS the forward button: v1 refused, v2 failed, v3 Next (v8.2's 2 sections in one; v9's ringed row)
 body += kit.section(
     kit.block('I couldn’t give users a back button, so I gave them a forward button.',
-              'v1 was a wireframe of 59 fixes. Most were approved. The back button wasn’t: it needed the backend, and '
-              'rebuilding that mid-flight was a risk nobody would take. Every fix had to live in the front end.',
-              'v2 shipped the rest, and success rose from 9% to 12%. In place of the back button, I tried breadcrumbs. They '
-              'failed: users got a new target to rage click, and crumb 2 was the favourite. My mistake, and the clue: going '
-              'back wasn’t the problem. Being pushed was.',
-              'So I left the backend alone, and designed a layer on top of it. In v3 a network tap only selects: the layer '
-              'holds it in the front end, the price shows, nothing is locked, and the buyer moves on with Next. Only then does '
-              'the tap reach the backend, which sees the flow it always had. It costs one more tap, and traps fewer. Success '
-              'rose to 15%.'),
+              'Only 9% of payments went through, and v1 was meant to climb out of that hole fast: a wireframe of 59 fixes to '
+              'the obvious problems, not a rethink. That would come later, once I knew the product better. The biggest fix was '
+              'a back button: it would have freed stuck buyers at once. Most of v1 was approved. The back button wasn’t. It '
+              'needed the backend, and that’s when I hit the wall: the backend was off limits, and rebuilding it mid-flight was '
+              'a risk nobody would take. Whatever I changed, the flow had to keep its sequence. Every fix had to live in the '
+              'front end.',
+              'v2 shipped v1’s approved fixes, and success rose from 9% to 12%. For the back button, I looked for navigation '
+              'that kept the backend’s sequence, and tried breadcrumbs. They showed every step, and solved nothing. Past a step, '
+              'buyers could see its crumb and couldn’t tap it: a new target to rage click, and crumb 2 was the favourite. My '
+              'mistake, and the clue: going back wasn’t the problem. Being pushed was.',
+              'v3 built on v2’s fixes, kept refining the flow, and added the forward button: Next. It was our best answer to '
+              'being pushed, and success rose to 15%. It looked like any Next button. What it held back from the backend is the '
+              'trick behind the whole checkout.'),
     kit.panel(eq([[('v1-wf', 'v1, the wireframe: payment details, with a back arrow top left',
                     '<b>v1 · Refused.</b> A back arrow, after the invoice existed.'),
                    ('bc-wallet', 'v2, breadcrumbs: pay from wallet, steps 1 and 2 ticked',
@@ -149,21 +156,29 @@ def btn_proto():
 
 body += kit.section(
     kit.block('The forward button took on 3 jobs, and carried the whole checkout.',
-              'The forward button shipped with Next in v3, on live traffic in our key markets, and I kept improving it with every release. '
-              'By v4 it guided the first picks, held the network tap until the buyer chose to go on, and kept amount and '
-              'token in sight to the end, because buyers had been sending wrong amounts and wrong tokens.'),
+              'Next shipped in v3, on live traffic in our key markets, and I improved it with every release. The trick behind '
+              'it: I left the backend alone, and designed a layer on top of it. A network tap now only selected. The layer held '
+              'it in the front end, the price showed, and nothing was locked. Only when the buyer pressed Next did the tap reach '
+              'the backend, which saw the flow it always had. It costs one more tap, and traps fewer.',
+              'That gave the button 3 jobs. It kept the amount to pay in sight, built step by step from the buyer’s token and '
+              'network, because buyers had been sending wrong amounts and wrong tokens. It held their selection back from the '
+              'backend, so nothing pushed them on. And pressing it was their confirmation to go on. It couldn’t free them after '
+              'that: past the tap, the backend took over, a limit no design could get past. But buyers only got there when they '
+              'meant to.'),
     kit.panel(btn_proto(), cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 4. v4 overall: the finished look (v9)
 body += kit.section(
-    kit.block('v3 proved the mechanics. v4 fixed the dated look.',
-              'Live traffic proved v3’s mechanics worked. But it still ran on a dated look, and for new users the look is a key '
-              'factor in trusting a payment. Our CEO also wanted more of the brand in it. I disagreed, and compromised: the brand '
+    kit.block('v4 kept v3’s mechanics and changed the look. Success rose from 15% to 27%.',
+              'Live traffic proved v3’s mechanics worked. But it still ran on a dated look, too colourful for a checkout, and '
+              'for new users the look is a key factor in trusting a payment. Buyers arrived from a merchant’s site, in the '
+              'merchant’s own colours, and landing in v3 was a jump: some felt they might have been hijacked. Our CEO also wanted more of the brand in it. I disagreed, and compromised: the brand '
               'came back, the new mechanics stayed. That split the mechanics from the look, so in v4 the look could change on '
               'its own.',
               'v4 polished and tuned every component until the checkout looked solid and finished, which v3 never did. The purple '
-              'and yellow frame gave way to a white ground, colour held back except for the timers. The button became the core '
-              'of Confirmo’s first design system, built for reuse and efficiency: a few components doing the job of many.'),
+              'and yellow frame gave way to a white ground, with only a hint of the accent and the timers in colour, so the '
+              'jump from the merchant’s site felt smaller. The button became the core of Confirmo’s first design system, built '
+              'for reuse and efficiency: a few components doing the job of many. In the key markets, success reached 43%.'),
     kit.panel(eq([[('mp-green', 'White-label checkout in green: Manual Payment, the amount, address and price breakdown',
                     '<b>White-label.</b> Every colour comes from one client colour.')],
                   [('ds-board', 'Design system board: the Confirmo button in 8 states, buttons, line items and controls',
@@ -181,9 +196,9 @@ growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by
           '<p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p>')
 body += kit.section(
     kit.block('Every release climbed, on a backend that never changed.',
-              'Success is the share of payments that reached the checkout and went through. It rose with every release: '
-              'to 27% across all markets by v4, and to 43% in the 2 key markets, '
-              'where every release went first.'),
+              'Success is the share of payments that reached the checkout and went through. Every release raised it: 3x '
+              'across all markets, from 9% to 27%, and 4x in the 2 key markets, where every release went first, from 11% to '
+              '43%. On $750M a year, successful payments grew from $68M to $203M: $135M recovered.'),
     kit.panel(growth, cls='cf-bare'))
 
 # ---------------------------------------------------------------- 6. Subscriptions, via v5 (v8.2)
@@ -193,8 +208,10 @@ body += kit.section(
               'the checkout’s mechanics: selecting, paying and confirming are the same action in both. So it could inherit '
               'the checkout’s solutions, even the one the checkout never shipped.',
               'That was v5, wallet first. The wallet shows which tokens the buyer holds, so only those are offered, on the '
-              'right network. Nothing to pick, nothing to go back to. It needed a backend change. When we set Subscriptions up, I proposed building it on v5, with the checkout’s button, design '
-              'system and white-label. That was its head start.'),
+              'right network. Nothing to pick, nothing to go back to. It needed a backend change the checkout could never get. Subscriptions was built from '
+              'scratch, with no legacy backend in the way, so when we set it up, I proposed building it on v5, with the '
+              'checkout’s button, design system and white-label. The idea the checkout couldn’t use got a home, and '
+              'Subscriptions got its head start: we knew how its UX should work before it began.'),
     kit.panel(eq([[('wallet-1', 'v5, the wallet-first checkout: select a wallet first, MetaMask and Trust Wallet detected',
                     '<b>v5.</b> The wallet comes first.'),
                    ('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Solana preselected, Pay with MetaMask',
@@ -211,8 +228,11 @@ body += kit.section(
     kit.block('The head start bought time. AI bought more.',
               'I designed Subscriptions in under a month, with Claude Code from the PRD to the first wireframes. Its first AI '
               'screens went straight to high fidelity and looked finished, but I couldn’t vouch for them, so I stepped back: AI '
-              'laid the PRD’s pieces out as a wireframe, and I built the flow from there.',
-              'The time it saved went into a prototype I prompted too. Testers went off script, picked a token they had no '
+              'laid the PRD’s pieces out as a wireframe, and I built the flow from there. I tuned the UX on the wireframes, '
+              'then fed them back to AI to check they still matched the PRD. The look had to be neutral, with no Confirmo '
+              'branding at all, a step past v4, and AI shaped it quickly too.',
+              'The time it saved went into what I used to leave to whatever time the developers had left: the transitions, '
+              'mine from v1. And into a prototype I prompted too. Testers went off script, picked a token they had no '
               'balance in, and got stuck. Refresh balances came from that, before launch. It was my last project at Confirmo.'),
     kit.panel(eq([[('wf-1', 'Subscriptions wireframe: select payment, balances per chain',
                     '<b>Wireframe.</b> Select payment.'),
@@ -226,8 +246,10 @@ body += kit.section(
 # ---------------------------------------------------------------- 8. the close: a recap, type-led (v9)
 body += kit.section(
     kit.block('The back button never shipped. The fix did.',
-              'A layer the backend never saw. A button that waited for the buyer. A finished look that made it safe to pay. '
-              'Each release built on the last, and Subscriptions started from v5, the order the checkout never got.',
+              'I never touched the backend. A layer on top of it held every buyer until they chose to go on, a button carried '
+              'their payment to the end, and a quieter look made it safe to pay. Release by release, success tripled, and $135M '
+              'a year that used to fail went through. Even the idea the checkout couldn’t use paid off: wallet first became how '
+              'Subscriptions worked from day one.',
               'Users never needed to go back. They needed not to be pushed.'), cls='cs-last')
 
 # ---------------------------------------------------------------- styles and scripts
@@ -554,6 +576,18 @@ HEAD = """<script>/* the lifted prototype keys its dark rules to data-theme on t
 @font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:swap;src:url(fonts/IBMPlexMono-600.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-weight:700;font-display:swap;src:url(fonts/IBMPlexMono-700.woff2) format('woff2')}</style>
 """
+# v13 (his call 2026-12-06): the site's own type in Geist, numbers and labels in Geist Mono, as on live cesarxgarcia.com
+# (Portfolio/geist.css). Product screens and prototypes keep their own fonts ('Inter Proto', the proto4 iframe).
+GEIST = """
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/Geist-Variable.woff2) format('woff2')}
+@font-face{font-family:'Geist';font-style:italic;font-weight:100 900;font-display:block;src:url(fonts/Geist-Italic-Variable.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/GeistMono-Variable.woff2) format('woff2')}
+body,.cs h1,.cs h2,.cfp-t,.cfp-b,.cfp-sb,.cfp-tt,.cfp-tl,.cfb-side,.cfb-side *,.cx-mark,.cx-links a,.cx-stats b{font-family:'Geist',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.cx-id .cx-mark{font-family:'Geist',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.cfp-stage,.cfb-stage{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}   /* the prototypes keep their own type */
+.cs figcaption,.cs figcaption *,.cf-growth .b span,.cf-growth p,.cf-key,.pi{font-family:'Geist Mono',ui-monospace,monospace}
+"""
+CSS += GEIST
 K.ORDER = [('confirmo-v13' if a == 'confirmo' else a, n) for a, n in K.ORDER]
 K.write_case('confirmo-v13', 'Confirmo · Cesar Garcia', body, tint='#6030d8',
              desc='3x payment success. $135M recovered.',
