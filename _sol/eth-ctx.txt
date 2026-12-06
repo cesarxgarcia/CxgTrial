@@ -1,0 +1,153 @@
+last-shipped-10 | reached the merchant. Thank you for using Confirmo. 27.835086 USDC on Ethereum network (ERC20) Payment history 12:46:43 Paid invTYhrPW6XZ0J7
+last-shipped-10 | nt. Thank you for using Confirmo. 27.835086 USDC on Ethereum network (ERC20) Payment history 12:46:43 Paid invTYhrPW6XZ0J7 03 Jan 26 12:46:4
+subs-v6-06 |  month PRO PLAN · ACTIVE Subscription activated Charged 31.32 USDC on Ethereum 0xa1…9e ↗ · just now SUBSCRIPTION DETAILS WALLET MetaMask PAY
+subs-v6-06 | AYMENT REFERENCE ACME-7C2F-1A93 TOKEN USDC STARTED 7 May 2026 NETWORK Ethereum NEXT CHARGE 7 Jun 2026 PLAN Pro Monthly RECURRING €29 / month
+inherited-03 | Select USDT 27.866626 USDT USDG 27.841290 USDG Bitcoin 0.00027107 BTC Ethereum 0.00829823 ETH Solana 0.17558707 SOL Litecoin 0.31863484 LTC 
+inherited-03 | DT USDG 27.841290 USDG Bitcoin 0.00027107 BTC Ethereum 0.00829823 ETH Solana 0.17558707 SOL Litecoin 0.31863484 LTC Polygon 168.805748 POL B
+inherited-05 | : inv5jDj9IogY1SF Demo payment Select network to send USD Coin (USDC) Ethereum 27.835086 USDC Solana 27.834186 USDC Arbitrum 27.834186 USDC 
+inherited-05 | ayment Select network to send USD Coin (USDC) Ethereum 27.835086 USDC Solana 27.834186 USDC Arbitrum 27.834186 USDC Polygon 27.834186 USDC O
+inherited-09 |  wallet: 0xCCe9...C8C47 Invoice expires in 13m 18s . Send USDC on the Ethereum blockchain , otherwise your funds will be lost . 27.835086 US
+inherited-09 | your funds will be lost . 27.835086 USDC Total to pay Pay from wallet Ethereum address: 0x52DF1440197F618Bc704814 1e32D8150E641cf7b English 
+inherited-09 |  lost . 27.835086 USDC Total to pay Pay from wallet Ethereum address: 0x52DF1440197F618Bc704814 1e32D8150E641cf7b English By using the payme
+last-shipped-02 | ar USDC 6 networks USDT 7 networks USDG 2 networks Bitcoin 2 networks Ethereum 1 network Solana 2 networks Litecoin 1 network Polygon 1 netw
+last-shipped-02 | USDT 7 networks USDG 2 networks Bitcoin 2 networks Ethereum 1 network Solana 2 networks Litecoin 1 network Polygon 1 network Tron 2 networks
+last-shipped-03 |  must send the token on the network you select. Token Network Popular Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 U
+last-shipped-03 | u select. Token Network Popular Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 USDC Arbitrum Processing fee 0.001014 U
+last-shipped-07 | st-shipped-07" data-plat="iphone"> Exit En Payment Select USDC on the Ethereum network when making the payment. Funds sent on a different ne
+last-shipped-07 | ted wallet: 0xCCe9...C8C47 Purchase price 24.08 EUR 27.835086 USDC on Ethereum network (ERC20) Waiting payment 08:24 confirmo.com 9:41 <div 
+last-shipped-07 | ...C8C47 Purchase price 24.08 EUR 27.835086 USDC on Ethereum network (ERC20) Waiting payment 08:24 confirmo.com 9:41 <div 
+yellow-02 | USDT USDG 2 Networks 27.841290 USDG Bitcoin 2 Networks 0.00027107 BTC Ethereum 1 Network 0.00829823 ETH Solana 2 Networks 0.17558707 SOL Lit
+yellow-02 | G Bitcoin 2 Networks 0.00027107 BTC Ethereum 1 Network 0.00829823 ETH Solana 2 Networks 0.17558707 SOL Litecoin 1 Network 0.31863484 LTC Pol
+yellow-09 |  with Crypto Select Payment Method guaranteed rate 8 Send USDC on the Ethereum Network to avoid losing funds. Pay with Trust Wallet Connecte
+yellow-13 | t | Manual Pay with Crypto Select Payment Method Asset: USDC Network: Ethereum (ERC20) Total to pay: 27.835086 USDC Payment Address: 0x52DF1
+yellow-13 |  Pay with Crypto Select Payment Method Asset: USDC Network: Ethereum (ERC20) Total to pay: 27.835086 USDC Payment Address: 0x52DF1440197F61.
+yellow-13 | twork: Ethereum (ERC20) Total to pay: 27.835086 USDC Payment Address: 0x52DF1440197F61...2D8150E641cf7b guaranteed rate 8 Send USDC on the E
+yellow-13 |  0x52DF1440197F61...2D8150E641cf7b guaranteed rate 8 Send USDC on the Ethereum Network to avoid losing funds. Copy exact values to ensure a 
+yellow-14 |  inviwBEdCBwRxFX Asset USDC Exchange rate 1 USDC ~ 0.8651 EUR Network Ethereum (ERC20) Network fees 0.001014 USDC Total to pay 27.835086 USD
+yellow-14 | BwRxFX Asset USDC Exchange rate 1 USDC ~ 0.8651 EUR Network Ethereum (ERC20) Network fees 0.001014 USDC Total to pay 27.835086 USDC Payment 
+yellow-15 |  inviwBEdCBwRxFX Asset USDC Exchange rate 1 USDC ~ 0.8651 EUR Network Ethereum (ERC20) Network fees 0.001014 USDC Total to pay 27.835086 USD
+yellow-15 | BwRxFX Asset USDC Exchange rate 1 USDC ~ 0.8651 EUR Network Ethereum (ERC20) Network fees 0.001014 USDC Total to pay 27.835086 USDC Payment 
+inherited-07 | Dj9IogY1SF Demo payment Invoice expires in 13m 18s . Send USDC on the Ethereum blockchain , otherwise your funds will be lost . If you send 
+inherited-07 | ecovered amount for this service. Asset: USDC (ERC-20 token) Network: Ethereum (https://etherscan.io/) Smart contract address: 0xa0b8699...0
+inherited-07 | en) Network: Ethereum (https://etherscan.io/) Smart contract address: 0xa0b8699...06eb48 Manual address pasting is prone to user error. We r
+inherited-07 | 24.08 EUR ~ 27.834072 USDC Network fees 0.001014 USDC Pay from wallet Ethereum address: 0x52DF1440197F618Bc704814 1e32D8150E641cf7b English 
+inherited-07 | 072 USDC Network fees 0.001014 USDC Pay from wallet Ethereum address: 0x52DF1440197F618Bc704814 1e32D8150E641cf7b English By using the payme
+last-shipped-08p | t-shipped-08p" data-plat="iphone"> Exit En Payment Select USDC on the Ethereum network when making the payment. Funds sent on a different ne
+last-shipped-08p | st. Wallet Connect Manual Payment Popular 27.835086 Amount USDC Token Ethereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary
+last-shipped-08p |  Manual Payment Popular 27.835086 Amount USDC Token Ethereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary Send funds to thi
+last-shipped-08p | work Confirmo Provider Jon Doe Beneficiary Send funds to this address 0x52DF1440197F618Bc7048141e32D8150E641cf7b Do not save, single-use add
+last-shipped-08p | 155900 USDC Total to pay (24.08 EUR) 27.835086 USDC 27.835086 USDC on Ethereum network (ERC20) Waiting payment 02:45 confirmo.com 9:41 (v4 f
+last-shipped-08p | to pay (24.08 EUR) 27.835086 USDC 27.835086 USDC on Ethereum network (ERC20) Waiting payment 02:45 confirmo.com 9:41 (v4 for reference) Paym
+breadcrumbs-02 | USDT USDG 2 Networks 27.841290 USDG Bitcoin 2 Networks 0.00027107 BTC Ethereum 1 Network 0.00829823 ETH Solana 2 Networks 0.17558707 SOL Lit
+breadcrumbs-02 | G Bitcoin 2 Networks 0.00027107 BTC Ethereum 1 Network 0.00829823 ETH Solana 2 Networks 0.17558707 SOL Litecoin 1 Network 0.31863484 LTC Pol
+breadcrumbs-09 | rom Wallet | Manual To avoid losing funds ensure you send USDC on the Ethereum Network . Connected wallet: 0xCCe93...C8C47 Pay with Trust Wa
+breadcrumbs-12 | rom Wallet | Manual To avoid losing funds ensure you send USDC on the Ethereum Network . Coming soon The selected token doesn’t yet support 
+breadcrumbs-13 | rom Wallet | Manual To avoid losing funds ensure you send USDC on the Ethereum Network . Asset: USDC Network: Ethereum (ERC20) Total to pay:
+breadcrumbs-13 | s ensure you send USDC on the Ethereum Network . Asset: USDC Network: Ethereum (ERC20) Total to pay: 27.835086 USDC Payment Address: 0x52DF1
+breadcrumbs-13 | ou send USDC on the Ethereum Network . Asset: USDC Network: Ethereum (ERC20) Total to pay: 27.835086 USDC Payment Address: 0x52DF1440197F61.
+breadcrumbs-13 | twork: Ethereum (ERC20) Total to pay: 27.835086 USDC Payment Address: 0x52DF1440197F61...2D8150E641cf7b Copy exact values to ensure a succes
+breadcrumbs-03 | ;--iw:402;--ih:874" data-id="breadcrumbs-03" data-plat="iphone"> 9:41 Ethereum 27.835086 USDC Solana 27.834186 USDC Arbitrum 27.834186 USDC 
+breadcrumbs-03 | -id="breadcrumbs-03" data-plat="iphone"> 9:41 Ethereum 27.835086 USDC Solana 27.834186 USDC Arbitrum 27.834186 USDC Polygon 27.834186 USDC O
+breadcrumbs-09b | rom Wallet | Manual To avoid losing funds ensure you send USDC on the Ethereum Network . Connect wallet Crumbled signal. I tried breadcrumbs
+first-shipped-01 |  you’re selecting. Token Network Popular Next Payment details USDC on Ethereum network Product price 24.08 EUR USDC 6 networks USDT 7 networ
+first-shipped-01 | UR USDC 6 networks USDT 7 networks USDG 2 networks Bitcoin 2 networks Ethereum 1 network Solana 2 networks Litecoin 1 network <div 
+first-shipped-01 | USDT 7 networks USDG 2 networks Bitcoin 2 networks Ethereum 1 network Solana 2 networks Litecoin 1 network <div 
+first-shipped-02 | ent details USDC Product price 24.08 EUR 27.834072 USDC Token Network Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 U
+first-shipped-02 | UR 27.834072 USDC Token Network Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 USDC Arbitrum Processing fee 0.001014 U
+first-shipped-03 | the token on the same network you’re selecting. Token Network USDC on Ethereum Next Payment details USDC on Ethereum network Product price 2
+first-shipped-03 | electing. Token Network USDC on Ethereum Next Payment details USDC on Ethereum network Product price 24.08 EUR 27.834072 USDC Processing fee
+first-shipped-03 | ice 24.08 EUR 27.834072 USDC Processing fees 00.00 EUR 00.001014 USDC Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 U
+first-shipped-03 | g fees 00.00 EUR 00.001014 USDC Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 USDC Arbitrum Processing fee 0.001014 U
+first-shipped-04 | ur Cookie Policy. Return En Connect Wallet Payment Select USDC on the Ethereum network when making the payment. Funds sent on a different ne
+first-shipped-04 | ost. Learn more Wallet Connect Manual Payment Payment details USDC on Ethereum network Best rate acquired 1 EUR ~ 1.155900 USDC Product pric
+first-shipped-04 | 0.001014 USDC Total to pay 24.08 EUR 27.835086 USDC 27.835086 USDC on Ethereum 08:24 Waiting payment <div 
+first-shipped-05 | st Wallet Connected wallet: 0xCCe9...C8C47 Payment Select USDC on the Ethereum network when making the payment. Funds sent on a different ne
+first-shipped-05 | ost. Learn more Wallet Connect Manual Payment Payment details USDC on Ethereum network Total to pay 27.835086 USDC 27.835086 USDC on Ethereu
+first-shipped-05 | SDC on Ethereum network Total to pay 27.835086 USDC 27.835086 USDC on Ethereum 08:24 Waiting payment <div 
+first-shipped-06 | errors. We recommend using Wallet Connect. Payment Select USDC on the Ethereum network when making the payment. Funds sent on a different ne
+first-shipped-06 | l be lost. Learn more Wallet Connect Manual Payment 27.835086 USDC on Ethereum 08:24 Waiting payment Ethereum (ERC20) address: 0x52DF1440197
+first-shipped-06 | nnect Manual Payment 27.835086 USDC on Ethereum 08:24 Waiting payment Ethereum (ERC20) address: 0x52DF1440197F618Bc704814 1e32D8150E641cf7b 
+first-shipped-06 | al Payment 27.835086 USDC on Ethereum 08:24 Waiting payment Ethereum (ERC20) address: 0x52DF1440197F618Bc704814 1e32D8150E641cf7b Do not sav
+first-shipped-06 | 5086 USDC on Ethereum 08:24 Waiting payment Ethereum (ERC20) address: 0x52DF1440197F618Bc704814 1e32D8150E641cf7b Do not save, single-use ad
+first-shipped-06 | 8150E641cf7b Do not save, single-use address. Payment details USDC on Ethereum network Total to pay 27.835086 USDC <div 
+first-shipped-07 | otified when miners finish validating your payment. 27.835086 USDC on Ethereum 15:48:28 Processing... 3 of 10 15:48:27 Payment received TxID
+first-shipped-07 | thereum 15:48:28 Processing... 3 of 10 15:48:27 Payment received TxID 0xfe0b551f...ea03 +27.835086 USDC 15:46:43 Best Rate acquired Product 
+first-shipped-08 | eached the merchant. Thank you for using Confirmo . 27.835086 USDC on Ethereum Payment history 15:48:30 Paid invTYhrPW6XZ0J7 .pdf 15:51:24 V
+first-shipped-08 |  complete 15:48:29 Processing complete 15:48:27 Payment received TxID 0xfe0b551f...ea03 +27.835086 USDC 15:46:43 Best Rate acquired Product 
+inherited-03t | Select USDT 27.866626 USDT USDG 27.841290 USDG Bitcoin 0.00027107 BTC Ethereum 0.00829823 ETH Back to Merchant Invoice expires in 13m 18s . 
+inherited-05t | : inv5jDj9IogY1SF Demo payment Select network to send USD Coin (USDC) Ethereum 27.835086 USDC Solana 27.834186 USDC Arbitrum 27.834186 USDC 
+inherited-05t | ayment Select network to send USD Coin (USDC) Ethereum 27.835086 USDC Solana 27.834186 USDC Arbitrum 27.834186 USDC Polygon 27.834186 USDC B
+inherited-07t |  wallet: 0xCCe9...C8C47 Invoice expires in 13m 18s . Send USDC on the Ethereum blockchain , otherwise your funds will be lost . 27.835086 US
+inherited-07t | your funds will be lost . 27.835086 USDC Total to pay Pay from wallet Ethereum address: 0x52DF1440197F618Bc704814 1e32D8150E641cf7b English 
+inherited-07t |  lost . 27.835086 USDC Total to pay Pay from wallet Ethereum address: 0x52DF1440197F618Bc704814 1e32D8150E641cf7b English By using the payme
+first-shipped-01t |  you’re selecting. Token Network Popular Next Payment details USDC on Ethereum network Product price 24.08 EUR USDC 6 networks USDT 7 networ
+first-shipped-01t | UR USDC 6 networks USDT 7 networks USDG 2 networks Bitcoin 2 networks Ethereum 1 network Solana 2 networks Litecoin 1 network tap: push <div
+first-shipped-01t | USDT 7 networks USDG 2 networks Bitcoin 2 networks Ethereum 1 network Solana 2 networks Litecoin 1 network tap: push <div 
+first-shipped-02t | ent details USDC Product price 24.08 EUR 27.834072 USDC Token Network Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 U
+first-shipped-02t | UR 27.834072 USDC Token Network Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 USDC Arbitrum Processing fee 0.001014 U
+first-shipped-03t | the token on the same network you’re selecting. Token Network USDC on Ethereum Next Payment details USDC on Ethereum network Product price 2
+first-shipped-03t | electing. Token Network USDC on Ethereum Next Payment details USDC on Ethereum network Product price 24.08 EUR 27.834072 USDC Processing fee
+first-shipped-03t | ice 24.08 EUR 27.834072 USDC Processing fees 00.00 EUR 00.001014 USDC Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 U
+first-shipped-03t | g fees 00.00 EUR 00.001014 USDC Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 USDC Arbitrum Processing fee 0.001014 U
+last-shipped-06 | st-shipped-06" data-plat="iphone"> Exit En Payment Select USDC on the Ethereum network when making the payment. Funds sent on a different ne
+last-shipped-06 | 155900 USDC Total to pay (24.08 EUR) 27.835086 USDC 27.835086 USDC on Ethereum network (ERC20) Waiting payment 08:24 confirmo.com 9:41 <div 
+last-shipped-06 | to pay (24.08 EUR) 27.835086 USDC 27.835086 USDC on Ethereum network (ERC20) Waiting payment 08:24 confirmo.com 9:41 <div 
+ds-board | 8 states select token 11.283791 USDC select network 11.284667 USDC on Ethereum network (ERC20) 11.284667 USDC on Ethereum network (ERC20) 11
+ds-board | ken 11.283791 USDC select network 11.284667 USDC on Ethereum network (ERC20) 11.284667 USDC on Ethereum network (ERC20) 11.283791 USDC on So
+ds-board |  network 11.284667 USDC on Ethereum network (ERC20) 11.284667 USDC on Ethereum network (ERC20) 11.283791 USDC on Solana network (SPL) 11.284
+ds-board |  USDC on Ethereum network (ERC20) 11.284667 USDC on Ethereum network (ERC20) 11.283791 USDC on Solana network (SPL) 11.284667 USDC on Ethere
+ds-board |  (ERC20) 11.284667 USDC on Ethereum network (ERC20) 11.283791 USDC on Solana network (SPL) 11.284667 USDC on Ethereum network (ERC20) 11.284
+ds-board | work (ERC20) 11.283791 USDC on Solana network (SPL) 11.284667 USDC on Ethereum network (ERC20) 11.284667 USDC on Ethereum network (ERC20) Ve
+ds-board | 3791 USDC on Solana network (SPL) 11.284667 USDC on Ethereum network (ERC20) 11.284667 USDC on Ethereum network (ERC20) Verify 11.284667 USD
+ds-board | rk (SPL) 11.284667 USDC on Ethereum network (ERC20) 11.284667 USDC on Ethereum network (ERC20) Verify 11.284667 USDC on Ethereum network (ER
+ds-board |  USDC on Ethereum network (ERC20) 11.284667 USDC on Ethereum network (ERC20) Verify 11.284667 USDC on Ethereum network (ERC20) Buttons 9 Con
+ds-board | ) 11.284667 USDC on Ethereum network (ERC20) Verify 11.284667 USDC on Ethereum network (ERC20) Buttons 9 Continue Connect Wallet Pay with Tr
+ds-board | n Ethereum network (ERC20) Verify 11.284667 USDC on Ethereum network (ERC20) Buttons 9 Continue Connect Wallet Pay with Trust Wallet Send fe
+ds-board | edback .pdf Token Network Line item 5 USDC 6 networks USDT 7 networks Ethereum Processing fee 0.000876 USDT Solana Processing fee 0.002873 U
+ds-board | USDC 6 networks USDT 7 networks Ethereum Processing fee 0.000876 USDT Solana Processing fee 0.002873 USDT Ethereum Processing fee 0.000876 U
+ds-board | reum Processing fee 0.000876 USDT Solana Processing fee 0.002873 USDT Ethereum Processing fee 0.000876 USDT Price breakdown and history 5 Ex
+ds-board | l to pay 11.284667 USDC 12:46:43 Payment refunded 00.284667 USDC TxID 0xfe0b551f...ea03 USDT add 0x52...41cf7b 12:46:43 Verification require
+ds-board | e to our Cookie Policy. Payment details 2 11.284667 Amount USDC Token Ethereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary
+ds-board | licy. Payment details 2 11.284667 Amount USDC Token Ethereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary 0x52DF1440197F618
+ds-board | thereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary 0x52DF1440197F618Bc7048141e32D8150E641cf7b Do not save, single-use add
+ds-board | E641cf7b Do not save, single-use address. 11.284667 Amount USDC Token Ethereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary
+ds-board | ve, single-use address. 11.284667 Amount USDC Token Ethereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary 0x52DF1440197F618
+ds-board | thereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary 0x52DF1440197F618Bc7048141e32D8150E641cf7b Do not save, single-use add
+last-shipped-04 |  must send the token on the network you select. Token Network Popular Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 U
+last-shipped-04 | u select. Token Network Popular Ethereum Processing fee 0.001014 USDC Solana Processing fee 0.001014 USDC Arbitrum Processing fee 0.001014 U
+last-shipped-04 | ocessing fee 0.001014 USDC Purchase price 24.08 EUR 27.835086 USDC on Ethereum network (ERC20) By using this service, you agree to our Cooki
+last-shipped-04 | 014 USDC Purchase price 24.08 EUR 27.835086 USDC on Ethereum network (ERC20) By using this service, you agree to our Cookie Policy . confirm
+last-shipped-02g | ar USDC 6 networks USDT 7 networks USDG 2 networks Bitcoin 2 networks Ethereum 1 network Solana 2 networks Litecoin 1 network Polygon 1 netw
+last-shipped-02g | USDT 7 networks USDG 2 networks Bitcoin 2 networks Ethereum 1 network Solana 2 networks Litecoin 1 network Polygon 1 network Tron 2 networks
+last-shipped-07g | t-shipped-07g" data-plat="iphone"> Exit En Payment Select USDC on the Ethereum network when making the payment. Funds sent on a different ne
+last-shipped-07g | ted wallet: 0xCCe9...C8C47 Purchase price 24.08 EUR 27.835086 USDC on Ethereum network (ERC20) Waiting payment 08:24 confirmo.com 9:41 Brand
+last-shipped-07g | ...C8C47 Purchase price 24.08 EUR 27.835086 USDC on Ethereum network (ERC20) Waiting payment 08:24 confirmo.com 9:41 Branded. I made brandin
+last-shipped-08r | n Time remaining to complete payment 01:24 Payment Select USDC on the Ethereum network when making the payment. Funds sent on a different ne
+last-shipped-08r | st. Wallet Connect Manual Payment Popular 27.835086 Amount USDC Token Ethereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary
+last-shipped-08r |  Manual Payment Popular 27.835086 Amount USDC Token Ethereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary Send funds to thi
+last-shipped-08r | work Confirmo Provider Jon Doe Beneficiary Send funds to this address 0x52DF1440197F618Bc7048141e32D8150E641cf7b Do not save, single-use add
+last-shipped-08r | 155900 USDC Total to pay (24.08 EUR) 27.835086 USDC 27.835086 USDC on Ethereum network (ERC20) Waiting payment 01:24 confirmo.com 9:41 <div 
+last-shipped-08r | to pay (24.08 EUR) 27.835086 USDC 27.835086 USDC on Ethereum network (ERC20) Waiting payment 01:24 confirmo.com 9:41 <div 
+last-shipped-web | n Time remaining to complete payment 01:24 Payment Select USDC on the Ethereum network when making the payment. Funds sent on a different ne
+last-shipped-web | ll be lost. Wallet Connect Manual Payment 27.835086 Amount USDC Token Ethereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary
+last-shipped-web |  Connect Manual Payment 27.835086 Amount USDC Token Ethereum network (ERC20) Network Confirmo Provider Jon Doe Beneficiary Send funds to thi
+last-shipped-web | work Confirmo Provider Jon Doe Beneficiary Send funds to this address 0x52DF1440197F618Bc7048141e32D8150E641cf7b Do not save, single-use add
+last-shipped-web | 155900 USDC Total to pay (24.08 EUR) 27.835086 USDC 27.835086 USDC on Ethereum network (ERC20) Waiting payment 01:24 1-2 punch Bottom timer 
+last-shipped-web | to pay (24.08 EUR) 27.835086 USDC 27.835086 USDC on Ethereum network (ERC20) Waiting payment 01:24 1-2 punch Bottom timer starts muted grey,
+wallet-preload-02 | et 2 wallets detected MetaMask Connected Select Crypto/Network / USDC Ethereum 5 tokens available USDC 27.835086 USDC Product price ~ 27.834
+wallet-preload-02 |  first new product in almost a decade, in partnership with Circle and Solana. Designed in under a month, it was built on a foundation of ins
+subs-v6-03 |  CHOOSE A TOKEN need 31.32 ≈ €29 USDC USD Coin CHOOSE NETWORK balance Ethereum RECOMMENDED 33.50 USDC Arc 31.40 USDC Solana 24.08 USDC Polyg
+subs-v6-03 | CHOOSE NETWORK balance Ethereum RECOMMENDED 33.50 USDC Arc 31.40 USDC Solana 24.08 USDC Polygon 0.00 USDC USDT Tether +2 USDG Global Dollar 
+subs-v6-04 | udio € 29 / month WALLET MetaMask 0x4a…7f2c TOKEN AND NETWORK USDC on Ethereum needed 31.32 USDC ≈ €29 SUBSCRIPTION DETAILS WALLET MetaMask 
+subs-v6-04 | Mask PAYMENT REFERENCE ACME-7C2F-1A93 TOKEN USDC STARTS Today NETWORK Ethereum NEXT PAYMENT + 30 days BALANCE 33.50 USDC RECURRING €29 / mon
+subs-wf-02 | N USDC bal 42.80 USDT bal 12.50 USDG bal 0.00 CHAIN · need 29.00 USDC Ethereum Est. gas ~$3–5 Recommended · widest support bal 18.20 USDC · 
+subs-wf-02 | .20 USDC · short Polygon Est. gas <$1 Cheap and fast bal 42.80 USDC ✓ Solana Est. gas <$0.01 Near-zero fees bal 0.00 USDC · short Tron You p
+subs-wf-02 | N USDC bal 42.80 USDT bal 12.50 USDG bal 0.00 CHAIN · need 29.00 USDC Ethereum Est. gas ~$3–5 Recommended · widest support bal 18.20 USDC · 
+subs-wf-02 | .20 USDC · short Polygon Est. gas <$1 Cheap and fast bal 42.80 USDC ✓ Solana Est. gas <$0.01 Near-zero fees bal 0.00 USDC · short Tron You p
+subs-ds-01 | IGNATURE PRO PLAN · ACTIVE SIGNATURE DECLINED Approving 31.32 USDC on Ethereum One signature authorizes today & future renewals Cancel Charg
+subs-ds-01 | ature authorizes today & future renewals Cancel Charged 31.32 USDC on Ethereum 0xa1…9e ↗ · just now You rejected the signature in MetaMask N
+subs-ds-01 | browser MetaMask 0x4a…7f2c USDC RECOMMENDED USD Coin +2 USDC USD Coin Ethereum RECOMMENDED 33.50 USDC USDC on Ethereum needed 31.32 USDC ≈ €
+subs-ds-01 | DED USD Coin +2 USDC USD Coin Ethereum RECOMMENDED 33.50 USDC USDC on Ethereum needed 31.32 USDC ≈ €29 Spec cell 3 STARTS Today WALLET MetaM
+subs-v6-05 | month AWAITING SIGNATURE Subscription details Approving 31.32 USDC on Ethereum One signature authorizes today & future renewals Cancel SUBSC
+subs-v6-05 | Mask PAYMENT REFERENCE ACME-7C2F-1A93 TOKEN USDC STARTS Today NETWORK Ethereum NEXT PAYMENT 7 Jun 2026 BALANCE 33.50 USDC RECURRING €29 / mo
+subs-v6-07 | AYMENT REFERENCE ACME-7C2F-1A93 TOKEN USDC ATTEMPTED Just now NETWORK Ethereum PLAN Pro Monthly BALANCE 33.50 USDC RECURRING €29 / month Try

@@ -35,7 +35,7 @@ body = K.top(
     'a pension took 3 partners and up to 6 days, so I sent them provisional IDs all at once: it existed the moment signup ended, '
     'and fewer than 1 in 10 left without paying in. Then I moved our target to people who already had a pension, and rebuilt the '
     'website and Combine around them. Signups grew from about 100 to 600 a month, and year one closed at 3,000 savers and £4M under management.',
-    [('Role', 'Founding Designer'), ('Years', '2019–20'), ('Product', 'Pension app'),
+    [('Role', 'Founding Designer'), ('Time well spent', '1 year'), ('Product', 'Pension app'),
      ('Market', 'B2C, private pensions'), ('Platform', 'Responsive web')])
 body += kit.panel(row(['hero-1', 'hero-2', 'tx-2'], 'cs-3 pf-hero', [
     'Penfold dashboard: the yearly goal ring, with contributions paused',

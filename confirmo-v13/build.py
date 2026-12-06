@@ -56,8 +56,8 @@ RINGS = {'v1-wf': (125, 230), 'bc-wallet': (1160, 1332), 'hold-next': (1017, 124
 # ---------------------------------------------------------------- top: the synopsis, v4 in all its glory
 body = K.top(
     '3x payment success.<br><em>$135M recovered.</em>',   # v12: the second line in the live page's purple gradient
-    'I redesigned the checkout of Confirmo, a crypto payment processor handling $750M a year. Its backend couldn’t be '
-    'changed, so I iterated on top of it, release after release.',
+    'I redesigned the checkout of Confirmo, a $750M-a-year crypto payments processor, iterating release after release '
+    'on a backend that couldn’t be changed.',
     [('Role', 'Principal Product Designer'), ('Years', '2025–26'),
      ('Product', 'Checkout'), ('Market', 'B2B2C, crypto payments'), ('Platform', 'Web')])
 hero = (eq([[('hero-network', 'Final checkout: Select network, the token held in the button until the buyer goes on',
@@ -81,11 +81,11 @@ TRIO = ('<div class="pf-trio">'
 body += kit.section(
     kit.block('The checkout had 3 problems, and the backend was behind all of them.',
               'I was Confirmo’s first designer, working directly with the CPO and the front-end team. My research came from 3 '
-              'sides. My own audit of the checkout. Workshops with every team, which confirmed what I found, turned up other '
-              'areas that needed help, and lined the work up with what the business needed. And a deep dive into the support '
-              'tickets, which confirmed it all again and showed where the buyers’ pain came from. Together, they turned up 78 '
-              'issues. By far the biggest: buyers stuck at payment, with no way back and no way to change what they’d picked. '
-              'And one request above all: a back button.',
+              'sides. An audit of the checkout, where I found the problems. Workshops with every team, which confirmed them, '
+              'turned up other areas that needed help, and lined the work up with the business. And a deep dive into the '
+              'support tickets, which confirmed it all again and showed where the buyers’ pain came from. In all, 78 issues. '
+              'By far the biggest: buyers stuck at payment, with no way back and no way to change their pick. The request '
+              'above all: a back button.',
               'The checkout couldn’t go back because of one tap. One network tap fired 6 events, and none could be undone: it saved the '
               'pair, locked the rate for 15 minutes, created the invoice, linked an address to it, pushed the buyer to pay, and '
               'showed the address.'),
@@ -161,21 +161,21 @@ body += kit.section(
               'it in the front end, the price showed, and nothing was locked. Only when the buyer pressed Next did the tap reach '
               'the backend, which saw the flow it always had. It costs one more tap, and traps fewer.',
               'That gave the button 3 jobs. It kept the amount to pay in sight, built step by step from the buyer’s token and '
-              'network, because buyers had been sending wrong amounts and wrong tokens. It held their selection back from the '
-              'backend, so nothing pushed them on. And pressing it was their confirmation to go on. It couldn’t free them after '
-              'that: past the tap, the backend took over, a limit no design could get past. But buyers only got there when they '
+              'network, because buyers had been sending wrong amounts and wrong tokens. It held their pick back from the '
+              'backend, so nothing pushed them on. And pressing it confirmed they were ready to go on. Past that tap, the '
+              'backend took over and the button couldn’t free them: no design could. But buyers only got there when they '
               'meant to.'),
     kit.panel(btn_proto(), cls='cf-protopanel'))
 
 # ---------------------------------------------------------------- 4. v4 overall: the finished look (v9)
 body += kit.section(
-    kit.block('v4 kept v3’s mechanics and changed the look. Success rose from 15% to 27%.',
+    kit.block('v4 kept v3’s mechanics and polished every component. Success rose from 15% to 27%.',
               'Live traffic proved v3’s mechanics worked. But it still ran on a dated look, too colourful for a checkout, and '
               'for new users the look is a key factor in trusting a payment. Buyers arrived from a merchant’s site, in the '
               'merchant’s own colours, and landing in v3 was a jump: some felt they might have been hijacked. Our CEO also wanted more of the brand in it. I disagreed, and compromised: the brand '
               'came back, the new mechanics stayed. That split the mechanics from the look, so in v4 the look could change on '
               'its own.',
-              'v4 polished and tuned every component until the checkout looked solid and finished, which v3 never did. The purple '
+              'I tuned every component until the checkout looked solid and finished, which v3 never did. The purple '
               'and yellow frame gave way to a white ground, with only a hint of the accent and the timers in colour, so the '
               'jump from the merchant’s site felt smaller. The button became the core of Confirmo’s first design system, built '
               'for reuse and efficiency: a few components doing the job of many. In the key markets, success reached 43%.'),
@@ -187,18 +187,19 @@ body += kit.section(
 
 # ---------------------------------------------------------------- 5. the metrics: every release climbed (v9)
 def bar(v, cls): return f'<div class="b {cls}" style="--v:{v}"><span>{v}%</span></div>'
-RUNGS = ((9, 11, 'base', 'v0 · When I arrived'), (12, 16, 'step', 'v2 · Breadcrumbs'), (15, 24, 'step', 'v3 · Next'),
-         (27, 43, 'out', 'v4 · Finished'))
+RUNGS = ((9, 11, 'base', 'v0'), (12, 16, 'step', 'v2'), (15, 24, 'step', 'v3'),
+         (27, 43, 'out', 'v4'))
 growth = ('<div class="cf-growth" role="img" aria-label="Payment success rate by release. v0, when I arrived: 9% globally, '
           '11% key markets. v2, breadcrumbs: 12% and 16%. v3, Next: 15% and 24%. v4, finished: 27% and 43%.">'
           + ''.join(f'<div class="g {c}"><div class="bars">{bar(a, "all")}{bar(k, "key")}</div><p>{t}</p></div>'
                     for a, k, c, t in RUNGS) + '</div>'
-          '<p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span></p>')
+          '<p class="cf-key"><span><i class="all"></i>All markets</span><span><i class="key"></i>Key markets</span><span><i class="joined"></i>When I joined</span></p>')
 body += kit.section(
     kit.block('Every release climbed, on a backend that never changed.',
               'Success is the share of payments that reached the checkout and went through. Every release raised it: 3x '
               'across all markets, from 9% to 27%, and 4x in the 2 key markets, where every release went first, from 11% to '
-              '43%. On $750M a year, successful payments grew from $68M to $203M: $135M recovered.'),
+              '43%. Same $750M a year, same mix of merchants, and what went through grew from $68M to $203M: $135M a year '
+              'recovered.'),
     kit.panel(growth, cls='cf-bare'))
 
 # ---------------------------------------------------------------- 6. Subscriptions, via v5 (v8.2)
@@ -339,6 +340,7 @@ html{overflow-x:clip}
 .cf-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px;--acc:#6030d8}
 .cf-key .all{background:linear-gradient(to bottom,color-mix(in srgb,var(--acc) 55%,transparent),color-mix(in srgb,var(--acc) 20%,transparent));box-shadow:inset 0 2px 0 var(--acc)}
 .cf-key .key{background:var(--acc)}
+.cf-key .joined{background:linear-gradient(to bottom,color-mix(in srgb,var(--soft) 80%,transparent),color-mix(in srgb,var(--soft) 25%,transparent));box-shadow:inset 0 2px 0 var(--soft)}   /* grey = v0, when I joined (his call 12-06) */
 /* the chart sits on the page, like the text: no panel */
 .cs-panel.cf-bare{background:transparent;padding:clamp(8px,2vw,24px) 0 0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-growth,:root:not([data-theme="light"]) .cf-key i{--acc:#a58cf5}}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>confirmo · v2 · 06 pay from wallet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dcdce0;font-family:'IBM Plex Sans',-apple-system,sans-serif;color:#000;padding:40px 0 80px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.cap{font:12px/1.4 ui-monospace,monospace;color:#6a6a72;letter-spacing:.03em}
+/* v2 frame (node 95:10164): #f4f4f4, thin black bezel */
+.fr{position:relative;width:402px;height:869.5px;background:#f4f4f4;border-radius:27.5px;overflow:hidden}
+/* status bar (iOS top menu, 66.4) */
+.sb{position:absolute;left:0;top:0;width:100%;height:66.4px;color:#000;z-index:7}
+.sb .t{position:absolute;left:0;top:22.5px;width:50%;text-align:center;font-weight:600;font-size:18.2px}
+.sb .r{position:absolute;right:0;top:24px;width:50%;display:flex;gap:7.5px;align-items:center;justify-content:center}
+.sb .r img{display:block}
+/* navigation ALT (y65.37, h51.67) — collapsed, countdown 10 */
+.nav{position:absolute;left:0;top:14px;width:100%;height:51.67px;background:#f4f4f4;z-index:6}
+.nav .cd{position:absolute;left:24px;top:50%;transform:translateY(-50%);display:flex;gap:8px;align-items:center}
+.ring{position:relative;width:40px;height:40px}
+.ring .mins{position:absolute;left:11.239px;top:6px;width:22.761px;height:28px;display:block}
+.ring .secs{position:absolute;left:0;top:0;width:20px;height:25.348px;display:block}
+.ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.39px}
+.stamp{display:flex;flex-direction:column;gap:1px}
+.stamp img{height:13.6px;width:auto;display:block}
+.stamp .gl{font-weight:500;font-size:10.71px;letter-spacing:.214px;white-space:nowrap}
+.nav .x{position:absolute;right:25.7px;top:50%;transform:translateY(-50%);color:#000;display:flex}
+.nav svg{display:block}
+/* payment tab switcher (y117.03, h77.5) */
+.tabsw{position:absolute;left:0;top:65.6px;width:100%;height:77.5px;background:#f4f4f4;display:flex;align-items:center;justify-content:center;gap:17.22px;letter-spacing:.13px;color:#000;z-index:2}
+.tabsw .qr{width:86.11px;text-align:right;font-size:16.22px}
+.tabsw .sep{width:5.92px;text-align:center;font-size:15.07px}
+.tabsw .pw{width:116.25px;text-align:center;font-weight:700;font-size:16.22px;white-space:nowrap}
+.tabsw .mn{width:86.11px;font-size:15.07px}
+/* warning token network / short (y194.4, w351.97) */
+.warncard{position:absolute;left:24.47px;top:143px;width:351.97px;background:#fff;border:1.076px solid rgba(129,0,255,.24);border-radius:12px;display:flex;gap:17.22px;align-items:flex-start;padding:12.92px 17.22px;z-index:2}
+.warncard .wi{flex:0 0 auto;display:flex;margin-top:1px}
+.warncard .wtx{flex:1;font-size:13.8px;color:#000;letter-spacing:.297px;line-height:18.54px}
+.warncard .wtx b{font-weight:700;letter-spacing:.276px}
+.warncard .wch{flex:0 0 auto;display:flex;margin-top:2px}
+.warncard svg{display:block}
+/* pay from wallet button (y386.12, w300.3, black pill) */
+.trust{position:absolute;left:50%;top:334.7px;transform:translateX(-50%);width:300.3px;background:#000;border-radius:40px;display:flex;gap:8.61px;align-items:center;padding:8.61px 25.83px 8.61px 8.61px;filter:drop-shadow(0 4.31px 6.46px rgba(0,0,0,.32));z-index:2}
+.trust .ic{position:relative;width:60.28px;height:60.28px;flex:0 0 60.28px;border-radius:40px;overflow:hidden}
+.trust .ic .inner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64.58px;height:64.58px;border-radius:16px;overflow:hidden}
+.trust .ic .inner img{position:absolute;left:-10.95px;top:-62.39px;width:205.24px;height:444.41px;max-width:none;display:block}
+.trust .lbl{flex:1;text-align:center;color:#fff;font-weight:500;font-size:19.37px;letter-spacing:-.155px}
+/* connected wallet line (y506.67, h43.05) */
+.conn{position:absolute;left:0;top:455.3px;width:100%;height:43.05px;display:flex;align-items:center;justify-content:center;gap:17.22px;padding:8.61px 34.44px;z-index:2}
+.conn .v{font-size:15.07px;letter-spacing:.12px;color:#000;white-space:nowrap}
+.conn .ri{display:flex;color:#000}
+.conn svg{display:block}
+/* extra shade (bottom half) */
+.shade{position:absolute;left:0;bottom:0;width:100%;height:434.77px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(36,36,36,.10));pointer-events:none;z-index:1}
+/* payment breadcrumb (y577.71, h86.11) — steps 1✓ 2✓ 3 on */
+.bwrap{position:absolute;left:-1.37px;top:658.4px;width:403.63px;height:86.11px;z-index:3}
+.bwrap .blur{position:absolute;left:50%;top:0;transform:translateX(-50%);width:519.88px;height:329.36px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);backdrop-filter:blur(12.92px);pointer-events:none}
+.bc{position:absolute;left:0;top:0;width:100%;height:86.11px;display:flex;align-items:center;padding:0 34.44px}
+.step{position:relative;width:60.28px;height:60.28px;flex:0 0 60.28px}
+.step img{position:absolute;left:-4.3px;top:-3.23px;width:68.88px;height:68.89px;max-width:none}
+.step .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:21.53px;color:#000}
+.step.off .c{font-weight:400;opacity:.2}
+.step .chk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.2}
+.bc .step.dim{opacity:.4}
+.step .done{position:absolute;right:-2px;top:-2px;width:18px;height:18px;border-radius:50%;background:#8100ff;display:flex;align-items:center;justify-content:center}
+.step .done svg{width:10px;height:10px;display:block}
+.bline{flex:1;padding:0 3.23px;display:flex}
+.bline i{display:block;flex:1;height:2.15px;border-radius:32px;background:#8100ff}
+.bline.dim i{opacity:.24}
+/* summary / grabber (bottom, h208.81) */
+.sheet{position:absolute;left:-1.37px;bottom:-1.37px;width:403.63px;height:125px;background:#fff;border:1.076px solid rgba(0,0,0,.08);border-radius:12.92px 12.92px 0 0;box-shadow:0 -4.31px 25.83px rgba(0,0,0,.12);overflow:hidden;z-index:5}
+.sheet .grab{position:absolute;left:50%;top:8.61px;transform:translateX(calc(-50% + .54px));width:60.28px;height:4.31px;border-radius:8px;background:#000}
+.sheet .rows{position:absolute;left:0;right:0;top:25.83px;display:flex;flex-direction:column;gap:12.92px}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:0 17.22px 0 25.83px}
+.srow .l{display:flex;align-items:center;gap:8.61px}
+.srow .l .tic{position:relative;width:25.83px;height:25.83px;flex:0 0 25.83px}
+.srow .l .tic .tk{position:absolute;left:0;bottom:0;width:25.83px;height:25.83px;border-radius:50%;filter:drop-shadow(0 3.23px 4.31px rgba(0,0,0,.16))}
+.srow .l .tic .glyph{position:absolute;left:25.49%;top:18.75%;width:47.1%;height:62.34%}
+.srow .l .tic .nb{position:absolute;left:16.15px;bottom:-1.08px;width:10.76px;height:10.76px;border-radius:9px;background:#9120e8;display:flex;align-items:center;justify-content:center}
+.srow .l .tic .nb img{width:4.45px;height:7.4px;display:block}
+.srow .l .nm{font-weight:700;font-size:19.37px;white-space:nowrap}
+.srow .l .tot{font-weight:500;font-size:19.37px}
+.srow .r{display:flex;gap:8.61px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:19.37px}
+.srow .r .u{width:43.05px}
+.srow.total .r{font-weight:500}
+/* iOS browser bottom (h88.9, glass pills) */
+.foot{position:absolute;left:0;bottom:0;width:100%;height:88.9px;z-index:6}
+.foot .bar{position:absolute;left:14px;right:14px;bottom:37.5px;height:51.4px;display:flex;align-items:center;gap:8.57px;color:#333}
+.foot .pill{background:#f2f2f4;border-radius:316px;height:51.4px;display:flex;align-items:center;justify-content:center}
+.foot .bk{width:52px;flex:0 0 52px}
+.foot .url{flex:1;gap:6.4px;font-size:18.2px;color:#333;position:relative}
+.foot .url .mon{color:#666;display:flex;margin-right:4px}
+.foot .url .rl{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#555;display:flex}
+.foot .dots{width:51.4px;flex:0 0 51.4px}
+.foot svg{display:block}
+</style>
+<style>html.embed{overflow:hidden}html.embed body{padding:0;background:transparent;gap:0}html.embed .cap{display:none}html.embed .bwrap .blur{display:none}</style>
+<script>if(location.hash==='#embed')document.documentElement.classList.add('embed')</script>
+</head><body>
+<p class="cap">confirmo · v2 · 06 · pay from wallet (node 95:10164)</p>
+<div class="fr">
+  <div class="tabsw">
+    <span class="qr">QR code</span><span class="sep">|</span><span class="pw">Pay from Wallet</span><span class="sep">|</span><span class="mn">Manual</span>
+  </div>
+
+  <div class="warncard">
+    <span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="#8100ff"><path d="M10 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM2 21a8 8 0 0 1 12.5-6.6" stroke="#8100ff" stroke-width="1.6" fill="none"/><circle cx="17.5" cy="17" r="4.5" fill="#8100ff"/><path d="M17.5 14.8v2.6M17.5 19.4v.02" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+    <span class="wtx">To avoid losing funds ensure you send <b><u>USDC</u></b> on the <b><u>Ethereum Network</u></b>.</span>
+    <span class="wch"><svg width="15" height="9" viewBox="0 0 24 24" fill="none" stroke="#8100ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+  </div>
+
+  <div class="trust">
+    <span class="ic"><span class="inner"><img src="assets/v2-trust-icon.webp" alt=""></span></span>
+    <span class="lbl">Pay with Trust Wallet</span>
+  </div>
+
+  <div class="conn">
+    <span class="v">Connected wallet: 0xCCe93...C8C47</span>
+    <span class="ri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M5.5 8a7.8 7.8 0 0 1 13 0M5.5 16a7.8 7.8 0 0 0 13 0"/><path d="M4 4l16 16"/></svg></span>
+  </div>
+
+  <div class="shade"></div>
+
+  <div class="bwrap">
+    <span class="blur"></span>
+    <div class="bc">
+      <span class="step dim"><img src="assets/v2-bc-ellipse.svg" alt=""><span class="c">1</span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span></span>
+      <span class="bline"><i></i></span>
+      <span class="step dim"><img src="assets/v2-bc-ellipse.svg" alt=""><span class="c">2</span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span></span>
+      <span class="bline"><i></i></span>
+      <span class="step"><img src="assets/v2-bc-ellipse.svg" alt=""><span class="c">3</span></span>
+      <span class="bline dim"><i></i></span>
+      <span class="step off"><img src="assets/v2-bc-ellipse.svg" alt=""><span class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span></span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <span class="cd">
+      <span class="ring">
+        <svg class="mins" preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 24.4985 30.132" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="minutes" opacity="0.4"> <mask id="path-1-inside-1_0_499__mins1" fill="white"> <path d="M9.42949 0.424566C9.42949 0.186784 9.6223 -0.00661866 9.85998 0.000173606C12.1298 0.0650366 14.3575 0.64214 16.3759 1.69059C18.5217 2.80525 20.3678 4.41993 21.7582 6.39825C23.1485 8.37658 24.0424 10.6605 24.3643 13.057C24.6862 15.4535 24.4267 17.8923 23.6076 20.1674C22.7885 22.4425 21.4339 24.4871 19.6583 26.1285C17.8827 27.7698 15.7381 28.9598 13.4058 29.5979C11.0734 30.2359 8.62179 30.3033 6.2579 29.7944C4.03443 29.3157 1.95003 28.3403 0.159795 26.9435C-0.027674 26.7972 -0.052958 26.5253 0.0986096 26.3421L9.33068 15.1824C9.39455 15.1052 9.42949 15.0082 9.42949 14.908L9.42949 0.424566Z"/> </mask> <path d="M9.42949 0.424566C9.42949 0.186784 9.6223 -0.00661866 9.85998 0.000173606C12.1298 0.0650366 14.3575 0.64214 16.3759 1.69059C18.5217 2.80525 20.3678 4.41993 21.7582 6.39825C23.1485 8.37658 24.0424 10.6605 24.3643 13.057C24.6862 15.4535 24.4267 17.8923 23.6076 20.1674C22.7885 22.4425 21.4339 24.4871 19.6583 26.1285C17.8827 27.7698 15.7381 28.9598 13.4058 29.5979C11.0734 30.2359 8.62179 30.3033 6.2579 29.7944C4.03443 29.3157 1.95003 28.3403 0.159795 26.9435C-0.027674 26.7972 -0.052958 26.5253 0.0986096 26.3421L9.33068 15.1824C9.39455 15.1052 9.42949 15.0082 9.42949 14.908L9.42949 0.424566Z" fill="#FFD600" fill-opacity="0.8"/> <path d="M9.42949 0.424566C9.42949 0.186784 9.6223 -0.00661866 9.85998 0.000173606C12.1298 0.0650366 14.3575 0.64214 16.3759 1.69059C18.5217 2.80525 20.3678 4.41993 21.7582 6.39825C23.1485 8.37658 24.0424 10.6605 24.3643 13.057C24.6862 15.4535 24.4267 17.8923 23.6076 20.1674C22.7885 22.4425 21.4339 24.4871 19.6583 26.1285C17.8827 27.7698 15.7381 28.9598 13.4058 29.5979C11.0734 30.2359 8.62179 30.3033 6.2579 29.7944C4.03443 29.3157 1.95003 28.3403 0.159795 26.9435C-0.027674 26.7972 -0.052958 26.5253 0.0986096 26.3421L9.33068 15.1824C9.39455 15.1052 9.42949 15.0082 9.42949 14.908L9.42949 0.424566Z" stroke="#FFD600" style="mix-blend-mode:plus-darker" stroke-width="2.15271" mask="url(#path-1-inside-1_0_499__mins1)"/> </g> </svg><svg class="secs" preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 21.5271 27.2504" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="seconds"> <mask id="path-1-inside-1_0_518__secs1" fill="white"> <path d="M21.5271 1.16023C21.5271 0.502212 20.9932 -0.0346509 20.3362 0.0017481C17.4037 0.164212 14.531 0.925358 11.8968 2.24299C8.90688 3.73856 6.30635 5.90995 4.30132 8.58509C2.29629 11.2602 0.941875 14.3656 0.345404 17.6551C-0.180102 20.5532 -0.104561 23.5241 0.562387 26.3843C0.711812 27.0251 1.37691 27.3869 2.00848 27.2023V27.2023C2.64006 27.0176 2.99851 26.3565 2.85351 25.7147C2.28778 23.2106 2.23058 20.6142 2.69005 18.0802C3.22049 15.1549 4.42499 12.3932 6.20808 10.0142C7.99116 7.63519 10.3038 5.70415 12.9628 4.37413C15.266 3.22208 17.7742 2.54839 20.3364 2.38873C20.9931 2.3478 21.5271 1.81824 21.5271 1.16023V1.16023Z"/> </mask> <path d="M21.5271 1.16023C21.5271 0.502212 20.9932 -0.0346509 20.3362 0.0017481C17.4037 0.164212 14.531 0.925358 11.8968 2.24299C8.90688 3.73856 6.30635 5.90995 4.30132 8.58509C2.29629 11.2602 0.941875 14.3656 0.345404 17.6551C-0.180102 20.5532 -0.104561 23.5241 0.562387 26.3843C0.711812 27.0251 1.37691 27.3869 2.00848 27.2023V27.2023C2.64006 27.0176 2.99851 26.3565 2.85351 25.7147C2.28778 23.2106 2.23058 20.6142 2.69005 18.0802C3.22049 15.1549 4.42499 12.3932 6.20808 10.0142C7.99116 7.63519 10.3038 5.70415 12.9628 4.37413C15.266 3.22208 17.7742 2.54839 20.3364 2.38873C20.9931 2.3478 21.5271 1.81824 21.5271 1.16023V1.16023Z" stroke="#8100FF" stroke-width="4.30542" mask="url(#path-1-inside-1_0_518__secs1)"/> </g> </svg>
+        <span class="n">10</span>
+      </span>
+      <span class="stamp"><img src="assets/confirmo-wordmark.svg" alt="Confirmo"><span class="gl">guaranteed rate</span></span>
+    </span>
+    <span class="x"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.8 2.8 0 1 1 4 2.5c-.9.5-1.2 1-1.2 2" stroke-linecap="round"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></svg></span>
+  </div>
+
+  <div class="sheet">
+    <span class="grab"></span>
+    <div class="rows">
+      <div class="srow">
+        <span class="l"><span class="tic"><img class="tk" src="assets/token-usdc.svg" alt=""></span><span class="nm">USD Coin</span></span>
+        <span class="r"><span>11.284667</span><span class="u">USDC</span></span>
+      </div>
+      <div class="srow total">
+        <span class="l"><span class="tot">Total</span></span>
+        <span class="r"><span>12.06</span><span class="u">EUR</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

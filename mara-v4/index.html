@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mara · Cesar Garcia</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Mara's signup let 12% of people in. I moved the checks to the moments they were needed. 88% got in.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@600&display=swap">
+<style>
+*,::before,::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+ul{list-style:none}
+
+/* ---- the page (new). Screens inside .cs-in are Figma layers and keep the Figma classes below. ---- */
+:root{--bg:#ffffff;--ink:#141413;--body:#4f4d49;--soft:#8c8a85;--rule:#dfddd8;--panel:#efeeeb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--ink:#f3f2ee;--body:#b9b6b0;--soft:#85827c;--rule:#2c2b29;--panel:#1d1c1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121211;--ink:#f3f2ee;--body:#b9b6b0;--soft:#85827c;--rule:#2c2b29;--panel:#1d1c1b;color-scheme:dark}
+body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.cs{max-width:1328px;margin:0 auto;padding-block:clamp(48px,9vw,120px) clamp(72px,10vw,140px);padding-left:max(clamp(20px,5vw,64px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,5vw,64px),env(safe-area-inset-right,0px))}
+.cs h1,.cs h2{font-family:"Inter Tight",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;color:var(--ink);text-wrap:balance}
+.cs h1{font-size:clamp(38px,6.4vw,88px);line-height:1.03;letter-spacing:-.022em;max-width:17ch}
+.cs-lede{margin-top:clamp(24px,3vw,40px);font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--ink)}
+.cs-facts{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;border-top:1px solid var(--rule)}
+.cs-facts div{padding-top:16px}
+.cs-facts dt{font-size:14px;color:var(--soft)}
+.cs-facts dd{margin-top:2px;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.cs-panel{margin-top:clamp(32px,5vw,64px);background:var(--panel);border-radius:6px;padding:clamp(24px,6vw,88px)}
+.cs-hero{padding-block:clamp(24px,4vw,56px) 0;display:flex;justify-content:center}
+.cs section{margin-top:clamp(88px,13vw,184px)}
+.cs-text{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(32px,6vw,96px);align-items:start}
+.cs-text h2{font-size:clamp(28px,3.5vw,48px);line-height:1.1;letter-spacing:-.018em;max-width:16ch}
+.cs-text div{max-width:52ch;padding-top:.35em}
+.cs-text p+p{margin-top:1em}
+/* a Figma layer at true size, scaled to its box by the script at the end */
+.cs-scr{position:relative;width:100%;margin-inline:auto;overflow:hidden}
+.cs-in{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--panel);text-align:left;line-height:1.5}
+.cs-row{display:grid;gap:clamp(20px,3vw,40px) clamp(16px,2.4vw,32px)}
+.cs-3{grid-template-columns:repeat(3,1fr);max-width:1020px;margin-inline:auto}
+.cs-4{grid-template-columns:repeat(4,1fr)}
+.cs-row figure{display:flex;flex-direction:column;min-width:0}
+.cs-end figure{justify-content:flex-end}
+.cs-row figcaption{margin-top:16px;font-size:14px;line-height:1.45;color:var(--body);max-width:30ch}
+.cs-end figcaption{min-height:5.8em}
+.cs-row figcaption b{font-weight:600;color:var(--ink)}
+.cs-3 figcaption b{margin-right:.5em;font-variant-numeric:tabular-nums}
+.cs-brief{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.cs-lists{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(24px,4vw,56px);align-items:start}
+.cs-list h3{font-size:14px;font-weight:400;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.cs-list li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.4;color:var(--ink)}
+.cs-last{padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule)}
+@media (max-width:860px){
+  .cs-text{grid-template-columns:1fr}
+  .cs-4{grid-template-columns:repeat(2,1fr)}
+  .cs-lists{grid-template-columns:1fr}
+  .cs-facts{grid-template-columns:repeat(2,1fr)}
+  .cs-facts div{padding-bottom:16px}
+}
+@media (max-width:600px){
+  .cs-brief{grid-template-columns:1fr}
+  .cs-brief .cs-scr{max-width:260px!important}
+  .cs-3{gap:12px}
+  .cs-3 figcaption{font-size:12px}
+}
+/* a light shadow under each screen (his call 2026-12-01): code sprites that know their corner radius, and pictures */
+.cs-sh{box-shadow:0 12px 30px rgba(0,0,0,.09),0 2px 6px rgba(0,0,0,.05)}
+.cs-shot{filter:drop-shadow(0 10px 20px rgba(0,0,0,.10)) drop-shadow(0 2px 4px rgba(0,0,0,.05))}
+/* plain images (screens that are pictures, not code) */
+.cs-shot{display:block;width:100%;height:auto;margin-inline:auto}
+.cs-2{grid-template-columns:repeat(2,1fr)}
+.cs-1{grid-template-columns:1fr}
+.cs-row figcaption.cs-wide{max-width:60ch}
+
+/* Mara (cxg v3) */
+.mr-hero{padding:0;overflow:hidden}
+.mr-hero .cs-shot{filter:none;width:100%}
+.cs-row.cs-1 figcaption{max-width:76ch}
+.mr-flows{gap:clamp(36px,5vw,64px)}
+.mr-stack .cs-row+.cs-row{margin-top:clamp(40px,5vw,72px)}
+.cs-panel+.cs-panel{margin-top:clamp(16px,2vw,24px)}
+/* the old signup: 27 screens in one row (9 a row on a phone); the KYC ones underlined in Mara's orange */
+.mr-wall{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:clamp(3px,.45vw,6px);align-items:start}
+.mr-wall .cs-shot{filter:drop-shadow(0 2px 4px rgba(0,0,0,.10))}
+.mr-wall .k::after{content:"";display:block;height:3px;margin-top:6px;border-radius:2px;background:#ff7500}
+.mr-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.3vw,18px);align-items:start}
+.mr-vb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,28px);align-items:start;max-width:1020px}
+.mr-strip .cs-shot{filter:drop-shadow(0 6px 12px rgba(0,0,0,.10)) drop-shadow(0 1px 3px rgba(0,0,0,.05))}
+.mr-vb .cs-shot{filter:drop-shadow(0 4px 10px rgba(0,0,0,.07))}
+.mr-gone{position:relative}
+.mr-gone .cs-shot{opacity:.16;filter:none}
+.mr-x{position:absolute;left:50%;top:42%;width:46%;transform:translate(-50%,-50%)}
+.mr-x svg{display:block;width:100%;height:auto}
+.mr-funnel svg{display:block;width:100%;height:auto;overflow:visible;font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.mr-funnel .env{fill-opacity:.48;stroke-opacity:.4}
+.cs-row.mr-7{grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(20px,3vw,40px) clamp(10px,1.4vw,20px)}
+.mr-7 figcaption{font-size:13px}
+.cs-row.mr-pair{grid-template-columns:repeat(2,minmax(0,150px));justify-content:center;gap:clamp(20px,3vw,40px) clamp(16px,3vw,40px)}
+/* one height per row (eq, from confirmo) */
+.cf-eq{--g:clamp(12px,1.8vw,24px);display:flex;gap:clamp(24px,3vw,40px) var(--g);margin-inline:auto;
+  max-width:calc(var(--hm) * var(--sum) + var(--gn) * var(--g))}
+.cf-eq .cf-grp{display:contents}
+.cf-eq figure{display:flex;flex-direction:column;min-width:0;margin:0}
+.cf-eq .cs-shot{filter:drop-shadow(0 6px 12px rgba(0,0,0,.10)) drop-shadow(0 1px 3px rgba(0,0,0,.05))}
+.cf-eq figcaption{margin-top:16px;font-size:14px;line-height:1.45;color:var(--body);max-width:30ch}
+.cf-eq figcaption b{font-weight:600;color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mr-funnel .env{fill-opacity:.07;stroke-opacity:.25}}
+:root[data-theme="dark"] .mr-funnel .env{fill-opacity:.07;stroke-opacity:.25}
+@media (max-width:860px){
+  .cs-row.mr-7{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .mr-wall{grid-template-columns:repeat(9,minmax(0,1fr));row-gap:10px}
+  .mr-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mr-vb{grid-template-columns:minmax(0,300px);justify-content:center;row-gap:14px}
+  .cs-row.mr-7{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cs dl.cs-facts{grid-template-columns:1fr 1fr}
+  .mr-funnel{overflow-x:auto;margin-inline:-8px;padding:0 8px 6px}
+  .mr-funnel svg{width:600px;max-width:none}
+  .cf-eq .cf-sp{display:none}
+  .cf-eq{flex-direction:column}
+  .cf-eq .cf-grp{display:flex;gap:10px}
+  .cf-eq figcaption{font-size:12px}
+}
+/* the kit sets Geist; its rule doesn't reach the CXG mark in the header (specificity), so this one line stays, as on Confirmo v14 */
+.cx-id .cx-mark{font-family:'Geist',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.cs section{margin-top:clamp(96px,13.4vw,192px)}.cs section>.cs-panel,.cs section>.pf-trio{margin-top:clamp(48px,6.7vw,96px)}.cs-text p+p{margin-top:1.55em}.cs-row{column-gap:clamp(16px,3.4vw,48px)}@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/Geist-Variable.woff2) format('woff2')}@font-face{font-family:'Geist';font-style:italic;font-weight:100 900;font-display:block;src:url(fonts/Geist-Italic-Variable.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/GeistMono-Variable.woff2) format('woff2')}body,.cs h1,.cs h2,.cs h3,.cx-mark,.cx-links a,.cx-stats b{font-family:'Geist',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}.cs figcaption,.cs figcaption *{font-family:'Geist Mono',ui-monospace,monospace}
+.cs{padding-top:28px}
+.cx-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:clamp(48px,8vw,104px)}
+.cx-top a{color:var(--ink);text-decoration:none}
+.cx-id{display:flex;align-items:baseline;gap:12px}.cx-ver{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+.cx-mark{font:700 15px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.06em}
+.cx-links{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.cx-links a{font:700 11px/1 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);transition:color .15s}
+.cx-links a:hover{color:var(--ink)}
+.cs-foot{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--rule);padding-top:28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:16px;font-size:15px}
+.cs-foot a{color:var(--ink);text-decoration:none}
+.cs-foot a:last-child{text-align:right}
+.cs-foot span{font-size:13px;color:var(--soft)}
+/* facts: as many columns as the page has facts */
+.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr);row-gap:24px}
+/* a row of headline numbers (optional) */
+.cx-stats{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(var(--ns,3),minmax(0,1fr));gap:24px 32px}
+.cx-stats b{display:block;font:600 clamp(32px,4vw,56px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.cx-stats span{display:block;margin-top:8px;font-size:14px;color:var(--body);max-width:24ch}
+/* lede at 2/3 of the column, ending where the home page's middle card ends (same formula as home .lead p) */
+.cs-lede{max-width:calc((200% - clamp(16px,2vw,24px)) / 3)}
+@media (max-width:860px){.cs-lede{max-width:none}}
+@media (max-width:600px){.cs-facts{grid-template-columns:1fr}.cx-links{gap:14px}.cx-links a{font-size:10px}.cx-stats{grid-template-columns:1fr 1fr}}
+@supports (color:color-mix(in srgb,red,blue)){
+:root{--bg:color-mix(in srgb,#ff7500 3%,#ffffff);--panel:color-mix(in srgb,#ff7500 7%,#efeeeb);--rule:color-mix(in srgb,#ff7500 12%,#dfddd8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:color-mix(in srgb,#ff7500 4%,#121211);--panel:color-mix(in srgb,#ff7500 8%,#1d1c1b);--rule:color-mix(in srgb,#ff7500 14%,#2c2b29)}}
+:root[data-theme="dark"]{--bg:color-mix(in srgb,#ff7500 4%,#121211);--panel:color-mix(in srgb,#ff7500 8%,#1d1c1b);--rule:color-mix(in srgb,#ff7500 14%,#2c2b29)}
+:root[data-theme="light"]{--bg:color-mix(in srgb,#ff7500 3%,#ffffff);--panel:color-mix(in srgb,#ff7500 7%,#efeeeb);--rule:color-mix(in srgb,#ff7500 12%,#dfddd8)}
+}
+</style>
+</head><body>
+<div class="cs">
+<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v4 · 6 Dec 18:30</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
+<main>
+<header class="cs-top">
+  <h1>Mara's signup let 12% of people in.<br>I moved the checks to the moments they were needed.<br>88% got in.</h1>
+  <p class="cs-lede">I rebuilt Mara's signup, a 27-screen gauntlet, moving KYC to the first transaction and biometrics to the first login. I also led its design team, unified its components and redesigned the whole app.</p>
+  <dl class="cs-facts" style="--nf:5"><div><dt>Role</dt><dd>Head of Design and Product Owner</dd></div><div><dt>Time well spent</dt><dd>1.3 years</dd></div><div><dt>Product</dt><dd>Wallet</dd></div><div><dt>Market</dt><dd>B2C, crypto and fiat</dd></div><div><dt>Platform</dt><dd>iOS, Android</dd></div></dl>
+</header>
+<div class="cs-panel mr-hero"><img class="cs-shot" src="img/hero.webp" alt="The Mara wallet home screen on an iPhone and an Android phone beside the Mara logo" loading="lazy" width="2400" height="1200"></div>
+<section class="">
+<div class="cs-text"><h2>Signup asked for everything at the door: 27 screens, and 12% got through.</h2><div><p>I led design at Mara, a crypto and fiat wallet for African markets, mostly Nigeria, with Coinbase as lead investor. 50,000 people a day tried to open an account, with a $1M World Cup push about to double that, and signup asked for everything up front, before they had even tried the product: email and SMS verification, Country 3 times, personal details, a PIN, biometrics and a full KYC check with a selfie.</p><p>I ran a funnel analysis on every step and found 7 leaks. Of those 50,000, 6,000 reached Home, and KYC lost more people than every other step combined.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1 mr-flows"><figure><div class="mr-wall"><div class=""><img class="cs-shot" src="img/old-01.webp" alt="Old signup 1 of 27: splash" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-02.webp" alt="Old signup 2 of 27: choose a language" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-03.webp" alt="Old signup 3 of 27: intro: trade and invest" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-04.webp" alt="Old signup 4 of 27: intro: transact money" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-05.webp" alt="Old signup 5 of 27: intro: learn for free" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-06.webp" alt="Old signup 6 of 27: enter your email" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-07.webp" alt="Old signup 7 of 27: check your email" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-08.webp" alt="Old signup 8 of 27: verifying your email" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-09.webp" alt="Old signup 9 of 27: email verified" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-10.webp" alt="Old signup 10 of 27: country" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-11.webp" alt="Old signup 11 of 27: phone number" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-12.webp" alt="Old signup 12 of 27: phone verification code" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-13.webp" alt="Old signup 13 of 27: basic info" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-14.webp" alt="Old signup 14 of 27: data sharing" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-15.webp" alt="Old signup 15 of 27: account created" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-16.webp" alt="Old signup 16 of 27: protect your account with a PIN" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-17.webp" alt="Old signup 17 of 27: create PIN" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-18.webp" alt="Old signup 18 of 27: confirm PIN" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-19.webp" alt="Old signup 19 of 27: enable biometrics" loading="lazy" width="112" height="246"></div><div class="k"><img class="cs-shot" src="img/old-20.webp" alt="Old signup 20 of 27: KYC: verify your identity" loading="lazy" width="112" height="246"></div><div class="k"><img class="cs-shot" src="img/old-21.webp" alt="Old signup 21 of 27: KYC: home address and BVN" loading="lazy" width="112" height="246"></div><div class="k"><img class="cs-shot" src="img/old-22.webp" alt="Old signup 22 of 27: KYC: address verified" loading="lazy" width="112" height="246"></div><div class="k"><img class="cs-shot" src="img/old-23.webp" alt="Old signup 23 of 27: KYC: time to take a selfie" loading="lazy" width="112" height="246"></div><div class="k"><img class="cs-shot" src="img/old-24.webp" alt="Old signup 24 of 27: KYC: selfie scan" loading="lazy" width="112" height="246"></div><div class="k"><img class="cs-shot" src="img/old-25.webp" alt="Old signup 25 of 27: KYC: your selfie" loading="lazy" width="112" height="246"></div><div class="k"><img class="cs-shot" src="img/old-26.webp" alt="Old signup 26 of 27: KYC: verifying your identity" loading="lazy" width="112" height="246"></div><div class=""><img class="cs-shot" src="img/old-27.webp" alt="Old signup 27 of 27: Home" loading="lazy" width="112" height="246"></div></div><figcaption><b>The old signup, all 27 screens.</b> Underlined: the 7 of KYC.</figcaption></figure><figure><div class="mr-funnel"><svg viewBox="46 0 720 380" role="img" aria-label="One day of signups: 50,000 start, 6,000 reach Home. KYC loses 23,800, more than every other step combined."><defs><linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7bd77"/><stop offset="1" stop-color="#e8791f"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d95a4b"/><stop offset="1" stop-color="#bd3223"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbd5c9"/><stop offset="1" stop-color="#c6c0b2"/></linearGradient><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa578"/><stop offset="1" stop-color="#2f8f5a"/></linearGradient><marker id="fda" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1.2 L7,4 L1,6.8 Z" fill="#cdc2ab"/></marker></defs><path class="env" d="M46,52 A6,6 0 0 1 52,46 L94,46 L182,57.1 L230,57.1 L304,72.4 L352,72.4 L384,88.3 L432,88.3 L464,103.9 L512,103.9 L558,175.3 L606,175.3 L638,177.1 L686,177.1 L718,178 L760,178 A6,6 0 0 1 766,184 L766,208 A6,6 0 0 1 760,214 L718,214 L686,214.9 L638,214.9 L606,216.7 L558,216.7 L512,288.1 L464,288.1 L432,303.7 L384,303.7 L352,319.6 L304,319.6 L230,334.9 L182,334.9 L94,346 L52,346 A6,6 0 0 1 46,340 Z" fill="#f6e3ca" fill-opacity="0.48" stroke="#e8791f" stroke-width="0.6" stroke-opacity="0.4"/><rect x="46" y="57.1" width="48" height="277.8" rx="6" fill="url(#gg)"/><text x="70.0" y="30.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">50,000</text><text x="70.0" y="10.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--body)">Start</text><text x="70.0" y="376" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b9832a">-3,700</text><rect x="182" y="72.4" width="48" height="247.2" rx="6" fill="url(#go)"/><text x="206.0" y="41.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">46,300</text><text x="206.0" y="21.1" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--body)">Email</text><text x="206.0" y="376" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b9832a">-5,100</text><rect x="304" y="88.3" width="48" height="215.4" rx="6" fill="url(#go)"/><text x="328.0" y="56.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">41,200</text><text x="328.0" y="36.4" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--body)">Phone</text><text x="328.0" y="376" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b9832a">-5,300</text><rect x="384" y="103.9" width="48" height="184.2" rx="6" fill="url(#go)"/><text x="408.0" y="72.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">35,900</text><text x="408.0" y="52.3" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--body)">Details</text><text x="408.0" y="376" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b9832a">-5,200</text><rect x="464" y="175.3" width="48" height="41.4" rx="6" fill="url(#gr)"/><text x="488.0" y="87.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">30,700</text><text x="488.0" y="67.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c53a2c">KYC</text><text x="488.0" y="376" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c53a2c">-23,800</text><rect x="558" y="177.1" width="48" height="37.8" rx="6" fill="url(#go)"/><text x="582.0" y="159.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">6,900</text><text x="582.0" y="139.3" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--body)">PIN</text><text x="582.0" y="376" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b9832a">-600</text><rect x="638" y="178.0" width="48" height="36.0" rx="6" fill="url(#go)"/><text x="662.0" y="161.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">6,300</text><text x="662.0" y="141.1" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--body)">Biometrics</text><text x="662.0" y="376" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b9832a">-300</text><rect x="718" y="178.0" width="48" height="36.0" rx="6" fill="url(#gh)"/><text x="742.0" y="162.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">6,000</text><text x="742.0" y="142.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2f8f5a">Home</text><circle cx="109" cy="196" r="3" fill="#c9a86e"/><circle cx="123" cy="196" r="3" fill="#c9a86e"/><circle cx="137" cy="196" r="3" fill="#c9a86e"/><circle cx="151" cy="196" r="3" fill="#c9a86e"/><circle cx="165" cy="196" r="3" fill="#c9a86e"/><circle cx="245" cy="196" r="3" fill="#c9a86e"/><circle cx="259" cy="196" r="3" fill="#c9a86e"/><circle cx="273" cy="196" r="3" fill="#c9a86e"/><circle cx="287" cy="196" r="3" fill="#c9a86e"/><circle cx="367" cy="196" r="3" fill="#c9a86e"/><circle cx="447" cy="196" r="3" fill="#c9a86e"/><circle cx="527" cy="196" r="3" fill="#c9a86e"/><circle cx="541" cy="196" r="3" fill="#c9a86e"/><circle cx="621" cy="196" r="3" fill="#c9a86e"/><path d="M690,196 L712,196" fill="none" stroke="#cdc2ab" stroke-width="1.8" stroke-dasharray="2 6" marker-end="url(#fda)"/></svg></div><figcaption><b>One day of signups.</b> Above each step, who reached it. Below, who it lost.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>Every person KYC lost was paid for twice.</h2><div><p>The KYC provider billed per API call, regardless of outcome: $0.35 a user, which came to $400,000 a month.</p><p>KYC was a nested flow of 7 screens that compounded an already heavy signup, and 23,800 people a day quit mid-check. Each one was paid for once to acquire them, and once on the check that lost them.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1 mr-flows"><figure><div class="mr-strip"><img class="cs-shot" src="img/kyc-1.webp" alt="KYC 1: Verify your identity, Start verification" loading="lazy" width="472" height="1018"><img class="cs-shot" src="img/kyc-2.webp" alt="KYC 2: home address and BVN number" loading="lazy" width="472" height="1018"><img class="cs-shot" src="img/kyc-3.webp" alt="KYC 3: your address has been automatically verified" loading="lazy" width="472" height="1018"><img class="cs-shot" src="img/kyc-4.webp" alt="KYC 4: time to take a selfie" loading="lazy" width="472" height="1018"><img class="cs-shot" src="img/kyc-5.webp" alt="KYC 5: selfie scan, put your face in the circle" loading="lazy" width="472" height="1018"><img class="cs-shot" src="img/kyc-6.webp" alt="KYC 6: your selfie, submit or retake" loading="lazy" width="472" height="1018"><img class="cs-shot" src="img/kyc-7.webp" alt="KYC 7: we are verifying your identity" loading="lazy" width="472" height="1018"></div><figcaption><b>Through.</b> 7 screens: address and BVN, a selfie, then a wait. $0.35.</figcaption></figure><figure><div class="mr-strip"><img class="cs-shot" src="img/kyc-1.webp" alt="KYC 1: Verify your identity, Start verification" loading="lazy" width="472" height="1018"><img class="cs-shot" src="img/kyc-2.webp" alt="KYC 2: home address and BVN number" loading="lazy" width="472" height="1018"><div class="mr-gone"><img class="cs-shot" src="img/kyc-3.webp" alt="Not reached: KYC 3: your address has been automatically verified" loading="lazy" width="472" height="1018"><span class="mr-x" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M2 10 L10 2 L20 12 L30 2 L38 10 L28 20 L38 30 L30 38 L20 28 L10 38 L2 30 L12 20 Z" fill="#c53a2c"/></svg></span></div><div class="mr-gone"><img class="cs-shot" src="img/kyc-4.webp" alt="Not reached: KYC 4: time to take a selfie" loading="lazy" width="472" height="1018"></div><div class="mr-gone"><img class="cs-shot" src="img/kyc-5.webp" alt="Not reached: KYC 5: selfie scan, put your face in the circle" loading="lazy" width="472" height="1018"></div><div class="mr-gone"><img class="cs-shot" src="img/kyc-6.webp" alt="Not reached: KYC 6: your selfie, submit or retake" loading="lazy" width="472" height="1018"></div><div class="mr-gone"><img class="cs-shot" src="img/kyc-7.webp" alt="Not reached: KYC 7: we are verifying your identity" loading="lazy" width="472" height="1018"></div></div><figcaption><b>Dropped out on screen 3.</b> $0.35 all the same.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>KYC could legally wait for the first transaction. Useful checks rose from 15% to 98%.</h2><div><p>Only 15% of the people who finished signup ever transacted, so 85% of every KYC bill bought nothing. AML rules require verification before money moves, not at signup: the check could legally wait.</p><p>So people got in unverified and could browse the market, and the check came once, with their first transaction. The friction didn't go away: it moved to the moment of clear intent, with a real reward to complete it. Of the checks Mara paid for, 98% were now on people who went on to transact, up from 15%.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1"><figure><div class="mr-strip"><img class="cs-shot" src="img/tx-amount.webp" alt="Add Funds: enter amount, 80,000 naira" loading="lazy" width="404" height="898"><img class="cs-shot" src="img/tx-verify.webp" alt="Add Funds preview: verify your account first, a one-time check that unlocks all future transactions" loading="lazy" width="404" height="898"><img class="cs-shot" src="img/tx-document.webp" alt="Verify Account: select a document, BVN or NIN" loading="lazy" width="404" height="898"><img class="cs-shot" src="img/tx-verified.webp" alt="Success: your account has been successfully verified" loading="lazy" width="404" height="898"><img class="cs-shot" src="img/tx-preview.webp" alt="Add Funds preview with the Add Funds button" loading="lazy" width="404" height="898"><img class="cs-shot" src="img/tx-sent.webp" alt="Success: the funds should be with you shortly" loading="lazy" width="404" height="898"><img class="cs-shot" src="img/tx-notice.webp" alt="Notification: the bank details for the deposit" loading="lazy" width="404" height="898"></div><figcaption><b>The first deposit.</b> Add Funds stops once for the check, then carries on.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>Biometrics waited for the first login. Signup came down to email, details and PIN.</h2><div><p>Email became the one identifier and channel: a magic link replaced the SMS code, and the SMS bill with it. Personal details collapsed into one screen, with Country asked once. Biometrics moved to the first login, offered right after the first PIN, when people know what it protects.</p><p>27 screens became 8, signup now ended before KYC, and 88% of the people who started got through, up from 12%. At the new volume, the checks cost $6.9M a year less: $5.7M on KYC and $1.2M on SMS. With the World Cup push, acquisition reached 2.1M new users a month, 20M added in all.</p></div></div>
+<div class="cs-panel mr-stack"><div class="cs-row mr-7"><figure><img class="cs-shot" src="img/on-splash.webp" alt="Signup: the Mara splash screen" loading="lazy" width="508" height="1097"><figcaption>Open the app.</figcaption></figure><figure><img class="cs-shot" src="img/on-email.webp" alt="Signup: enter your email" loading="lazy" width="508" height="1097"><figcaption><b>1 Email.</b> The one identifier.</figcaption></figure><figure><img class="cs-shot" src="img/on-inbox.webp" alt="Signup: check your email, sign up with the magic link" loading="lazy" width="508" height="1097"><figcaption>A magic link, no SMS code.</figcaption></figure><figure><img class="cs-shot" src="img/on-details.webp" alt="Signup: basic info, full name, date of birth and country of residence" loading="lazy" width="508" height="1097"><figcaption><b>2 Details.</b> One screen.</figcaption></figure><figure><img class="cs-shot" src="img/on-created.webp" alt="Signup: your account has been created" loading="lazy" width="508" height="1097"><figcaption>The account is open.</figcaption></figure><figure><img class="cs-shot" src="img/on-pin.webp" alt="Signup: create PIN" loading="lazy" width="508" height="1097"><figcaption><b>3 PIN.</b> Set it,</figcaption></figure><figure><img class="cs-shot" src="img/on-pin2.webp" alt="Signup: confirm PIN" loading="lazy" width="508" height="1097"><figcaption>and confirm it. Then Home.</figcaption></figure></div><div class="cs-row mr-pair"><figure><img class="cs-shot" src="img/login-pin.webp" alt="First login: enter PIN, authenticate with your Mara PIN" loading="lazy" width="642" height="1374"><figcaption><b>First login.</b> The PIN first,</figcaption></figure><figure><img class="cs-shot" src="img/login-bio.webp" alt="First login: enhance your protection with biometrics, enable or later" loading="lazy" width="642" height="1374"><figcaption>then biometrics, the faster way in.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>The redesign waited. The team's week couldn't.</h2><div><p>The new signup shipped onto the old app. I couldn't redesign on day 1, knowing nothing: a lot of people do, and only make the old problems look better. I gave the 4 designers I inherited structure: a roadmap built from the CPO's business goals, customer support's biggest complaints and my own audit.</p><p>Monday to Thursday was for the work. Friday morning we showed it, and in the afternoon we agreed on the next week. Designers took 1 ticket, 2 at most, until they delivered. I reviewed as soon as anything was submitted, and misses were discussed 1:1, never at Friday crit. Week 1, the team didn't get it. Week 4 was a perfect week.</p></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>Then I rebuilt the parts the screens were made of.</h2><div><p>The app ran on an inherited library: a dark mode that never shipped, and many variants it barely used. I audited what was in fact being used and unified it: one drawer replaced 8 components, in the design and in the code, and the amount input, built differently in all 6 main flows, was rebuilt as one. The designers then built only from parts in wide use, and those became a library of our own.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1 mr-flows"><figure><div class="mr-vb"><img class="cs-shot" src="img/vb-old-1.webp" alt="The old amount input in Deposit" loading="lazy" width="544" height="438"><img class="cs-shot" src="img/vb-old-2.webp" alt="The old amount input in Withdraw" loading="lazy" width="544" height="438"><img class="cs-shot" src="img/vb-old-3.webp" alt="The old amount input in Send" loading="lazy" width="544" height="438"></div><figcaption><b>Before.</b> The amount input in Deposit, Withdraw and Send, built 3 ways.</figcaption></figure><figure><div class="mr-vb"><img class="cs-shot" src="img/vb-new-1.webp" alt="The new amount input in Deposit" loading="lazy" width="544" height="240"><img class="cs-shot" src="img/vb-new-2.webp" alt="The new amount input in Withdraw" loading="lazy" width="544" height="240"><img class="cs-shot" src="img/vb-new-3.webp" alt="The new amount input in Send" loading="lazy" width="544" height="240"></div><figcaption><b>After.</b> One component, everything in the same place.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>Every flow took Send's shape: action, preview, commit, outcome.</h2><div><p>The 6 main flows came in pairs, Send and Receive, Deposit and Withdraw, Buy and Sell, and each worked a different way. Send was the most used, so it had the most familiarity with our users. I took that one, improved it, then made the others the same.</p><p>Every transaction is wrapped in a predictable Preview and Commit pair, so nobody is afraid to tap without knowing what happens: there is always a preview tap before the commit tap. Fixing one flow alone would only have moved the leak to the next.</p></div></div>
+<div class="cs-panel "><div class="cf-eq " style="--sum:2.9410;--gn:6;--hm:560px"><div class="cf-grp"><figure style="flex:0.4486 1 0%"><img class="cs-shot" src="img/send-1.webp" alt="Send, step 1: recipient chosen, amount empty, Preview off" loading="lazy" width="716" height="1596"><figcaption><b>Action.</b> Who, then how much.</figcaption></figure><figure style="flex:0.4486 1 0%"><img class="cs-shot" src="img/send-2.webp" alt="Send, step 1: amount entered, Preview on" loading="lazy" width="716" height="1596"><figcaption>An amount in, and Preview turns on.</figcaption></figure><figure style="flex:0.4486 1 0%"><img class="cs-shot" src="img/send-3.webp" alt="Send, preview: recipient, amount, fee, total and a note, with the Send button" loading="lazy" width="716" height="1596"><figcaption><b>Preview</b>, then <b>commit</b>. Fee and total in view.</figcaption></figure><figure style="flex:0.4486 1 0%"><img class="cs-shot" src="img/send-4.webp" alt="Send, success sheet: the transaction has been processed" loading="lazy" width="716" height="1596"><figcaption><b>Outcome.</b> One Success sheet.</figcaption></figure></div><div class="cf-sp" style="flex:0.2500 1 0%"></div><div class="cf-grp"><figure style="flex:0.4483 1 0%"><img class="cs-shot" src="img/app-08.webp" alt="Trade, step 1: amount in bitcoin and naira, with Preview" loading="lazy" width="572" height="1276"><figcaption><b>Trade.</b> The same action screen,</figcaption></figure><figure style="flex:0.4483 1 0%"><img class="cs-shot" src="img/app-09.webp" alt="Trade, preview: selling, value, rate, fee and total, with the Sell button" loading="lazy" width="572" height="1276"><figcaption>and the same preview before the Sell tap.</figcaption></figure></div></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>The redesign came last, and took under a month.</h2><div><p>By then I knew the app and the people using it. I sketched every flow in 3 to 4 days, drew the 6 main flows in full to agree milestones with management and engineering, and designed the rest while the developers built the first batch.</p><p>Home lost its inner tabs and became one view: the balance, then the portfolio. Academy moved to the navigation bar. Every flow reused the same components, so engineering reused whole flows, not just parts. It shipped to every user.</p></div></div>
+<div class="cs-panel "><div class="cf-eq " style="--sum:2.5030;--gn:5;--hm:560px"><div class="cf-grp"><figure style="flex:0.4599 1 0%"><img class="cs-shot" src="img/home-2.webp" alt="The old Home: Portfolio, Referrals and Academy tabs over a price chart" loading="lazy" width="556" height="1209"><figcaption><b>Before.</b> Home, split by its own tabs.</figcaption></figure></div><div class="cf-sp" style="flex:0.2500 1 0%"></div><div class="cf-grp"><figure style="flex:0.4483 1 0%"><img class="cs-shot" src="img/app-01.webp" alt="The redesigned Home: balance, then the portfolio" loading="lazy" width="572" height="1276"><figcaption><b>After.</b> Balance, then portfolio.</figcaption></figure><figure style="flex:0.4483 1 0%"><img class="cs-shot" src="img/app-03.webp" alt="The redesigned Portfolio: total balance, chart and transactions" loading="lazy" width="572" height="1276"><figcaption><b>Portfolio.</b> The total, then every transaction.</figcaption></figure><figure style="flex:0.4483 1 0%"><img class="cs-shot" src="img/app-06.webp" alt="The redesigned Market: search, filters, owned assets first" loading="lazy" width="572" height="1276"><figcaption><b>Market.</b> What you own, first.</figcaption></figure><figure style="flex:0.4483 1 0%"><img class="cs-shot" src="img/app-07.webp" alt="The redesigned Bitcoin page: value, chart, Buy and Sell" loading="lazy" width="572" height="1276"><figcaption><b>Bitcoin.</b> Its value, then Buy and Sell.</figcaption></figure></div></div></div>
+</section>
+<section class="cs-last">
+<div class="cs-text"><h2>The fix was the order: the front door, the team, the parts, then the app.</h2><div><p>I moved the checks in Mara's signup to the moments they were needed, and most of the people it used to lose got in, for a far smaller bill. I gave the designers I inherited a structure for the week, unified the components into a library of our own, and only then redesigned the app, every flow on Send's shape. Once design ran on its rhythm, I took on engineering as interim lead, working through the lead developer, then customer support through its leads, and presented the roadmap and growth to the investors, led by Coinbase.</p><p>Each step of the old signup was defensible on its own. Together they broke the product.</p></div></div>
+</section>
+</main>
+<footer class="cs-foot"><a href="../">← All work</a><span>&copy; 2026 Cesar Garcia</span><a href="../cable-v4/">Cable →</a></footer>
+</div>
+<script>
+(function(){var s=[].slice.call(document.querySelectorAll('.cs-scr'));
+function lay(){s.forEach(function(e){var w=e.clientWidth;if(w)e.firstElementChild.style.transform='scale('+(w/parseFloat(e.getAttribute('data-w')))+')';});}
+lay();window.addEventListener('resize',lay);
+if(window.ResizeObserver){var r=new ResizeObserver(lay);s.forEach(function(e){r.observe(e);});}
+})();
+</script>
+</body></html>

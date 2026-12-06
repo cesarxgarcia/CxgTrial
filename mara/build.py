@@ -67,7 +67,7 @@ body = K.top(
     'a day tried to open an account, and its 27-screen signup asked for everything before they had seen the product. I '
     'moved KYC to the first transaction and biometrics to the first login, and cut the rest to email, details and PIN. '
     'Completion rose from 12% to 88%.',
-    [('Role', 'Head of Design and Product Owner'), ('Years', '2022–24'),
+    [('Role', 'Head of Design and Product Owner'), ('Time well spent', '1.3 years'),
      ('Product', 'Wallet'), ('Market', 'B2C, crypto and fiat'), ('Platform', 'iOS, Android')])
 body += kit.panel(kit.shot('img/hero.webp', 'The Mara wallet home screen on an iPhone and an Android phone beside the Mara logo',
                            w=2400, h=1200), 'mr-hero') + '\n'

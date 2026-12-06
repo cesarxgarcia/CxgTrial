@@ -49,7 +49,7 @@ top = K.top(
     'designer, reporting into engineering, and designed Audiences: a live map of UK demand that clients drove themselves. '
     'In testing, the accurate map gave London 90% of the view, so I rebalanced it with the Data team. Audiences passed its £1M '
     'first-year target in 91 days, and design grew into a 5-person department I hired and led.',
-    [('Role', 'Head of Product Design'), ('Years', '2016–19'),
+    [('Role', 'Head of Product Design'), ('Time well spent', '3.4 years'),
      ('Product', 'Audience data platform'), ('Market', 'B2B, data intelligence'), ('Platform', 'Web')])
 
 hero = kit.panel(s('product', 'Starcount Audiences full screen: a map of the South East coloured by audience score, with '

@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cable · Cesar Garcia</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="It worked. Nobody used it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@600&display=swap">
+<style>
+*,::before,::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+ul{list-style:none}
+
+/* ---- the page (new). Screens inside .cs-in are Figma layers and keep the Figma classes below. ---- */
+:root{--bg:#ffffff;--ink:#141413;--body:#4f4d49;--soft:#8c8a85;--rule:#dfddd8;--panel:#efeeeb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--ink:#f3f2ee;--body:#b9b6b0;--soft:#85827c;--rule:#2c2b29;--panel:#1d1c1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121211;--ink:#f3f2ee;--body:#b9b6b0;--soft:#85827c;--rule:#2c2b29;--panel:#1d1c1b;color-scheme:dark}
+body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.cs{max-width:1328px;margin:0 auto;padding-block:clamp(48px,9vw,120px) clamp(72px,10vw,140px);padding-left:max(clamp(20px,5vw,64px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,5vw,64px),env(safe-area-inset-right,0px))}
+.cs h1,.cs h2{font-family:"Inter Tight",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;color:var(--ink);text-wrap:balance}
+.cs h1{font-size:clamp(38px,6.4vw,88px);line-height:1.03;letter-spacing:-.022em;max-width:17ch}
+.cs-lede{margin-top:clamp(24px,3vw,40px);font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--ink)}
+.cs-facts{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;border-top:1px solid var(--rule)}
+.cs-facts div{padding-top:16px}
+.cs-facts dt{font-size:14px;color:var(--soft)}
+.cs-facts dd{margin-top:2px;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.cs-panel{margin-top:clamp(32px,5vw,64px);background:var(--panel);border-radius:6px;padding:clamp(24px,6vw,88px)}
+.cs-hero{padding-block:clamp(24px,4vw,56px) 0;display:flex;justify-content:center}
+.cs section{margin-top:clamp(88px,13vw,184px)}
+.cs-text{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(32px,6vw,96px);align-items:start}
+.cs-text h2{font-size:clamp(28px,3.5vw,48px);line-height:1.1;letter-spacing:-.018em;max-width:16ch}
+.cs-text div{max-width:52ch;padding-top:.35em}
+.cs-text p+p{margin-top:1em}
+/* a Figma layer at true size, scaled to its box by the script at the end */
+.cs-scr{position:relative;width:100%;margin-inline:auto;overflow:hidden}
+.cs-in{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--panel);text-align:left;line-height:1.5}
+.cs-row{display:grid;gap:clamp(20px,3vw,40px) clamp(16px,2.4vw,32px)}
+.cs-3{grid-template-columns:repeat(3,1fr);max-width:1020px;margin-inline:auto}
+.cs-4{grid-template-columns:repeat(4,1fr)}
+.cs-row figure{display:flex;flex-direction:column;min-width:0}
+.cs-end figure{justify-content:flex-end}
+.cs-row figcaption{margin-top:16px;font-size:14px;line-height:1.45;color:var(--body);max-width:30ch}
+.cs-end figcaption{min-height:5.8em}
+.cs-row figcaption b{font-weight:600;color:var(--ink)}
+.cs-3 figcaption b{margin-right:.5em;font-variant-numeric:tabular-nums}
+.cs-brief{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.cs-lists{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(24px,4vw,56px);align-items:start}
+.cs-list h3{font-size:14px;font-weight:400;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.cs-list li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.4;color:var(--ink)}
+.cs-last{padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule)}
+@media (max-width:860px){
+  .cs-text{grid-template-columns:1fr}
+  .cs-4{grid-template-columns:repeat(2,1fr)}
+  .cs-lists{grid-template-columns:1fr}
+  .cs-facts{grid-template-columns:repeat(2,1fr)}
+  .cs-facts div{padding-bottom:16px}
+}
+@media (max-width:600px){
+  .cs-brief{grid-template-columns:1fr}
+  .cs-brief .cs-scr{max-width:260px!important}
+  .cs-3{gap:12px}
+  .cs-3 figcaption{font-size:12px}
+}
+/* a light shadow under each screen (his call 2026-12-01): code sprites that know their corner radius, and pictures */
+.cs-sh{box-shadow:0 12px 30px rgba(0,0,0,.09),0 2px 6px rgba(0,0,0,.05)}
+.cs-shot{filter:drop-shadow(0 10px 20px rgba(0,0,0,.10)) drop-shadow(0 2px 4px rgba(0,0,0,.05))}
+/* plain images (screens that are pictures, not code) */
+.cs-shot{display:block;width:100%;height:auto;margin-inline:auto}
+.cs-2{grid-template-columns:repeat(2,1fr)}
+.cs-1{grid-template-columns:1fr}
+.cs-row figcaption.cs-wide{max-width:60ch}
+
+.cs-shot{border-radius:6px}
+.cs-1 figure picture,.cs-2 figure picture{display:block}
+.cs-1 figcaption{max-width:60ch}
+.cs-panel .cs-row+.cs-row{margin-top:clamp(40px,6vw,80px)}
+.cb-narrow{max-width:620px;margin-inline:auto}
+.cb-mid{max-width:900px;margin-inline:auto}   /* the 900px screen at its own size, its caption on its left edge */
+/* two desktop screens of different ratios (1.406 and 1.513): columns in that proportion, so the row is one height */
+@media (min-width:601px){.cb-eq{grid-template-columns:1.406fr 1.513fr}}
+/* facts as on Confirmo v14: columns as wide as their words, spread across the row */
+@media (min-width:901px){.cs .cs-facts{grid-template-columns:repeat(var(--nf),auto);justify-content:space-between}}
+.cb-nav{gap:clamp(24px,3vw,40px)}
+.cb-nav .cs-shot{border-radius:0}
+@media (max-width:600px){
+  .cs-2{grid-template-columns:1fr}
+  .cs-panel{margin-inline:-20px;border-radius:0;padding:24px 12px}
+  .cs-row figcaption{padding-inline:8px}
+  .cb-tall img{max-width:260px}
+  .cs .cs-facts{grid-template-columns:1fr}.cs .cs-facts div{padding-bottom:0}   /* one fact per line, as on Confirmo v14 */
+  .cs-end figcaption{min-height:0}   /* stacked: no reserved caption height */
+}
+.cs section{margin-top:clamp(96px,13.4vw,192px)}.cs section>.cs-panel,.cs section>.pf-trio{margin-top:clamp(48px,6.7vw,96px)}.cs-text p+p{margin-top:1.55em}.cs-row{column-gap:clamp(16px,3.4vw,48px)}@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/Geist-Variable.woff2) format('woff2')}@font-face{font-family:'Geist';font-style:italic;font-weight:100 900;font-display:block;src:url(fonts/Geist-Italic-Variable.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/GeistMono-Variable.woff2) format('woff2')}body,.cs h1,.cs h2,.cs h3,.cx-mark,.cx-links a,.cx-stats b{font-family:'Geist',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}.cs figcaption,.cs figcaption *{font-family:'Geist Mono',ui-monospace,monospace}
+.cs{padding-top:28px}
+.cx-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:clamp(48px,8vw,104px)}
+.cx-top a{color:var(--ink);text-decoration:none}
+.cx-id{display:flex;align-items:baseline;gap:12px}.cx-ver{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+.cx-mark{font:700 15px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.06em}
+.cx-links{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.cx-links a{font:700 11px/1 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);transition:color .15s}
+.cx-links a:hover{color:var(--ink)}
+.cs-foot{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--rule);padding-top:28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:16px;font-size:15px}
+.cs-foot a{color:var(--ink);text-decoration:none}
+.cs-foot a:last-child{text-align:right}
+.cs-foot span{font-size:13px;color:var(--soft)}
+/* facts: as many columns as the page has facts */
+.cs-facts{grid-template-columns:repeat(var(--nf,4),1fr);row-gap:24px}
+/* a row of headline numbers (optional) */
+.cx-stats{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(var(--ns,3),minmax(0,1fr));gap:24px 32px}
+.cx-stats b{display:block;font:600 clamp(32px,4vw,56px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.cx-stats span{display:block;margin-top:8px;font-size:14px;color:var(--body);max-width:24ch}
+/* lede at 2/3 of the column, ending where the home page's middle card ends (same formula as home .lead p) */
+.cs-lede{max-width:calc((200% - clamp(16px,2vw,24px)) / 3)}
+@media (max-width:860px){.cs-lede{max-width:none}}
+@media (max-width:600px){.cs-facts{grid-template-columns:1fr}.cx-links{gap:14px}.cx-links a{font-size:10px}.cx-stats{grid-template-columns:1fr 1fr}}
+@supports (color:color-mix(in srgb,red,blue)){
+:root{--bg:color-mix(in srgb,#2a63c4 3%,#ffffff);--panel:color-mix(in srgb,#2a63c4 7%,#efeeeb);--rule:color-mix(in srgb,#2a63c4 12%,#dfddd8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:color-mix(in srgb,#2a63c4 4%,#121211);--panel:color-mix(in srgb,#2a63c4 8%,#1d1c1b);--rule:color-mix(in srgb,#2a63c4 14%,#2c2b29)}}
+:root[data-theme="dark"]{--bg:color-mix(in srgb,#2a63c4 4%,#121211);--panel:color-mix(in srgb,#2a63c4 8%,#1d1c1b);--rule:color-mix(in srgb,#2a63c4 14%,#2c2b29)}
+:root[data-theme="light"]{--bg:color-mix(in srgb,#2a63c4 3%,#ffffff);--panel:color-mix(in srgb,#2a63c4 7%,#efeeeb);--rule:color-mix(in srgb,#2a63c4 12%,#dfddd8)}
+}
+</style>
+</head><body>
+<div class="cs">
+<header class="cx-top"><span class="cx-id"><a class="cx-mark" href="../">CXG</a><span class="cx-ver">v4 · 6 Dec 18:31</span></span><nav class="cx-links"><a href="https://www.cesarxgarcia.com/cv">CV</a><a href="https://www.linkedin.com/in/cesarxgarcia">LinkedIn</a><a href="https://github.com/cesarxgarcia">GitHub</a><a href="mailto:cesar@cesarxgarcia.com">Contact</a></nav></header>
+<main>
+<header class="cs-top">
+  <h1>It worked.<br>Nobody used it.</h1>
+  <p class="cs-lede">One screen, one feature, one pilot, no sales. Once I moved the product from reproducing steps to producing outcomes, the single feature grew into a suite of 10, and the pilot became Cable’s first paying client.</p>
+  <dl class="cs-facts" style="--nf:5"><div><dt>Role</dt><dd>Founding Designer</dd></div><div><dt>Time well spent</dt><dd>2.3 years</dd></div><div><dt>Product</dt><dd>Compliance platform</dd></div><div><dt>Market</dt><dd>B2B, financial crime</dd></div><div><dt>Platform</dt><dd>Web</dd></div></dl>
+</header>
+<div class="cs-panel "><div class="cs-row cs-1"><figure><img class="cs-shot" src="img/v2-v0.webp" alt="Cable v0.0: the single Paper Trail screen, trails as rows, one opened in place on its comments and a CSV of company IDs" loading="lazy" width="2160" height="1428"><figcaption><b>v0.0.</b> The whole product: one screen, each trail opening in place as a row.</figcaption></figure></div></div>
+<section class="">
+<div class="cs-text"><h2>The product was the manual process, reproduced in software. Nobody changes a habit for that.</h2><div><p>Cable automated how banks and fintechs prove their financial crime controls work. Specs came straight from users describing their day, so the team built each step faithfully and neglected the outcomes behind them. That asked people to change how they work for a marginal gain, a tough trade.</p><p>The most important work was happening inside an attachment. The account IDs under review arrived as a CSV in a comment, and the reviewing happened in there. The product was just how the file got delivered.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1"><figure><img class="cs-shot" src="img/blueprint.webp" alt="Dissecting v0.0: the v0 screen drawn as a blueprint, annotated with overly generous white space, two menu bars, content living inside the rows, and flows triggered too far apart" loading="lazy" width="1800" height="1160"><figcaption><b>My teardown.</b> 2 menu bars, content hidden inside rows, and 2 ways to close a trail, far apart.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>I moved the work out of the attachment and into the product.</h2><div><p>I audited the product and, with small moves engineering could afford, broke up the single screen first. I gave Paper Trails, the whole reason the product existed, a high level view of all trails. Each trail is a card associated with its state, a pattern users already knew.</p><p>Then I gave each trail a view of its own, and moved the account IDs out of the attachment and into a component of their own, one click to copy each. Same feature set, different value proposition: over 90% of users engaged with it, and it stayed the most used in the product.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-2 cs-end"><figure><img class="cs-shot" src="img/v2-v1-board.webp" alt="Cable v1.0: the Paper Trails home, trails as cards grouped into Needs Reviewing, In Progress and Closed" loading="lazy" width="2160" height="1428"><figcaption><b>All trails.</b> Each trail a card in its state.</figcaption></figure><figure><picture class="cb-tall"><source media="(max-width:600px)" srcset="img/v2-v1-list.webp" width="600" height="1128"><img class="cs-shot" src="img/v2-v1-trail.webp" alt="Cable v1.0: a single Paper Trail, its account IDs listed one per row with a copy button, beside the trail timeline" loading="lazy" width="2160" height="1428"></picture><figcaption><b>One trail.</b> Its account IDs, one click to copy each.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>I stopped asking users how they worked, and asked what they needed. One feature became 10.</h2><div><p>That first win got me talking to the users, mostly MLROs in small fincrime teams. They could describe the steps they already took, but not a product that didn’t exist yet. So I stopped asking how they did the work. I asked what outcome they needed, how they were getting there, and whether a better route existed.</p><p>I kept the workshops weekly with our pilot users, leaning on the 2 compliance experts on our team. It started with the card: supervisors spent their days assigning priority and owner, so both moved onto it, trivial to us, a big deal to them. Soon small tweaks to existing elements became full features. Nobody planned 10.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1 cb-narrow"><figure><img class="cs-shot" src="img/v2-card-pickers.webp" alt="A trail card gaining a priority picker and an owner picker, from the plain card to the finished one" loading="lazy" width="1120" height="973"><figcaption><b>Priority and owner, on the card.</b> Seen in how supervisors worked, confirmed in interviews.</figcaption></figure></div><div class="cs-row cs-1 cb-mid"><figure><img class="cs-shot" src="img/assurance.webp" alt="Assurance: every check against the bank’s controls, passed, failed or without data" loading="lazy" width="900" height="640"><figcaption><b>Assurance, one of the 10.</b> Every account and transaction tested, continuously.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>The banks asked for Cable inside Cable. I made it the same product with different data.</h2><div><p>The sponsor banks wanted Cable inside Cable: the same product pointed at the fintechs they oversee, so they could read those controls the way they read their own. Working out how that could exist was mine. In Oversight, Dashboard, Paper Trails and Assurance work exactly as they do outside it, so there was nothing new to learn and no second version to build.</p><p>One rule sat behind every decision: a bank must never mistake a fintech’s Paper Trail for its own. So the fintech’s logo sits beside the tabs and on every card.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-2 cs-end cb-eq"><figure><img class="cs-shot" src="img/v2-programs.webp" alt="Programs: the fintech programs a bank oversees, with their combined dashboard sliding over the list" loading="lazy" width="2160" height="1536"><figcaption><b>All programs.</b> The fintechs a bank oversees, their combined dashboard on top.</figcaption></figure><figure><img class="cs-shot" src="img/v2-oversight-2.webp" alt="Oversight in 2.0: one fintech’s Paper Trails board, its logo beside the tabs and on every card" loading="lazy" width="2160" height="1428"><figcaption><b>One fintech.</b> Its logo beside the tabs and on every card.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>Oversight broke the UI. That made the case for rebuilding it as one system.</h2><div><p>Every feature had grown its own way of doing things, and Oversight had stacked 4 headers on one screen. A full rebuild was a hard sell. Oversight pushed it through: the banks’ interest in it was rising. Engineering and I rebuilt the information architecture and the code beneath it.</p><p>I found the patterns doing the same job in different ways, kept the strongest of each, and extended it to cover every case. I folded the headers into a single bar that still told you which bank, which fintech and which feature you were in. Testing showed most people navigated with the browser’s back button, so the new navigation could be quieter.</p></div></div>
+<div class="cs-panel "><div class="cs-row cs-1 cb-nav"><figure><img class="cs-shot" src="img/v2-nav-2.webp" alt="Cable 2.0 Oversight: the top bar, the fintech with its tabs, the trail filters and the section heading, each layer tinted a different colour" loading="lazy" width="2474" height="544"><figcaption><b>2.0.</b> 4 headers stacked on one screen.</figcaption></figure><figure><img class="cs-shot" src="img/v2-nav-3.webp" alt="Cable 3.0 Oversight: one floating bar with the feature tabs and the fintech, then the trail filters" loading="lazy" width="2474" height="544"><figcaption><b>3.0.</b> Folded into a single floating bar.</figcaption></figure></div><div class="cs-row cs-1"><figure><img class="cs-shot" src="img/paper-trail-3.webp" alt="Cable 3.0: a PEP QA trail under review, every account listed with its review state, one opened on its QA questions" loading="lazy" width="1240" height="799" style="max-width:1040px"><figcaption><b>Paper Trail 3.0.</b> A review state on every ID, and a close button that waits for a comment.</figcaption></figure></div></div>
+</section>
+<section class="">
+<div class="cs-text"><h2>After 3.0, the free pilot became Cable’s first paying client.</h2><div><p>The suite was finished, solid and reliable, with the right amount of polish to be worth the price. Banks buy slowly, on trust, and on a return that outweighs the disruption of changing how people work. 3.0 cleared that bar. Tide, our pilot partner, converted first. Quaint Oak Bank, Griffin and Ramp followed.</p></div></div>
+</section>
+<section class="cs-last">
+<div class="cs-text"><h2>Working isn’t enough. It has to be worth switching to.</h2><div><p>I gave the one feature room, and the work a place to happen: the account IDs came out of an attachment and became the most used component in the product. I stopped asking for steps and designed for outcomes, and the single feature grew into a suite. When the banks wanted Cable inside Cable, I gave them the same product with different data, then rebuilt a bag of features as one system with engineering. The pilot paid, and more clients followed.</p><p>Cable worked from day one. What it lacked was a reason to switch.</p></div></div>
+</section>
+</main>
+<footer class="cs-foot"><a href="../">← All work</a><span>&copy; 2026 Cesar Garcia</span><a href="../starcount-v4/">Starcount →</a></footer>
+</div>
+<script>
+(function(){var s=[].slice.call(document.querySelectorAll('.cs-scr'));
+function lay(){s.forEach(function(e){var w=e.clientWidth;if(w)e.firstElementChild.style.transform='scale('+(w/parseFloat(e.getAttribute('data-w')))+')';});}
+lay();window.addEventListener('resize',lay);
+if(window.ResizeObserver){var r=new ResizeObserver(lay);s.forEach(function(e){r.observe(e);});}
+})();
+</script>
+</body></html>

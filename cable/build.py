@@ -32,7 +32,7 @@ body = K.top(
     'But it was one screen, one feature, one free pilot and no sales: it gave nobody a reason to change how they worked. '
     'As its only designer, I rebuilt it around outcomes. It grew into a suite of 10 features, '
     'and the pilot became Cable’s first paying client.',
-    [('Role', 'Founding Designer'), ('Years', '2020–22'),
+    [('Role', 'Founding Designer'), ('Time well spent', '2.3 years'),
      ('Product', 'Compliance platform'), ('Market', 'B2B, financial crime'), ('Platform', 'Web')])
 body += panel(kit.fig([
     (s('v2-v0', 'Cable v0.0: the single Paper Trail screen, trails as rows, one opened in place on its comments and a CSV of company IDs',

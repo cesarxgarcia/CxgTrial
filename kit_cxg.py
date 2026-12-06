@@ -57,10 +57,30 @@ def top(h1, lede, facts, stats_row=None):
     if stats_row: t = t.replace('<dl class="cs-facts"', stats(stats_row) + '\n  <dl class="cs-facts"', 1)
     return t
 
+# the v14 round (2026-12-06): each case's new version, and Confirmo v14's spacing for all of them (Calipso)
+CUR = {'confirmo': 'confirmo-v14', 'penfold': 'penfold-v5', 'mara': 'mara-v4', 'cable': 'cable-v4', 'starcount': 'starcount-v4'}
+V14_CSS = ('.cs section{margin-top:clamp(96px,13.4vw,192px)}'
+           '.cs section>.cs-panel,.cs section>.pf-trio{margin-top:clamp(48px,6.7vw,96px)}'
+           '.cs-text p+p{margin-top:1.55em}.cs-row{column-gap:clamp(16px,3.4vw,48px)}')
+
+GEIST_CSS = ("@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/Geist-Variable.woff2) format('woff2')}"
+             "@font-face{font-family:'Geist';font-style:italic;font-weight:100 900;font-display:block;src:url(fonts/Geist-Italic-Variable.woff2) format('woff2')}"
+             "@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/GeistMono-Variable.woff2) format('woff2')}"
+             "body,.cs h1,.cs h2,.cs h3,.cx-mark,.cx-links a,.cx-stats b{font-family:'Geist',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}"
+             ".cs figcaption,.cs figcaption *{font-family:'Geist Mono',ui-monospace,monospace}")
+
 def write_case(slug, title, body, desc='', tint=None, css_extra='', css_before='', head_extra='', tail_extra=''):
     """writes CxgCases/<slug>/index.html: cxg header, the case body, footer with All work and the next case.
     head_extra goes in <head> (e.g. a stylesheet a live prototype needs); tail_extra before </body> (its scripts)."""
-    i = [s for s, _ in ORDER].index(slug); nslug, nname = ORDER[(i + 1) % len(ORDER)]
+    new = slug in CUR.values()   # the v14-style round (his call 2026-12-06): next links go to the new versions, with the v14 air
+    order = [(CUR.get(s, s), n) for s, n in ORDER] if new else ORDER
+    i = [s for s, _ in order].index(slug); nslug, nname = order[(i + 1) % len(order)]
+    if new:   # v14 round: the air, and Confirmo v14's type (Geist, captions in Geist Mono), fonts copied beside the page
+        css_extra = css_extra + V14_CSS + GEIST_CSS
+        import shutil; fd = os.path.join(ROOT, slug, 'fonts'); os.makedirs(fd, exist_ok=True)
+        for f in ('Geist-Variable.woff2', 'Geist-Italic-Variable.woff2', 'GeistMono-Variable.woff2'):
+            src = os.path.join(ROOT, 'confirmo-v14', 'fonts', f)
+            if os.path.abspath(src) != os.path.abspath(os.path.join(fd, f)): shutil.copy(src, fd)
     page = ('<div class="cs">\n' + header() + '<main>\n' + body + '</main>\n'
             f'<footer class="cs-foot"><a href="../">← All work</a><span>&copy; 2026 Cesar Garcia</span><a href="../{nslug}/">{nname} →</a></footer>\n</div>\n')
     head = (f'<title>{title}</title>\n<meta name="robots" content="noindex">\n<meta name="description" content="{kit.esc(desc)}">\n' + kit.FONTS

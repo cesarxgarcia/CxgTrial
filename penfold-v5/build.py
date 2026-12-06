@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""Penfold case, cxg v2 (Clarus design via kit_cxg). Sources and conflicts: _work/intake.md; every screen and its verdict:
+_work/screens.md. Screens: v1's 3x captures of the live page (_work/cap.py + _work/prep.py) and, new in v2, the 2024 Figma
+page's 33-step map, component map and transaction screens (_work/v2/prep2.py). The 2 ID diagrams and the App Store reviews
+carousel are live HTML.
+Run: python3 penfold/build.py"""
+import json, sys; sys.path.insert(0, '/Users/cgair/Claude/CxgCases'); import kit_cxg as K
+kit = K.kit
+K.VERSION = 'v5'
+SZ = json.load(open('/Users/cgair/Claude/CxgCases/penfold/_work/sizes.json'))
+
+def s(name, alt, maxw=None):
+    w, h = SZ[name]; return kit.shot(f'img/{name}.webp', alt, maxw=maxw, w=w, h=h)
+def duo(name, alt, cls='', small=None):
+    """a picture with a light and a dark version (white paper in light, black paper in dark); small = a detail of it for phones"""
+    w, h = SZ[name + '-lt']; src = ''
+    if small:
+        sw, sh = SZ[small + '-lt']
+        src = (f'<source media="(max-width:600px) and (prefers-color-scheme: dark)" srcset="img/{small}-dk.webp" width="{sw}" height="{sh}">'
+               f'<source media="(max-width:600px)" srcset="img/{small}-lt.webp" width="{sw}" height="{sh}">')
+    return (f'<picture>{src}<source media="(prefers-color-scheme: dark)" srcset="img/{name}-dk.webp" width="{w}" height="{h}">'
+            f'<img class="cs-shot pf-flat {cls}" src="img/{name}-lt.webp" alt="{kit.esc(alt)}" loading="lazy" width="{w}" height="{h}"></picture>')
+def pic(name, alt, small):
+    """a wide picture that becomes a readable detail on a phone"""
+    sw, sh = SZ[small]
+    return f'<picture><source media="(max-width:600px)" srcset="img/{small}.webp" width="{sw}" height="{sh}">' + s(name, alt) + '</picture>'
+def row(names, cls, alts):
+    """screens with no captions (the hero)"""
+    return f'<div class="cs-row {cls}">' + ''.join(f'<figure>{s(n, a)}</figure>' for n, a in zip(names, alts)) + '</div>'
+
+# ---- top
+body = K.top(
+    'Pensions took days.<br>I made ours instant.<br>Then I found who wanted&nbsp;one.',
+    'I joined Penfold as first hire and took its product live in 7 days. Then I made creating a pension instant, when it took '
+    'up to 6 days, and moved our target to people who already had a pension. In less than a year, we iterated our way into 3,000 savers and £4M under management.',
+    [('Role', 'Founding Designer'), ('Time well spent', '1 year'), ('Product', 'Pension app'),
+     ('Market', 'B2C, private pensions'), ('Platform', 'Responsive web')])
+body += kit.panel(row(['hero-1', 'hero-2', 'tx-2'], 'cs-3 pf-hero', [
+    'Penfold dashboard: the yearly goal ring, with contributions paused',
+    'Penfold saving: monthly amount, payment day, growth chart and debit details',
+    'Penfold transactions: payments in, tax bonuses, a combined pension and referrals'])) + '\n'
+
+def phones(items, cls='cs-3'):
+    return kit.panel(kit.fig([(s(n, a), c) for n, a, c in items], cls))
+
+# ---- the design system: a sample board of the real components, exported from the Penfold Figma file (_work/ds/prep_ds.py)
+def dsi(i, alt, k=1.4):
+    """one component at k times its size in the product (the export is 3 to 6 times that)"""
+    w, h, sc = SZ[f'ds-{i:02d}']
+    return (f'<img class="ds-i" src="img/ds-{i:02d}.webp" alt="{kit.esc(alt)}" loading="lazy" width="{w}" height="{h}" '
+            f'style="width:{round(w / sc * k)}px">')
+def dsg(label, *items, cls=''):
+    return f'<div class="ds-g {cls}"><p class="ds-l">{label}</p><div class="ds-row">' + ''.join(items) + '</div></div>'
+DS = ('<div class="cs-panel ds">'
+      + dsg('Buttons', dsi(0, 'Primary button: Nominate'), dsi(2, 'Secondary button: Level 1'), dsi(1, 'Disabled button: Combine'),
+            dsi(3, 'Disabled button: Request'), dsi(4, 'Module button with its label: Growth profile, Basic 1'),
+            dsi(5, 'Round module button with a shadow', 1.0), dsi(12, 'Round help button', 1.0), dsi(6, 'Menu button'), dsi(7, 'Back button'), cls='ds-btn')
+      + dsg('Fields and controls', dsi(8, 'Dropdown field: Legal guardian'), dsi(9, 'Text field, filled: John Smith'),
+            dsi(10, 'Text field, empty, with a placeholder'), dsi(13, 'Checkbox, ticked'), dsi(14, 'Info icon'), dsi(15, 'Success tick'))
+      + dsg('Icons: actions, and transaction types on and off', *[dsi(i, a, 1.0) for i, a in [
+            (16, 'Combine'), (17, 'Top up'), (18, 'Share')]], *[dsi(i, a) for i, a in [
+            (19, 'Paid in'), (20, 'Tax bonus'), (21, 'Combine'), (22, 'Referral'),
+            (23, 'Paid in, off'), (24, 'Tax bonus, off'), (25, 'Combine, off'), (26, 'Referral, off')]])
+      + '<div class="ds-split">'
+      + dsg('Transaction line: 4 types, a total and a filter', *[dsi(i, a, 1.2) for i, a in [
+            (28, 'Paid in, completed, £2,001'), (29, 'Tax bonus, completed, £46'), (30, 'Combine from Funding Circle, completed, £5,123'),
+            (31, 'Referral from John Smith, completed, £30'), (32, 'Total, yearly, £23,392'), (33, 'Filter row: the 4 types, off')]], cls='ds-col')
+      + dsg('Goal ring', dsi(27, 'Donut: paid in £1,350 of a yearly goal of £1,600, Jul 2019 to Apr 2020', 1.2), cls='ds-col')
+      + '</div>'
+      + dsg('Transaction line: states, and opened', *[dsi(i, a, 1.1) for i, a in [
+            (34, 'Paid in, expected 01-02-2020'), (35, 'Combine, needs action'), (37, 'Combine, processing'), (36, 'Referral, expired')]],
+            '<span class="ds-br"></span>', *[dsi(i, a, 1.2) for i, a in [
+            (38, 'Paid in, opened: payment details and fund'), (39, 'Combine, opened: request details'),
+            (40, 'Referral, opened and expired, with Refer again')]], cls='ds-top')
+      + dsg('One header, mobile and desktop', dsi(41, 'Module header on mobile: Back, Beneficiary', 1.0),
+            dsi(42, 'The same module header on desktop: logo, Beneficiary, Back', 1.0), cls='ds-wide')
+      + dsg('Navigation', dsi(43, 'Mobile dashboard bar: pot, gain or loss, menu', 1.0), dsi(44, 'Menu row: Transactions', 1.4))
+      + '</div>')
+
+
+# ---- the wait, drawn (his idea, 2026-12-03; minimal from v4.10): the same screens, nothing else. Before, signup waits on
+# "your pension is being created" for up to 6 days. After, signup goes straight to the pension. (Cloud + smoke: v4.9-penfold.)
+def pw_phone(name, alt):
+    return f'<figure class="pw-ph">{s(name, alt)}</figure>'
+WAIT = ('<div class="cs-panel pf-wait">'
+        '<p class="pw-l">Before</p><div class="pw-flow">'
+        + pw_phone('shipped-1', 'Signup: email and password')
+        + '<span class="pw-gap"></span>'
+        + '<figure class="pw-ph">' + s('complete-3', 'Onboarding complete: your pension is being created, our partners may take up to 6 days') + '<figcaption>Up to 6 days</figcaption></figure>'
+        + '<span class="pw-gap"></span>'
+        + pw_phone('shipped-5', 'The dashboard: the pension, with the next payment set')
+        + '</div>'
+        '<p class="pw-l">After</p><div class="pw-flow">'
+        + pw_phone('shipped-1', 'Signup: email and password')
+        + '<span class="pw-gap pw-now"><b>Instant</b></span>'
+        + pw_phone('shipped-5', 'The dashboard: the pension, there at once')
+        + '</div></div>')
+
+# ---- 1. live in 7 days
+body += kit.section(
+    kit.block('The first version had 7 days and one bar: shippable.',
+              'I joined Penfold, a UK pension you open on your phone or computer, 7 days from a funding deadline '
+              'that needed a live product with real customers. There was a proof of concept, and I knew nothing about pensions. '
+              'Day 1, I read its code. Day 4, it went to our developer. Day 7, we were live.',
+              'Engineering was leaning on the same source code as me, and to avoid adding to their own tight deadline, I made the '
+              'call to keep the flow as close to the proof of concept as possible. It shipped clunky: 10 pages, 33 steps, more '
+              'than 15 minutes to finish. Funding was secured.'))
+
+# ---- the 2 onboardings, as cover flow: the same time for each, so the modular one flips slower and counts lower
+A_STEPS = [6, 2, 1, 7, 5, 4, 4, 2, 1, 1]      # steps per page of the first flow (the live page's data-steps): 33 in all
+A_ALT = ['The 3 things to know about pensions', 'Sign up: name, phone, email and password', 'Know the amount, or get help',
+         'The savings calculator', 'Plan, risk level and risks', 'The full sign-up form', 'Documents to agree to',
+         'Monthly payment: amount and day', 'Standing order details', 'Done']
+B_ALT = ['Module 1: how much to save', 'Module 2: how to invest it', 'Module 3: personal details', 'Module 4: the Direct Debit', 'Done']
+def flow_lane(key, label, n, alts, steps=None):
+    cards = ''.join(f'<figure class="cf-card"><img src="img/onb-{key}-{i+1:02d}.webp" alt="{kit.esc(a)}" loading="lazy" '
+                    f'width="{SZ[f"onb-{key}-{i+1:02d}"][0]}" height="{SZ[f"onb-{key}-{i+1:02d}"][1]}"></figure>'
+                    for i, a in enumerate(alts))
+    cum = ','.join(str(sum(steps[:i + 1])) for i in range(n)) if steps else ''
+    cnt = (f'<span><b class="cf-n" data-of="{n}">01</b> of {n} pages</span>'
+           + (f'<span><b class="cf-s" data-cum="{cum}">{steps[0]:02d}</b> of {sum(steps)} steps</span>' if steps else ''))
+    return (f'<div class="cf-lane" data-n="{n}"><p class="cf-l">{label}</p><div class="cf-stage">{cards}</div>'
+            f'<p class="cf-count">{cnt}</p></div>')
+FLOW = ('<div class="cs-panel pf-flow" aria-label="The first onboarding, 10 pages and 33 steps, against the modular one, 5 pages">'
+        + flow_lane('a', 'The first version', 10, A_ALT, A_STEPS) + flow_lane('b', 'Modules', 5, B_ALT) + '</div>')
+
+# ---- 2. all or nothing
+body += kit.section(
+    kit.block('Onboarding was all or nothing, so I split the account from the&nbsp;pension.',
+              'Then I cut steps and put related questions together, for a small gain. The bigger leak was the shape: we asked for '
+              'things people didn’t have on them, so they left. Most never came back, and those who did wouldn’t start again '
+              'from step 1.',
+              'Modules were the fix, but onboarding had to end in a pension, and a pension needed every answer. So I worked with our '
+              'developer to split the two: an email and a password opened the account, and the rest came in modules you could '
+              'finish at your convenience. 10 pages became 5. Finish them, and you had a pension. Almost.'),
+    FLOW)
+
+# ---- 3. the email
+body += kit.section(
+    kit.block('Modules and mobile tripled signups. Their email let me ask the rest&nbsp;why.',
+              'More people started, more finished, and more came back to finish. Mobile came next, and one developer '
+              'meant one platform. But the components were nearly identical, so with a few tweaks I made a mobile flow that gave '
+              'us the desktop one for free: one set, built once. It halved the engineering load and let us ship daily. Together, '
+              'modules and mobile took signups from about 30 to 100 a month.',
+              'An account that started with an email also meant I could reach the people who stopped, with a referral bonus if they '
+              'finished, and paid interviews to ask why they hadn’t. They told me that finishing didn’t give you a pension. That '
+              'took days.'),
+    kit.panel(kit.fig([
+        (s('duo-dashboard', 'The Penfold dashboard on desktop and on mobile: the yearly goal ring, fund, next payment, Combine, '
+           'Top up and Referral'),
+         '<b>One set of components.</b> The same dashboard on desktop and on mobile.'),
+    ], 'cs-1 pf-duo')),
+    phones([('shipped-1', 'Sign up for free: email and password', '<b>Sign up.</b> An email and a password, nothing else.'),
+            ('shipped-2', 'Welcome: 3 steps, investment fund first, 25% complete', '<b>Welcome.</b> 3 modules, 25% done.'),
+            ('shipped-4', 'Welcome: personal information complete, payment details left, 75% complete',
+             '<b>Back again.</b> 1 module left, 75% done.')]))
+
+# ---- 4. the wait: provisional IDs
+body += kit.section(
+    kit.block('The biggest lever: the pension still took up to 6 days, and the moment to pay&nbsp;in&nbsp;passed.',
+              'Most people wanted to pay in right as they finished, but nobody could until the pension existed. The wait was '
+              '3 partners in a row, each waiting on an ID from the one before. So I asked what an engineer asks: what happens '
+              'if an ID is wrong? Nothing, as long as it’s right before the saver retires.',
+              'It got me thinking: if we sent all 3 partners provisional IDs at once, tracked them, and replaced each with the '
+              'real one as it arrived, we’d have instant pensions. Our engineers built it in half a day. Now the pension '
+              'existed the moment signup ended, and fewer than 10% left without paying in.'),
+    WAIT)
+
+# ---- 6. the new target
+body += kit.section(
+    kit.block('Signups stalled at 100 a month, so I&nbsp;went after people who already had a pension.',
+              'People who signed up were paying in, but not enough were signing up. For months we tried to teach people without a '
+              'pension why they needed one, and brought in a marketing expert. Nothing landed. They simply didn’t care.',
+              'So I suggested we target those who’d proven they cared, by already having a pension, often several. The '
+              'best way to reach someone without a pension is a friend who has one. Winning them meant beating other providers on '
+              'product, and the product was ready: Combine, which moves an old pension into Penfold, had been there from the '
+              'start. We were already redesigning the website, so I rewrote it, and the ads, around Combine.'))
+
+# ---- 7. Combine
+body += kit.section(
+    kit.block('Most new users came to move a pension, not start one. Combine became the flagship&nbsp;overnight.',
+              'The new targeting jolted Combine to the top of my priority list. Any minor improvement now had a disproportionate '
+              'effect on our growth, so we shipped every little refinement as it was ready, some days more than once. The old '
+              'provider’s address added friction that showed on analytics at once, so we created an exhaustive list of providers '
+              'and their addresses: a dropdown to pick from, and no address to type. '
+              'Signups grew from about 100 to 600 a month, and each one arrived with a pot.'),
+    phones([
+        ('combine-1', 'Combine, first version: employer, provider, policy number and amount, all optional',
+         '<b>Bare minimum.</b> There from the start, not prioritized for months.'),
+        ('combine-3', 'Combine: provider picked from a dropdown, no address',
+         '<b>Address gone.</b> Pick the provider from a list.'),
+        ('combine-5', 'Combine: employer, provider, scheme number and amount, with help buttons',
+         '<b>Employer back.</b> People named each pot as they combined several.'),
+        ('wall-06', 'Combine: success, with Combine another and Dismiss', '<b>Combine another.</b> The next pot, without starting over.'),
+    ], 'cs-4'))
+
+
+# the climb, the Confirmo way: signups a month at each move (SETTLED: 30 → 100 → 600; timeline SETTLED 2026-09-29)
+# Time runs from June 2019 (0) to the end of May 2020 (12), in months. Rates are the record's: about 30 a month in week 1, about
+# 100 from week 2 (modules and mobile), about 600 from month 6 (the new target and Combine). Year one: 3,000 savers, £4M.
+VMAX = 900
+def X(m): return round(m / 12 * 100, 2)
+def Y(v): return round(v / VMAX * 100, 2)
+STEP = [(0, 30), (0.25, 100), (6, 600), (12, 600)]
+def sx(m): return m / 12 * 1200
+def sy(v): return 600 - v / VMAX * 600
+_d = f'M0,{sy(30)}H{sx(0.25)}V{sy(100)}H{sx(6)}V{sy(600)}H1200'
+CL_SVG = (f'<svg class="pc-svg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">'
+          f'<defs><linearGradient id="pcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5081" stop-opacity=".55"/>'
+          f'<stop offset="1" stop-color="#ff5081" stop-opacity=".04"/></linearGradient></defs>'
+          f'<path class="pc-area" d="{_d}V600H0Z" fill="url(#pcg)"/><path class="pc-line" d="{_d}" vector-effect="non-scaling-stroke"/></svg>')
+MOVES = [  # (month, value, label line 1, line 2, placement)
+    (0, 30, 'Week 1', 'Live, at ~30', 'u3'),
+    (0.25, 100, 'Week 2', 'Modules and mobile', 'u1'),
+    (2, 100, 'Month 2', 'Provisional IDs', 'u2'),
+    (6, 600, 'Month 6', 'The new target, and Combine', 'l'),
+    (10, 600, 'April 2020', 'In both app stores', 'u1'),
+]
+def mv(n, m, v, a, b, cls):
+    return (f'<div class="pc-m {cls}" style="left:{X(m)}%;bottom:{Y(v)}%"><i>{n}</i>'
+            f'<p><b>{a}</b>{b}</p></div>')
+RATES = [(3.4, 100, '~100'), (8, 600, '~600')]
+TICKS = [(0, 'Jun 2019'), (3, 'Sep'), (6, 'Dec'), (9, 'Mar'), (12, 'May 2020')]
+CLIMB = ('<div class="pf-climb" role="img" aria-label="New signups a month, approximate, June 2019 to May 2020. Week 1, live: about 30. '
+         'Week 2, modules and mobile: about 100. Month 2, provisional IDs: still about 100. Month 6, the new target and Combine: '
+         'about 600. April 2020: in both app stores. Year one: 3,000 savers and £4M under management.">'
+         '<p class="pc-end"><span>Year one</span>3,000 savers<br>£4M under management</p>'
+         '<div class="pc-plot">' + CL_SVG
+         + ''.join(f'<span class="pc-v" style="left:{X(m)}%;bottom:{Y(v)}%">{t}</span>' for m, v, t in RATES)
+         + ''.join(mv(n + 1, *x) for n, x in enumerate(MOVES)) + '</div>'
+         '<div class="pc-x">' + ''.join(f'<span style="left:{X(m)}%">{t}</span>' for m, t in TICKS) + '</div>'
+         '<ol class="pc-leg">' + ''.join(f'<li><b>{a}</b> {b}</li>' for m, v, a, b, c in MOVES) + '</ol>'
+         '<p class="pf-ckey">New signups a month, approximate</p></div>')
+
+# ---- the result (v14 round: its own section, the chart as its panel; the App Store reviews are folded into the block)
+body += kit.section(
+    kit.block('Year one closed at 3,000 savers and £4M under management.',
+              'New signups went from about 30 a month to 100 in week 2, with modules and mobile, and stayed there until month 6, '
+              'when the new target and Combine took them to about 600.',
+              'Along the way I suggested we become an app, because people see an app very differently from a website. We wrapped the '
+              'site and published it, and by April 2020 Penfold was in both app stores. Its 12 App Store reviews from April to '
+              'June 2020 were all five stars. One read: “Setting up my pension with Penfold took me 5mins.”'),
+    kit.panel(CLIMB, cls='pf-bare'))
+
+# ---- the close: a recap, type-led (v14 round)
+body += kit.section(
+    kit.block('We built it for people who didn’t care. The ones who did found it&nbsp;ready.',
+              'I took a proof of concept live in a week, then rebuilt its onboarding into parts people could finish in their own '
+              'time. One set of components served every platform and let us ship daily. Provisional IDs gave people a pension the '
+              'moment signup ended, and they paid in right there. All of it was built while few were coming. Then I moved our '
+              'target to people who already had a pension, they brought theirs with them, and growth finally caught up with the product.',
+              'The moves that mattered most had no pixels. Each one was my call.'), cls='cs-last')
+
+
+TINT = '#ff5081'      # Penfold's pink: its buttons (Sign up, Save, Combine, Create account) and the yearly-goal ring
+CSS = """
+.pf-hero{max-width:900px}
+.cs-5{grid-template-columns:repeat(5,1fr)}
+.pf-two{grid-template-columns:repeat(2,1fr);max-width:680px}
+.cs-row figcaption b,.cs-3 figcaption b{margin-right:0}
+.pf-wide figcaption{max-width:60ch}
+.pf-wide figure+figure{margin-top:clamp(24px,4vw,56px)}
+.pf-tight{margin-top:16px}
+/* paper pictures (sketches, the Estimate montage): no shadow; white paper sinks into the panel in light, black in dark */
+.cs-shot.pf-flat{filter:none;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.cs-shot.pf-flat{mix-blend-mode:screen}}
+/* the design-system board: real components on the product's white, in light and dark */
+.cs-panel.ds{background:#fff;color:#1d3557;padding:clamp(24px,4.5vw,64px);display:grid;gap:clamp(28px,3.5vw,48px)}
+.ds-l{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:#7a8597;margin:0 0 14px}
+.ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.ds-i{display:block;height:auto;max-width:100%;filter:none;box-shadow:none}
+.ds-split{display:grid;grid-template-columns:auto auto;gap:clamp(28px,4vw,64px);justify-content:start}
+.ds-col .ds-row{flex-direction:column;align-items:flex-start;gap:10px}
+.ds-wide .ds-row{flex-direction:column;align-items:flex-start}
+.ds-top .ds-row{align-items:flex-start}
+.ds-br{flex-basis:100%;height:0}
+@media (max-width:760px){.ds-split{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .ds-row{gap:12px 14px}
+  .ds-btn .ds-i{max-width:44%}
+  .ds-top .ds-i:nth-child(n+6):not(:last-child){display:none}
+}
+/* the wait, drawn: the same screens, two rows, one hairline each */
+.cs-panel.pf-wait{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(40px,6vw,80px) clamp(16px,4vw,56px);padding:clamp(24px,6vw,88px)}
+.pw-l{margin:0;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
+.pw-flow{display:grid;grid-template-columns:minmax(0,180px) minmax(24px,1fr) minmax(0,180px) minmax(24px,1fr) minmax(0,180px);align-items:center;max-width:820px}
+.pw-ph{position:relative;margin:0}
+.pw-ph figcaption{position:absolute;left:0;right:0;top:calc(100% + 14px);text-align:center;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
+.pw-gap{position:relative;height:1px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.pw-now{grid-column:span 3;background:var(--tint,#ff5081);display:flex;justify-content:center}
+.pw-now b{position:absolute;top:14px;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--tint,#ff5081)}
+@media (max-width:600px){
+  .cs-panel.pf-wait{grid-template-columns:1fr;gap:12px;row-gap:12px}
+  .pw-l:not(:first-child){margin-top:36px}
+  .pw-flow{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr)}
+  .pw-ph figcaption,.pw-now b{font-size:11px}
+}
+/* the climb, all of year one: the Confirmo chart look on a time axis (gridlines every 100 that fade at the edges, a baseline,
+   quiet mono labels), the moves as dots on the line, year one as the finish */
+.pf-climb{--acc:#ff5081;--H:clamp(230px,30vw,400px);position:relative;max-width:1000px;margin:0 auto;padding-top:clamp(8px,2vw,24px)}
+.pc-plot{position:relative;height:var(--H)}
+.pc-plot::before{content:"";position:absolute;left:-4%;right:-4%;top:0;bottom:0;pointer-events:none;
+  background:repeating-linear-gradient(to top,transparent 0 calc(var(--H) * 100 / 900 - 1px),color-mix(in srgb,var(--ink) 8%,transparent) calc(var(--H) * 100 / 900 - 1px) calc(var(--H) * 100 / 900));
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.pc-plot::after{content:"";position:absolute;left:-7%;right:-7%;bottom:0;height:1px;background:color-mix(in srgb,var(--ink) 45%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.pc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pc-line{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}
+.pc-v{position:absolute;transform:translate(-50%,-10px);font:600 clamp(12px,1.3vw,15px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);white-space:nowrap}
+.pc-m{position:absolute;width:0;height:0;z-index:2}
+.pc-m i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--acc);box-sizing:border-box;font-size:0;font-style:normal}
+.pc-m p{position:absolute;white-space:nowrap;font:500 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+.pc-m p b{display:block;font-weight:600;color:var(--ink)}
+.pc-m p::before{content:"";position:absolute;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.pc-m.u1 p{left:-6px;bottom:22px}.pc-m.u1 p::before{left:5px;top:100%;width:1px;height:14px}
+.pc-m.u2 p{left:-6px;bottom:82px}.pc-m.u2 p::before{left:5px;top:100%;width:1px;height:74px}
+.pc-m.u3 p{left:-6px;bottom:calc(var(--H) * 70 / 900 + 64px)}.pc-m.u3 p::before{left:5px;top:100%;width:1px;height:calc(var(--H) * 70 / 900 + 56px)}
+.pc-leg{display:none}
+.pc-m.l p{right:16px;top:calc(var(--H) * .22);text-align:right}
+.pc-x{position:relative;height:28px;margin-top:10px}
+.pc-x span{position:absolute;transform:translateX(-50%);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft);white-space:nowrap}
+.pc-x span:first-child{transform:none}.pc-x span:last-child{transform:translateX(-100%)}
+.pc-end{text-align:right;margin-bottom:clamp(-60px,-4vw,-24px);position:relative;z-index:3;font:600 clamp(26px,3.6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.pc-end span{display:block;margin-bottom:10px;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;color:var(--soft)}
+.pf-ckey{text-align:center;margin-top:clamp(18px,2.5vw,32px);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
+.cs-panel.pf-bare{background:transparent;padding:clamp(24px,4vw,56px) 0 0}
+@media (max-width:600px){
+  .pc-x span{font-size:10px}
+  .pc-m p{display:none}
+  .pc-m i{left:-9px;top:-9px;width:18px;height:18px;display:grid;place-items:center;font:600 10px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
+  .pc-leg{display:grid;gap:6px;margin:18px 0 0;padding:0;list-style:none;counter-reset:l;font:500 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+  .pc-leg li{counter-increment:l}.pc-leg li::before{content:counter(l) "  ";font-weight:600;color:var(--acc)}
+  .pc-leg b{color:var(--ink)}
+  .pc-end{font-size:24px;margin-bottom:-8px}
+  .pc-plot::after{left:-18px;right:-18px}
+}
+/* the 2 onboardings as cover flow: one lane plays while the other waits in grey */
+.cs-panel.pf-flow{display:grid;gap:clamp(28px,4vw,56px);padding:clamp(24px,6vw,88px) 0;overflow:hidden}
+.cf-lane{--cw:clamp(150px,22vw,290px);--gap:clamp(18px,2.6vw,34px);transition:opacity .5s,filter .5s}
+.cf-lane.wait{opacity:.32;filter:grayscale(1)}
+.cf-l{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft);text-align:center;margin-bottom:clamp(14px,2vw,24px)}
+.cf-stage{position:relative;height:calc(var(--cw) * 1.12);perspective:1100px;transform-style:preserve-3d}
+.cf-card{position:absolute;left:50%;top:0;width:var(--cw);aspect-ratio:1/1.12;margin:0 0 0 calc(var(--cw) / -2);border-radius:10px;overflow:hidden;
+  background:#fff;box-shadow:0 1px 2px rgba(16,21,25,.08),0 8px 24px rgba(16,21,25,.08);transition:transform .7s cubic-bezier(.3,.7,.2,1);backface-visibility:hidden}
+.cf-card img{display:block;width:100%;height:auto}
+.cf-count{display:flex;justify-content:center;gap:clamp(18px,3vw,40px);margin-top:clamp(16px,2.2vw,28px);font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--body)}
+.cf-count b{font:600 clamp(22px,2.4vw,32px)/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.pf-duo figure{max-width:900px;margin-inline:auto}
+@media (max-width:860px){
+  .cs-5{grid-template-columns:repeat(3,1fr)}
+}
+/* as Confirmo v14: the facts as wide as their words, spread across the row; one per line on a phone */
+@media (min-width:901px){.cs .cs-facts{grid-template-columns:repeat(var(--nf),auto);justify-content:space-between}}
+@media (max-width:600px){.cs .cs-facts{grid-template-columns:1fr}.cs .cs-facts div{padding-bottom:0}}
+/* as Confirmo v14: labels and numbers in Geist Mono, the chart's headline in Geist (the kit sets the rest) */
+.pw-l,.pw-now b,.cf-l,.cf-count,.cf-count b,.pc-v,.pc-m p,.pc-m i,.pc-x span,.pc-end span,.pc-leg,.pf-ckey,.ds-l{font-family:'Geist Mono',ui-monospace,monospace}
+.pc-end{font-family:'Geist',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+@media (max-width:600px){
+  .cs-5,.cs-4{gap:12px}
+  .cs-4 figcaption{font-size:13px}
+  .pf-combine{grid-template-columns:repeat(2,1fr)}
+  .cs-5 figcaption{font-size:12px}
+  .cs-2{grid-template-columns:1fr}
+}
+"""
+TAIL = """<script>
+(function(){
+  var lanes=[].slice.call(document.querySelectorAll('.pf-flow .cf-lane')); if(!lanes.length) return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, T=8000, HOLD=1800;
+  function pad(n){return (n<10?'0':'')+n}
+  function show(l,i){
+    var cards=l.querySelectorAll('.cf-card'), cw=cards[0].offsetWidth, g=parseFloat(getComputedStyle(l).getPropertyValue('--gap'))||24;
+    for(var k=0;k<cards.length;k++){var d=k-i, a=Math.abs(d), x=d===0?0:Math.sign(d)*(cw*.62+(a-1)*g);
+      cards[k].style.transform=d===0?'translateZ(0)':'translateX('+x+'px) translateZ('+(-cw*.55)+'px) rotateY('+(-Math.sign(d)*58)+'deg)';
+      cards[k].style.zIndex=100-a}
+    var n=l.querySelector('.cf-n'); if(n) n.textContent=pad(i+1);
+    var s=l.querySelector('.cf-s'); if(s) s.textContent=pad(+s.dataset.cum.split(',')[i]);
+  }
+  lanes.forEach(function(l){show(l,0)});
+  if(still){lanes.forEach(function(l){show(l,+l.dataset.n-1)}); return}
+  var cur=0, timer=null, on=false;
+  function play(li){
+    var l=lanes[li], n=+l.dataset.n, i=0, dt=T/n;
+    lanes.forEach(function(o,j){o.classList.toggle('wait',j!==li)}); show(l,0);
+    l.querySelectorAll('.cf-card').forEach(function(c){c.style.transitionDuration=Math.min(1.2,dt/1000*.75)+'s'});
+    timer=setInterval(function(){ i++; if(i<n){show(l,i);return}
+      clearInterval(timer); timer=setTimeout(function(){play((li+1)%lanes.length)},HOLD)},dt);
+  }
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!on){on=true;play(cur)}
+  })},{threshold:.35}).observe(document.querySelector('.pf-flow'));
+  addEventListener('resize',function(){lanes.forEach(function(l){var n=l.querySelector('.cf-n');show(l,n?+n.textContent-1:0)})});
+})();
+</script>"""
+HEAD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">'
+K.write_case('penfold-v5', 'Penfold · Cesar Garcia', body, tint=TINT, css_extra=CSS, tail_extra=TAIL, head_extra=HEAD,
+             desc='Pensions took days. I made ours instant. Then I found who wanted one.')
