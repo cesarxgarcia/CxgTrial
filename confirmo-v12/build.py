@@ -196,7 +196,7 @@ body += kit.section(
               'system and white-label. That was its head start.'),
     kit.panel(eq([[('wallet-1', 'v5, the wallet-first checkout: select a wallet first, MetaMask and Trust Wallet detected',
                     '<b>v5.</b> The wallet comes first.'),
-                   ('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Ethereum preselected, Pay with MetaMask',
+                   ('wallet-2', 'v5, the wallet-first checkout: MetaMask connected, USDC on Solana preselected, Pay with MetaMask',
                     '<b>v5.</b> Token and network, already picked.')]],
                  hmax=560)))
 
@@ -218,7 +218,7 @@ body += kit.section(
                    ('wf-3', 'Subscriptions wireframe: subscription activated', '<b>Wireframe.</b> Activated.')],
                   [('subs-hifi', 'Subscriptions, high fidelity: choose a token, with Refresh balances',
                     '<b>Shipped.</b> Pick a token.'),
-                   ('subs-done', 'Subscriptions, high fidelity: Pro Monthly activated, charged in USDC on Ethereum',
+                   ('subs-done', 'Subscriptions, high fidelity: Pro Monthly activated, charged in USDC on Solana',
                     '<b>Shipped.</b> Activated, €29 a month.')]], hmax=520)),
     kit.panel(proto_html(), cls='cf-protopanel'))
 

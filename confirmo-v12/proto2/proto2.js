@@ -18,11 +18,11 @@
   function qa(r,s){ return [].slice.call(r.querySelectorAll(s)); }
 
   /* ---------- data ---------- */
-  var EUR=29, TODAY='11 Oct 2026', NEXT='11 Nov 2026';
-  var TOK={USDC:{name:'USD Coin',need:32.50,dp:2,ndp:2,bump:1.25,top:40},USDT:{name:'Tether',need:32.51,dp:2,ndp:2,bump:1.25,top:40},USDG:{name:'Global Dollar',need:32.49,dp:2,ndp:2,bump:1.25,top:40},
-           ETH:{name:'Ether',need:0.012961,dp:4,ndp:6,bump:0.0021,top:0.02},SOL:{name:'Solana',need:0.2948,dp:4,ndp:4,bump:0.0500,top:0.5}};
+  var EUR=29, TODAY='7 May 2026', NEXT='7 Jun 2026';   /* one USDC-on-Solana payment across the page (his call 2026-12-06): €29 at 1 EUR ~ 1.155900 USDC, the checkout's rates */
+  var TOK={USDC:{name:'USD Coin',need:33.52,dp:2,ndp:2,bump:1.25,top:40},USDT:{name:'Tether',need:33.53,dp:2,ndp:2,bump:1.25,top:40},USDG:{name:'Global Dollar',need:33.52,dp:2,ndp:2,bump:1.25,top:40},
+           ETH:{name:'Ether',need:0.009889,dp:4,ndp:6,bump:0.0021,top:0.02},SOL:{name:'Solana',need:0.1975,dp:4,ndp:4,bump:0.0500,top:0.5}};
   var WAL={
-    'MetaMask':{addr:'0x4a…7f2c',tx:'0xa1…9e',tokens:[['USDC',{Ethereum:48.20,Arc:36.40,Solana:24.08,Polygon:0}],['USDT',{Ethereum:120.00,Polygon:41.75,Arc:12.10,Solana:0}],['USDG',{Ethereum:8.00,Solana:2.50}],['ETH',{Ethereum:0.0841,Polygon:0.0102}]]},
+    'MetaMask':{addr:'B5mJ…6zpm',tx:'z8U7…dER',txe:'0xa1…9e',tokens:[['USDC',{Solana:48.20,Arc:36.40,Ethereum:24.08,Polygon:0}],['USDT',{Ethereum:120.00,Polygon:41.75,Arc:12.10,Solana:0}],['USDG',{Ethereum:8.00,Solana:2.50}],['ETH',{Ethereum:0.0841,Polygon:0.0102}]]},
     'Phantom':{addr:'7xKp…3mNq',tx:'5hG2…kQ9',tokens:[['USDC',{Solana:212.40,Ethereum:35.00,Polygon:9.80}],['USDT',{Solana:60.25,Ethereum:0}],['USDG',{Solana:40.00}],['SOL',{Solana:1.8420}]]},
     'Binance Web3 Wallet':{addr:'0x9c…e41b',tx:'0x3d…b7',tokens:[['USDT',{Ethereum:305.10,Polygon:88.00,Arc:33.00,Solana:5.00}],['USDC',{Ethereum:64.00,Polygon:20.00}],['USDG',{Ethereum:0}],['ETH',{Ethereum:0.2210,Polygon:0.0510}]]}
   };
@@ -200,7 +200,7 @@
     return done(v); }
   function vDone(){
     var v=bodyOf('06'); specs(v);
-    q(v,'.c178v').textContent='Charged '+needTxt(S.token)+' '+S.token+' on '+S.net; q(v,'.c179v').textContent=WAL[S.wallet].tx+' ↗ · just now';
+    q(v,'.c178v').textContent='Charged '+needTxt(S.token)+' '+S.token+' on '+S.net; q(v,'.c179v').textContent=(S.net!=='Solana'&&WAL[S.wallet].txe||WAL[S.wallet].tx)+' ↗ · just now';
     var rb=q(v,'.c181v'), ck=q(rb,'.c94h'); ck.style.cssText='position:absolute;left:100%;top:50%;margin:-9px 0 0 10px'; q(rb,'.c104h').appendChild(ck);   /* the label is centred; the tick hangs off it */
     rb.setAttribute('data-act','reset'); rb.setAttribute('data-fx','cta'); return done(v,'manage'); }
   function vFailed(){
@@ -386,7 +386,7 @@
   function preset(n){
     var s=fresh(); if(n===1) return s; s.wallet='MetaMask'; s.scr='tokens'; if(n===2) return s;
     s.token='USDC'; s.open=true; if(n===3) return s;
-    s.open=false; s.net='Ethereum'; s.scr={4:'ready',5:'signing',6:'done',7:'failed'}[n]; return s;
+    s.open=false; s.net='Solana'; s.scr={4:'ready',5:'signing',6:'done',7:'failed'}[n]; return s;
   }
   function jump(n){
     if(n===8){ if(S.scr!=='help') go({scr:'help'}); return; }
