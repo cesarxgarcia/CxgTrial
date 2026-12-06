@@ -58,7 +58,7 @@ def top(h1, lede, facts, stats_row=None):
     return t
 
 # the v14 round (2026-12-06): each case's new version, and Confirmo v14's spacing for all of them (Calipso)
-CUR = {'confirmo': 'confirmo-v14', 'penfold': 'penfold-v5', 'mara': 'mara-v4', 'cable': 'cable-v4', 'starcount': 'starcount-v4'}
+CUR = {'confirmo': 'confirmo-v14', 'penfold': 'penfold-live', 'mara': 'mara-live', 'cable': 'cable-live', 'starcount': 'starcount-live'}
 V14_CSS = ('.cs section{margin-top:clamp(96px,13.4vw,192px)}'
            '.cs section>.cs-panel,.cs section>.pf-trio{margin-top:clamp(48px,6.7vw,96px)}'
            '.cs-text p+p{margin-top:1.55em}.cs-row{column-gap:clamp(16px,3.4vw,48px)}')
