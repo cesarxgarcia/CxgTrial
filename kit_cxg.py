@@ -84,7 +84,7 @@ def write_case(slug, title, body, desc='', tint=None, css_extra='', css_before='
     page = ('<div class="cs">\n' + header() + '<main>\n' + body + '</main>\n'
             f'<footer class="cs-foot"><a href="../">← All work</a><span>&copy; 2026 Cesar Garcia</span><a href="../{nslug}/">{nname} →</a></footer>\n</div>\n')
     head = (f'<title>{title}</title>\n<meta name="robots" content="noindex">\n<meta name="description" content="{kit.esc(desc)}">\n' + kit.FONTS
-            + '<style>\n' + kit.RESET + css_before + kit.CSS + css_extra + SITE_CSS + kit.tint_css(tint) + '</style>\n' + head_extra)
+            + '<style>\n' + kit.RESET + css_before + kit.CSS + css_extra + SITE_CSS + kit.tint_css(tint) + kit.mark_css(slug) + '</style>\n' + head_extra)
     out = os.path.join(ROOT, slug); os.makedirs(out, exist_ok=True)
     open(out + '/index.html', 'w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
                                          + head + '</head><body>\n' + page + kit.SCRIPT + '\n' + tail_extra + '</body></html>\n')
